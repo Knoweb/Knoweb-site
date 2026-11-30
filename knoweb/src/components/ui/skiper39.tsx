@@ -9,9 +9,10 @@ interface CrowdCanvasProps {
   rows?: number;
   cols?: number;
   className?: string;
+  style?: React.CSSProperties;
 }
 
-const CrowdCanvas = ({ src, rows = 15, cols = 7, className }: CrowdCanvasProps) => {
+const CrowdCanvas = ({ src, rows = 15, cols = 7, className, style }: CrowdCanvasProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -209,7 +210,7 @@ const CrowdCanvas = ({ src, rows = 15, cols = 7, className }: CrowdCanvasProps) 
 
     const initCrowd = () => {
       while (availablePeeps.length) {
-        addPeepToCrowd().walk.progress(Math.random());
+        addPeepToCrowd().walk?.progress(Math.random());
       }
     };
 
@@ -260,7 +261,7 @@ const CrowdCanvas = ({ src, rows = 15, cols = 7, className }: CrowdCanvasProps) 
       canvas.height = stage.height * devicePixelRatio;
 
       crowd.forEach((peep) => {
-        peep.walk.kill();
+        peep.walk?.kill();
       });
 
       crowd.length = 0;
@@ -295,6 +296,7 @@ const CrowdCanvas = ({ src, rows = 15, cols = 7, className }: CrowdCanvasProps) 
     <canvas
       ref={canvasRef}
       className={className || "absolute bottom-0 h-[90vh] w-full"}
+      style={style}
     />
   );
 };
