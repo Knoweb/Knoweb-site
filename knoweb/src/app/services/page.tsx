@@ -2,114 +2,163 @@
 
 import Link from 'next/link';
 import BottomCTASection from '@/components/sections/BottomCTASection';
+import { TiltStackScroll, TiltStackCard } from '@/components/ui/tilt-stack-scroll';
 
-const serviceList = [
+const serviceCards: TiltStackCard[] = [
   {
-    id: 'web-dev',
     title: 'Website Development & E-Commerce',
-    subtitle: 'New websites, redesigns and online stores.',
-    overview:
-      'We design and engineer fast, modern, and mobile-responsive websites and online stores that establish credibility and convert visitors into clients.',
+    subtitle: 'New websites, redesigns and high-converting online stores.',
+    kicker: 'Core Digital Presence',
+    description:
+      'We design and engineer fast, modern, and mobile-responsive websites and online stores that establish brand authority and convert visitors into active clients.',
+    image: '/card1.jpg',
     bullets: [
       'Custom corporate and brand websites with clean, crisp layouts',
-      'E-commerce platforms with local payment gateways (PayHere, Direct Bank, etc.)',
+      'E-commerce platforms with payment gateways (PayHere, Direct Bank)',
       'Fast-loading frontend architectures built on modern web standards',
-      'Search engine friendly structure (technical SEO) and responsive mobile design',
+      'Search engine friendly structure (technical SEO) and responsive design',
     ],
+    tags: ['Custom Layouts', 'Payment Gateways', 'SEO Architecture', 'Next.js & React'],
+    price: 'Custom Scope',
+    priceNote: 'ENGAGEMENT MODEL',
+    cta: 'Discuss Scope',
+    href: '/contact?service=Website%20Development%20%26%20E-Commerce',
+    accent: '#00E5FF',
   },
   {
-    id: 'web-takeover',
     title: 'Website Takeover & Management',
     subtitle: 'Existing website revamps, updates, content management and maintenance.',
-    overview:
-      'When your existing agency or developer is unreachable, unresponsive, or unable to deliver, Knoweb assumes management of your website safely.',
+    kicker: 'Rescue & Recovery',
+    description:
+      'When your existing agency or developer is unreachable, unresponsive, or unable to deliver, Knoweb assumes secure management, fixes bugs, and accelerates your website.',
+    image: '/card2.jpg',
     bullets: [
       'Secure credential handover and DNS/hosting transfer',
       'Plugin updates, vulnerability patching, and security audits',
       'Regular content updates, promotional banners, and copy changes',
       'Fixing broken layouts, 404 links, and slow loading speeds',
     ],
+    tags: ['Secure DNS Handover', 'Security Audits', 'Bug & Layout Fixes', 'Performance Boost'],
+    price: 'Managed Retainer',
+    priceNote: 'ENGAGEMENT MODEL',
+    cta: 'Discuss Scope',
+    href: '/contact?service=Website%20Takeover%20%26%20Management',
+    accent: '#38BDF8',
   },
   {
-    id: 'custom-dev',
     title: 'Custom Software Development',
     subtitle: 'Business applications and tailored software solutions.',
-    overview:
-      'Purpose-built software created around your unique business workflows, reporting requirements, and compliance rules.',
+    kicker: 'Enterprise Engineering',
+    description:
+      'Purpose-built business platforms, internal portals, and bespoke applications engineered strictly around your operational workflows and compliance guidelines.',
+    image: '/card3.jpg',
     bullets: [
       'Internal business portals and multi-user workflow systems',
       'Custom customer portals and booking engines',
       'Scalable cloud architecture with secure database design',
       'Granular role-based permissions and complete audit histories',
     ],
+    tags: ['Internal Portals', 'Booking Engines', 'Cloud Architecture', 'Role-Based Access'],
+    price: 'Milestone-Based',
+    priceNote: 'ENGAGEMENT MODEL',
+    cta: 'Discuss Scope',
+    href: '/contact?service=Custom%20Software%20Development',
+    accent: '#004FEB',
   },
   {
-    id: 'modernization',
     title: 'Existing Software Modernization',
     subtitle: 'Assessment, improvement and modernization of existing applications.',
-    overview:
-      'Upgrade legacy systems without discarding years of business data. We evaluate existing codebases and incrementally modernize architecture and UI.',
+    kicker: 'Legacy Transformation',
+    description:
+      'Upgrade legacy systems without discarding years of valuable enterprise data. We evaluate existing codebases and incrementally modernize UI and cloud architecture.',
+    image: '/card4.jpg',
     bullets: [
       'Comprehensive codebase audit and architecture assessment',
       'Modernizing user interfaces for desktop and tablet efficiency',
       'Database performance optimization and data cleanup',
       'Refactoring high-risk legacy code to maintainable standards',
     ],
+    tags: ['Codebase Audit', 'Modern UI/UX', 'Database Tuning', 'Refactoring & Scale'],
+    price: 'Phase-by-Phase',
+    priceNote: 'ENGAGEMENT MODEL',
+    cta: 'Discuss Scope',
+    href: '/contact?service=Existing%20Software%20Modernization',
+    accent: '#818CF8',
   },
   {
-    id: 'maintenance',
     title: 'Regular Maintenance & Technical Support',
     subtitle: 'Troubleshooting, updates, system improvements and ongoing support.',
-    overview:
-      'Dependable post-launch support and regular upkeep to prevent costly downtime and keep your systems operating smoothly.',
+    kicker: 'Continuous SLA Support',
+    description:
+      'Dependable post-launch upkeep and preventive maintenance to eliminate costly downtime and ensure your core platforms run reliably 24/7/365.',
+    image: '/card5.jpg',
     bullets: [
       'Guaranteed response times and technical troubleshooting helpdesk',
       'Regular software updates, patch application, and dependency checks',
       'Automated daily offsite backups and disaster recovery verification',
       'Continuous uptime and performance monitoring',
     ],
+    tags: ['Guaranteed Response Helpdesk', 'Security Patches', 'Daily Offsite Backups', 'Uptime Audits'],
+    price: 'Monthly SLA',
+    priceNote: 'ENGAGEMENT MODEL',
+    cta: 'Discuss Scope',
+    href: '/contact?service=Regular%20Maintenance%20%26%20Technical%20Support',
+    accent: '#A855F7',
   },
   {
-    id: 'digital-marketing',
     title: 'Digital Marketing & Social Media',
     subtitle: 'Digital content, campaigns and online presence management.',
-    overview:
-      'Targeted digital marketing strategies designed to increase reach, generate verified inquiries, and maintain consistent brand positioning.',
+    kicker: 'Audience Growth',
+    description:
+      'Targeted digital marketing strategies, technical SEO, and data-driven ad campaigns designed to increase verified inquiries and position your brand as industry leader.',
+    image: '/audience.jpg',
     bullets: [
       'Search engine optimization (SEO) to rank for high-intent business terms',
       'Targeted pay-per-click (PPC) and social advertising campaigns',
       'Corporate social media content creation and audience engagement',
       'Lead tracking and campaign conversion rate optimization',
     ],
+    tags: ['Technical SEO', 'High-ROI Ad Campaigns', 'Social Growth', 'Conversion Optimization'],
+    price: 'Campaign Retainer',
+    priceNote: 'ENGAGEMENT MODEL',
+    cta: 'Discuss Scope',
+    href: '/contact?service=Digital%20Marketing%20%26%20Social%20Media',
+    accent: '#EC4899',
   },
   {
-    id: 'integration',
     title: 'System Integration & Automation',
     subtitle: 'Connecting applications and improving business workflows.',
-    overview:
-      'Eliminate manual data re-entry and fragmented spreadsheets by connecting your sales, accounting, POS, and third-party tools.',
+    kicker: 'Connected Ecosystems',
+    description:
+      'Eliminate manual data re-entry and disconnected spreadsheets by integrating your sales, accounting, POS, and custom third-party cloud tools seamlessly.',
+    image: '/solution.jpg',
     bullets: [
       'Custom API development and third-party software connectors',
       'Automated sync between POS, ERP, and accounting platforms',
       'Payment gateway and SMS/WhatsApp notification automation',
       'Automated scheduled data exports and management dashboards',
     ],
+    tags: ['Custom APIs', 'POS & ERP Sync', 'SMS/WhatsApp Bots', 'Automated Workflows'],
+    price: 'Sprint-Based',
+    priceNote: 'ENGAGEMENT MODEL',
+    cta: 'Discuss Scope',
+    href: '/contact?service=System%20Integration%20%26%20Automation',
+    accent: '#10B981',
   },
 ];
 
 export default function ServicesPage() {
   return (
-    <div style={{ background: '#FFFFFF' }}>
-      {/* ── Edge-to-edge Hero Section matching Home Page Design & Typography ── */}
+    <div style={{ background: '#F8FAFC', minHeight: '100vh', color: '#0F172A' }}>
+      {/* ── Edge-to-edge Hero Section ── */}
       <section
         style={{
           position: 'relative',
-          minHeight: 'calc(100vh - 68px)',
+          minHeight: 'calc(80vh - 68px)',
           display: 'flex',
           alignItems: 'center',
           backgroundColor: '#050811',
           overflow: 'hidden',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
         }}
       >
         {/* Right-Side Services Image Visual */}
@@ -124,12 +173,12 @@ export default function ServicesPage() {
             backgroundPosition: 'center 40%',
             backgroundSize: 'cover',
             backgroundRepeat: 'no-repeat',
-            opacity: 0.85,
+            opacity: 0.75,
             zIndex: 0,
           }}
         />
 
-        {/* Ambient Pulsating Glow 1 (Violet / Purple) */}
+        {/* Ambient Pulsating Glow 1 */}
         <div
           style={{
             position: 'absolute',
@@ -147,7 +196,7 @@ export default function ServicesPage() {
           }}
         />
 
-        {/* Ambient Pulsating Glow 2 (Electric Cyan / Royal Blue) */}
+        {/* Ambient Pulsating Glow 2 */}
         <div
           style={{
             position: 'absolute',
@@ -165,7 +214,7 @@ export default function ServicesPage() {
           }}
         />
 
-        {/* Left-to-Right Dark Gradient Vignette for Guaranteed WCAG Contrast */}
+        {/* Left-to-Right Dark Gradient Vignette */}
         <div
           style={{
             position: 'absolute',
@@ -177,31 +226,31 @@ export default function ServicesPage() {
           }}
         />
 
-        {/* Mobile Top-to-Bottom Vignette Overlay */}
+        {/* Bottom smooth fade to Light Canvas */}
         <div
-          className="block md:hidden"
           style={{
             position: 'absolute',
-            inset: 0,
-            background:
-              'linear-gradient(180deg, #050811 0%, #050811 40%, rgba(5, 8, 17, 0.70) 70%, rgba(5, 8, 17, 0.15) 100%)',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: '80px',
+            background: 'linear-gradient(180deg, transparent 0%, rgba(5, 8, 17, 0.4) 40%, #F8FAFC 100%)',
             pointerEvents: 'none',
-            zIndex: 2,
+            zIndex: 4,
           }}
         />
 
-        {/* Edge-to-edge Content Container with Generous Left Alignment matching Home */}
         <div
           className="container-max"
           style={{
             position: 'relative',
             zIndex: 3,
             paddingTop: '64px',
-            paddingBottom: '72px',
+            paddingBottom: '88px',
             width: '100%',
           }}
         >
-          <div style={{ maxWidth: '680px' }}>
+          <div style={{ maxWidth: '720px' }}>
             {/* Top Breadcrumb */}
             <div
               style={{
@@ -227,7 +276,6 @@ export default function ServicesPage() {
               <span style={{ color: '#E2E8F0', fontWeight: 500 }}>Services</span>
             </div>
 
-            {/* Main Headline (H1): Exact styling as Home Hero (Light 300 weight, pure white) */}
             <h1
               style={{
                 fontFamily:
@@ -243,7 +291,6 @@ export default function ServicesPage() {
               Development, Revamps &amp; Maintenance
             </h1>
 
-            {/* Description Paragraph: Exact styling as Home Hero (400 weight, #94A3B8, max-width ~620px) */}
             <p
               style={{
                 fontFamily:
@@ -253,169 +300,101 @@ export default function ServicesPage() {
                 lineHeight: 1.65,
                 color: '#94A3B8',
                 maxWidth: '620px',
-                margin: 0,
+                marginBottom: '38px',
               }}
             >
               New Systems. Existing Systems. Ongoing Support. Knoweb helps businesses develop,
               improve and maintain websites and software applications with disciplined project management and clear delivery scopes.
             </p>
-          </div>
-        </div>
-      </section>
 
-      {/* ── Services Detail List ── */}
-      <section style={{ paddingTop: '56px', paddingBottom: '32px' }}>
-        <div className="container-max">
-          {/* Note callout banner */}
-          <div
-            style={{
-              background: '#F0F5FA',
-              borderRadius: '12px',
-              border: '1px solid #DCE6F1',
-              padding: '20px 24px',
-              marginBottom: '40px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '16px',
-            }}
-          >
-            <div style={{ fontSize: '0.92rem', color: '#334155', lineHeight: 1.5 }}>
-              <strong>Notice regarding existing systems:</strong> Existing-system work is subject to technical assessment, access and agreed scope.
-            </div>
-            <Link
-              href="/quickassist"
+            {/* Buttons: Exact SaaS Hero Dual Button Style */}
+            <div
               style={{
-                textDecoration: 'none',
-                color: '#004FEB',
-                fontWeight: 700,
-                fontSize: '0.9rem',
-                whiteSpace: 'nowrap',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: '16px',
               }}
             >
-              Start with QuickAssist &gt;
-            </Link>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-            {serviceList.map((service) => (
-              <div
-                key={service.id}
-                id={service.id}
+              {/* Primary Button: Royal Blue matching SaaS & Home */}
+              <a
+                href="#services-deck"
                 style={{
-                  background: '#FFFFFF',
-                  borderRadius: '16px',
-                  border: '1.5px solid #CBD5E1',
-                  padding: '36px 32px',
-                  scrollMarginTop: '110px',
-                  transition: 'border-color 0.2s ease',
+                  textDecoration: 'none',
+                  borderRadius: '10px',
+                  background: '#0066FF',
+                  color: '#FFFFFF',
+                  fontWeight: 600,
+                  fontSize: '0.98rem',
+                  padding: '13px 30px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  transition: 'all 0.25s ease',
+                  boxShadow: '0 4px 20px rgba(0, 102, 255, 0.45)',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = '#0052CC';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.boxShadow =
+                    '0 8px 30px rgba(0, 102, 255, 0.65)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = '#0066FF';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow =
+                    '0 4px 20px rgba(0, 102, 255, 0.45)';
                 }}
               >
-                <h2
-                  style={{
-                    fontFamily: 'Inter, sans-serif',
-                    fontSize: '1.5rem',
-                    fontWeight: 800,
-                    color: '#0A192F',
-                    marginBottom: '6px',
-                  }}
-                >
-                  {service.title}
-                </h2>
+                Explore 7 Services &darr;
+              </a>
 
-                <p
-                  style={{
-                    fontSize: '1rem',
-                    fontWeight: 600,
-                    color: '#004FEB',
-                    marginBottom: '10px',
-                  }}
-                >
-                  {service.subtitle}
-                </p>
-
-                <p
-                  style={{
-                    fontSize: '0.94rem',
-                    lineHeight: 1.6,
-                    color: '#475569',
-                    marginBottom: '20px',
-                    maxWidth: '820px',
-                  }}
-                >
-                  {service.overview}
-                </p>
-
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                    gap: '10px',
-                    marginBottom: '26px',
-                  }}
-                >
-                  {service.bullets.map((b, i) => (
-                    <div
-                      key={i}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'baseline',
-                        gap: '8px',
-                        fontSize: '0.88rem',
-                        color: '#334155',
-                        background: '#F8FAFC',
-                        padding: '10px 14px',
-                        borderRadius: '8px',
-                        border: '1px solid #E2E8F0',
-                      }}
-                    >
-                      <span style={{ color: '#004FEB', fontWeight: 700 }}>•</span>
-                      <span>{b}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-                  <Link
-                    href={`/contact?service=${encodeURIComponent(service.title)}`}
-                    style={{
-                      textDecoration: 'none',
-                      background: '#004FEB',
-                      color: '#FFFFFF',
-                      fontWeight: 600,
-                      fontSize: '0.9rem',
-                      padding: '10px 22px',
-                      borderRadius: '8px',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                    }}
-                  >
-                    Discuss Scope for {service.title} &gt;
-                  </Link>
-
-                  <Link
-                    href="/quickassist"
-                    style={{
-                      textDecoration: 'none',
-                      background: '#FFFFFF',
-                      color: '#475569',
-                      border: '1px solid #CBD5E1',
-                      fontWeight: 600,
-                      fontSize: '0.9rem',
-                      padding: '10px 20px',
-                      borderRadius: '8px',
-                    }}
-                  >
-                    Not sure what to do? Get QuickAssist
-                  </Link>
-                </div>
-              </div>
-            ))}
+              {/* Secondary Button: Dark translucent with subtle border for QuickAssist */}
+              <Link
+                href="/quickassist"
+                style={{
+                  textDecoration: 'none',
+                  border: '1.5px solid rgba(255, 255, 255, 0.28)',
+                  color: '#FFFFFF',
+                  borderRadius: '10px',
+                  padding: '12px 28px',
+                  fontWeight: 600,
+                  fontSize: '0.98rem',
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  backdropFilter: 'blur(8px)',
+                  WebkitBackdropFilter: 'blur(8px)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  transition: 'all 0.25s ease',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.12)';
+                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.55)';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
+                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.28)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}
+              >
+                Start with QuickAssist &rarr;
+              </Link>
+            </div>
           </div>
         </div>
       </section>
+
+      {/* ── Interactive 3D Tilt Stack Services Section (Light Canvas) ── */}
+      <div id="services-deck">
+        <TiltStackScroll
+          cards={serviceCards}
+          eyebrow="CAPABILITIES & DELIVERABLES"
+          heading="Our Engineering Disciplines"
+          snap={false}
+        />
+      </div>
 
       <BottomCTASection />
     </div>

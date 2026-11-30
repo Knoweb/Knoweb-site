@@ -77,6 +77,7 @@ export default function Header() {
     <>
       {/* ── Dark Navy Navbar matching Wireframe exactly ── */}
       <header
+        className="site-header"
         style={{
           position: 'fixed',
           top: 0,
@@ -100,6 +101,7 @@ export default function Header() {
           {/* Logo — Official Knoweb brand logo */}
           <Link
             href="/"
+            className="header-logo-link"
             style={{
               textDecoration: 'none',
               display: 'flex',
@@ -132,9 +134,11 @@ export default function Header() {
                   key={link.label}
                   href={link.href}
                   style={{
+                    fontFamily: "var(--font-sans), 'Inter', sans-serif",
                     textDecoration: 'none',
                     fontSize: '0.9rem',
-                    fontWeight: isActive ? 600 : 400,
+                    fontWeight: isActive ? 600 : 500,
+                    letterSpacing: '-0.01em',
                     color: isActive ? '#FFFFFF' : '#CBD5E1',
                     transition: 'color 0.18s ease',
                     position: 'relative',
@@ -169,38 +173,87 @@ export default function Header() {
           </nav>
 
           {/* Header Controls (Theme Toggle & Mobile Menu) */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            {/* Theme Toggle Button */}
+          <div
+            className="header-controls"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              flexShrink: 0,
+            }}
+          >
+            {/* Theme Toggle Pill Switch (White Styled Sliding Switch) */}
             <button
               onClick={toggleTheme}
+              type="button"
+              role="switch"
+              aria-checked={theme === 'dark'}
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
               title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
               style={{
+                position: 'relative',
                 display: 'inline-flex',
                 alignItems: 'center',
-                justifyContent: 'center',
-                width: '36px',
-                height: '36px',
-                borderRadius: '50%',
-                background: theme === 'dark' ? 'rgba(0, 229, 255, 0.12)' : 'rgba(0, 87, 255, 0.12)',
-                border: theme === 'dark' ? '1px solid rgba(0, 229, 255, 0.38)' : '1px solid rgba(0, 87, 255, 0.3)',
-                color: theme === 'dark' ? '#00E5FF' : '#0057FF',
+                width: '48px',
+                height: '26px',
+                borderRadius: '999px',
+                background: theme === 'dark' ? 'rgba(7, 16, 32, 0.95)' : 'rgba(255, 255, 255, 0.95)',
+                border: '1.5px solid #FFFFFF',
+                padding: '2px',
                 cursor: 'pointer',
-                transition: 'all 0.25s ease',
-                boxShadow: theme === 'dark' ? '0 0 12px rgba(0, 229, 255, 0.22)' : 'none',
+                flexShrink: 0,
+                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                boxShadow: theme === 'dark'
+                  ? '0 0 10px rgba(255, 255, 255, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.4)'
+                  : '0 2px 8px rgba(0, 0, 0, 0.15), 0 0 12px rgba(255, 255, 255, 0.4)',
+                outline: 'none',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'scale(1.08)';
+                e.currentTarget.style.boxShadow = '0 0 16px rgba(255, 255, 255, 0.5)';
+                e.currentTarget.style.transform = 'scale(1.05)';
               }}
               onMouseLeave={(e) => {
+                e.currentTarget.style.boxShadow = theme === 'dark'
+                  ? '0 0 10px rgba(255, 255, 255, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.4)'
+                  : '0 2px 8px rgba(0, 0, 0, 0.15), 0 0 12px rgba(255, 255, 255, 0.4)';
                 e.currentTarget.style.transform = 'scale(1)';
               }}
             >
-              {/* Contrast / Theme Toggle Icon (Half-filled circle matching 4th reference) */}
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="2" />
-                <path d="M12 2.5a9.5 9.5 0 0 0 0 19V2.5z" fill="currentColor" />
-              </svg>
+              {/* Sliding Circular Knob with Ring & White Icon matching reference */}
+              <span
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '18px',
+                  height: '18px',
+                  borderRadius: '50%',
+                  border: theme === 'dark' ? '2px solid #FFFFFF' : '2px solid #0D203B',
+                  background: theme === 'dark' ? 'transparent' : '#0D203B',
+                  color: '#FFFFFF',
+                  transform: theme === 'dark' ? 'translateX(2px)' : 'translateX(22px)',
+                  transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                  boxShadow: theme === 'dark' ? '0 0 8px rgba(255, 255, 255, 0.5)' : '0 2px 4px rgba(0, 0, 0, 0.2)',
+                }}
+              >
+                {theme === 'dark' ? (
+                  /* White Crescent Moon */
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="#FFFFFF">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                  </svg>
+                ) : (
+                  /* Sun Icon */
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="#FFFFFF">
+                    <circle cx="12" cy="12" r="4" />
+                    <path
+                      d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                      stroke="#FFFFFF"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                )}
+              </span>
             </button>
 
             {/* Mobile Hamburger Toggle */}
@@ -212,9 +265,13 @@ export default function Header() {
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
-                padding: '8px',
+                padding: '6px',
                 color: '#FFFFFF',
                 borderRadius: '6px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
               }}
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -262,7 +319,7 @@ export default function Header() {
               maxHeight: 'calc(100vh - 62px)',
               overflowY: 'auto',
               padding: '20px 24px 32px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+              borderBottom: '1px solid rgba(30, 41, 59, 0.8)',
               boxShadow: '0 10px 25px rgba(0, 0, 0, 0.3)',
             }}
             onClick={(e) => e.stopPropagation()}
@@ -277,9 +334,11 @@ export default function Header() {
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
                     style={{
+                      fontFamily: "var(--font-sans), 'Inter', sans-serif",
                       textDecoration: 'none',
                       fontSize: '1rem',
-                      fontWeight: isActive ? 600 : 400,
+                      fontWeight: isActive ? 600 : 500,
+                      letterSpacing: '-0.01em',
                       padding: '12px 14px',
                       borderRadius: '8px',
                       color: isActive ? '#38BDF8' : '#F1F5F9',
@@ -312,25 +371,60 @@ export default function Header() {
               </span>
               <button
                 onClick={toggleTheme}
+                type="button"
+                role="switch"
+                aria-checked={theme === 'dark'}
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
                 style={{
+                  position: 'relative',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '8px',
-                  padding: '7px 14px',
-                  borderRadius: '20px',
-                  background: theme === 'dark' ? 'rgba(0, 229, 255, 0.14)' : 'rgba(0, 87, 255, 0.12)',
-                  border: theme === 'dark' ? '1px solid rgba(0, 229, 255, 0.4)' : '1px solid rgba(0, 87, 255, 0.3)',
-                  color: theme === 'dark' ? '#00E5FF' : '#0057FF',
-                  fontSize: '0.85rem',
-                  fontWeight: 600,
+                  width: '52px',
+                  height: '28px',
+                  borderRadius: '999px',
+                  background: theme === 'dark' ? 'rgba(7, 16, 32, 0.95)' : 'rgba(255, 255, 255, 0.95)',
+                  border: '1.5px solid #FFFFFF',
+                  padding: '2px',
                   cursor: 'pointer',
+                  transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                  boxShadow: theme === 'dark'
+                    ? '0 0 10px rgba(255, 255, 255, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.4)'
+                    : '0 2px 8px rgba(0, 0, 0, 0.15), 0 0 12px rgba(255, 255, 255, 0.4)',
+                  outline: 'none',
                 }}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="2" />
-                  <path d="M12 2.5a9.5 9.5 0 0 0 0 19V2.5z" fill="currentColor" />
-                </svg>
-                {theme === 'dark' ? 'Dark' : 'Light'}
+                <span
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: '20px',
+                    height: '20px',
+                    borderRadius: '50%',
+                    border: theme === 'dark' ? '2px solid #FFFFFF' : '2px solid #0D203B',
+                    background: theme === 'dark' ? 'transparent' : '#0D203B',
+                    color: '#FFFFFF',
+                    transform: theme === 'dark' ? 'translateX(2px)' : 'translateX(24px)',
+                    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                    boxShadow: theme === 'dark' ? '0 0 8px rgba(255, 255, 255, 0.5)' : '0 2px 4px rgba(0, 0, 0, 0.2)',
+                  }}
+                >
+                  {theme === 'dark' ? (
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="#FFFFFF">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                  ) : (
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="#FFFFFF">
+                      <circle cx="12" cy="12" r="4" />
+                      <path
+                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                        stroke="#FFFFFF"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  )}
+                </span>
               </button>
             </div>
           </div>
@@ -341,10 +435,24 @@ export default function Header() {
       <style>{`
         @media (max-width: 900px) {
           .nav-desktop { display: none !important; }
-          .mobile-toggle { display: block !important; }
+          .mobile-toggle { display: flex !important; }
         }
         @media (min-width: 901px) {
           .mobile-toggle { display: none !important; }
+        }
+        @media (max-width: 767px) {
+          .site-header {
+            border-bottom: 1px solid rgba(30, 41, 59, 0.8) !important;
+          }
+        }
+        @media (max-width: 600px) {
+          .header-logo-link {
+            transform: scale(0.82);
+            transform-origin: left center;
+          }
+          .header-controls {
+            gap: 6px !important;
+          }
         }
       `}</style>
     </>

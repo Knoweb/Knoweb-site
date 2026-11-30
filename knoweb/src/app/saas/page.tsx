@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import BottomCTASection from '@/components/sections/BottomCTASection';
 
 interface ProductItem {
@@ -15,6 +16,7 @@ interface ProductItem {
   logoDark?: string;
   bgImage?: string;
   bgPosition?: string;
+  accentColor: string;
 }
 
 const products: ProductItem[] = [
@@ -22,6 +24,7 @@ const products: ProductItem[] = [
     id: 'ginum',
     name: 'Ginum',
     tagline: 'Accounting & Finance Management',
+    accentColor: '#6366F1',
     url: 'http://ginumapps.com/',
     logoLight: '/logos/ginum.png',
     logoDark: '/logos/ginum-dark.png',
@@ -43,6 +46,7 @@ const products: ProductItem[] = [
     id: 'pirisahr',
     name: 'PirisaHR',
     tagline: 'Human Resources & Payroll',
+    accentColor: '#0066FF',
     url: 'https://pirisahr.com/',
     logoLight: '/logos/pirisahr.png',
     logoDark: '/logos/pirisahr-dark.png',
@@ -64,6 +68,7 @@ const products: ProductItem[] = [
     id: 'anawuma',
     name: 'Anawuma',
     tagline: 'Order & Delivery Management',
+    accentColor: '#10B981',
     url: 'https://anawuma.com/',
     logoLight: '/logos/anawuma.png',
     logoDark: '/logos/anawuma-dark.png',
@@ -85,6 +90,7 @@ const products: ProductItem[] = [
     id: 'thanayama',
     name: 'Thanayama',
     tagline: 'Hospitality & Accommodation Management',
+    accentColor: '#0EA5E9',
     url: 'https://thanayama.com/',
     logoLight: '/logos/thanayama.png',
     logoDark: '/logos/thanayama-dark.png',
@@ -106,6 +112,7 @@ const products: ProductItem[] = [
     id: 'pharmacy',
     name: 'Pharmacy Management System',
     tagline: 'Pharmacy Operations & Stock Control',
+    accentColor: '#14B8A6',
     summary: 'Pharmacy operations and inventory records.',
     details:
       'Designed specifically for pharmacies and medical dispensaries to maintain strict stock control, monitor drug expiry, and process high-speed sales.',
@@ -122,6 +129,7 @@ const products: ProductItem[] = [
     id: 'invoicing',
     name: 'Invoicing Systems',
     tagline: 'Billing & Receivable Administration',
+    accentColor: '#0284C7',
     summary: 'Invoice preparation and billing administration.',
     details:
       'A streamlined, lightweight billing system for service businesses, consultants, traders, and distribution operations needing prompt invoice issuance.',
@@ -138,7 +146,7 @@ const products: ProductItem[] = [
 
 export default function SaaSPage() {
   return (
-    <div style={{ background: '#FFFFFF' }}>
+    <div className="kw-section-base" style={{ background: 'var(--bg-base)', transition: 'background 0.3s ease' }}>
       {/* ── Edge-to-edge Hero Section matching Home Page Design & Typography ── */}
       <section
         style={{
@@ -378,28 +386,68 @@ export default function SaaSPage() {
         </div>
       </section>
 
-      {/* ── Product List ── */}
-      <section style={{ paddingTop: '56px', paddingBottom: '32px' }}>
+      {/* ── Product List with Brand Color Animated Rotating Borders ── */}
+      <section className="kw-section-base" style={{ paddingTop: '56px', paddingBottom: '32px', background: 'var(--bg-base)' }}>
         <div className="container-max">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '36px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '42px' }}>
             {products.map((product) => (
-              <div
+              <motion.div
                 key={product.id}
                 id={product.id}
-                className="saas-product-card"
+                initial={{ opacity: 0, y: 35 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                className="saas-card-wrapper"
                 style={{
                   position: 'relative',
-                  background: '#FFFFFF',
-                  borderRadius: '16px',
-                  border: '1.5px solid #CBD5E1',
-                  padding: '36px 32px',
-                  scrollMarginTop: '110px',
+                  borderRadius: '20px',
+                  padding: '2px',
                   overflow: 'hidden',
-                  transition: 'border-color 0.25s ease, box-shadow 0.25s ease',
-                  boxShadow: '0 4px 20px rgba(0, 0, 0, 0.03)',
+                  scrollMarginTop: '110px',
+                  boxShadow: `0 8px 30px rgba(0, 0, 0, 0.04), 0 0 30px ${product.accentColor}18`,
+                  transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-3px)';
+                  e.currentTarget.style.boxShadow = `0 18px 45px rgba(0, 0, 0, 0.08), 0 0 40px ${product.accentColor}32`;
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = `0 8px 30px rgba(0, 0, 0, 0.04), 0 0 30px ${product.accentColor}18`;
                 }}
               >
-                {/* ── Background UI Visual (Ginum & SaaS Platforms) ── */}
+                {/* Continuous Rotating Animated Border Beam Matching Project Color */}
+                <div
+                  className="saas-border-spinner"
+                  style={{
+                    position: 'absolute',
+                    top: '50%',
+                    left: '50%',
+                    width: '2400px',
+                    height: '2400px',
+                    background: `conic-gradient(from 0deg, transparent 0deg 220deg, ${product.accentColor}25 260deg, ${product.accentColor} 310deg, #FFFFFF 345deg, ${product.accentColor} 360deg)`,
+                    animation: 'spinBorder 7s linear infinite',
+                    zIndex: 1,
+                    pointerEvents: 'none',
+                  }}
+                />
+
+                {/* Inner Card Surface */}
+                <div
+                  className="saas-product-card kw-card"
+                  style={{
+                    position: 'relative',
+                    zIndex: 2,
+                    background: 'var(--bg-card)',
+                    borderRadius: '18px',
+                    padding: '36px 32px',
+                    overflow: 'hidden',
+                    height: '100%',
+                    boxSizing: 'border-box',
+                  }}
+                >
+                  {/* ── Background UI Visual (Ginum & SaaS Platforms) ── */}
                 {product.bgImage && (
                   <div
                     className="saas-card-bg-wrap"
@@ -425,7 +473,7 @@ export default function SaaSPage() {
                         backgroundPosition: product.bgPosition || 'center 35%',
                         backgroundSize: 'cover',
                         backgroundRepeat: 'no-repeat',
-                        opacity: 0.50,
+                        opacity: 0.38,
                         filter: 'contrast(1.05) saturate(1.10)',
                         transition:
                           'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease',
@@ -444,14 +492,14 @@ export default function SaaSPage() {
                       }}
                     />
 
-                    {/* Left-to-Right Protective Gradient: Dark Mode */}
+                    {/* Left-to-Right Protective Gradient: Dark Mode (High Contrast Dark Slate) */}
                     <div
                       className="saas-card-vignette-dark"
                       style={{
                         position: 'absolute',
                         inset: 0,
                         background:
-                          'linear-gradient(90deg, #0E223D 0%, #0E223D 28%, rgba(14, 34, 61, 0.94) 50%, rgba(14, 34, 61, 0.65) 75%, rgba(14, 34, 61, 0.18) 100%)',
+                          'linear-gradient(90deg, rgba(11, 18, 33, 0.95) 0%, rgba(11, 18, 33, 0.88) 35%, rgba(11, 18, 33, 0.85) 65%, rgba(11, 18, 33, 0.70) 100%)',
                         pointerEvents: 'none',
                       }}
                     />
@@ -471,7 +519,7 @@ export default function SaaSPage() {
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                      {product.logoLight && (
+                      {product.logoLight ? (
                         <div style={{ display: 'inline-flex', alignItems: 'center' }}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
@@ -485,16 +533,82 @@ export default function SaaSPage() {
                             src={product.logoDark}
                             alt={`${product.name} logo`}
                             className="saas-logo-dark"
-                            style={{ maxHeight: '36px', maxWidth: '140px', objectFit: 'contain' }}
+                            style={{
+                              maxHeight: '36px',
+                              maxWidth: '140px',
+                              objectFit: 'contain',
+                            }}
                           />
+                        </div>
+                      ) : product.id === 'pharmacy' ? (
+                        <div
+                          style={{
+                            width: '42px',
+                            height: '42px',
+                            borderRadius: '10px',
+                            background: 'rgba(16, 185, 129, 0.15)',
+                            color: '#10B981',
+                            border: '1px solid rgba(16, 185, 129, 0.3)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0,
+                          }}
+                        >
+                          <svg
+                            width="22"
+                            height="22"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" />
+                            <path d="m8.5 8.5 7 7" />
+                          </svg>
+                        </div>
+                      ) : (
+                        <div
+                          style={{
+                            width: '42px',
+                            height: '42px',
+                            borderRadius: '10px',
+                            background: 'rgba(0, 174, 239, 0.15)',
+                            color: '#00AEEF',
+                            border: '1px solid rgba(0, 174, 239, 0.3)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0,
+                          }}
+                        >
+                          <svg
+                            width="22"
+                            height="22"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                            <polyline points="10 9 9 9 8 9" />
+                          </svg>
                         </div>
                       )}
                       <h2
+                        className="kw-heading saas-product-title"
                         style={{
                           fontFamily: 'Inter, sans-serif',
                           fontSize: '1.65rem',
                           fontWeight: 800,
-                          color: '#0A192F',
+                          color: 'var(--text-primary)',
                           margin: 0,
                         }}
                       >
@@ -506,14 +620,14 @@ export default function SaaSPage() {
                       style={{
                         fontSize: '0.9rem',
                         fontWeight: 600,
-                        color: '#004FEB',
-                        background: 'rgba(238, 244, 255, 0.92)',
+                        color: product.accentColor,
+                        background: `${product.accentColor}12`,
                         backdropFilter: 'blur(8px)',
                         WebkitBackdropFilter: 'blur(8px)',
-                        border: '1px solid rgba(0, 79, 235, 0.22)',
+                        border: `1px solid ${product.accentColor}35`,
                         padding: '5px 14px',
                         borderRadius: '6px',
-                        boxShadow: '0 2px 6px rgba(0, 79, 235, 0.08)',
+                        boxShadow: `0 2px 6px ${product.accentColor}15`,
                       }}
                     >
                       {product.tagline}
@@ -521,11 +635,11 @@ export default function SaaSPage() {
                   </div>
 
                   <p
-                    className="saas-card-summary"
+                    className="saas-card-summary kw-heading"
                     style={{
                       fontSize: '1.05rem',
                       fontWeight: 700,
-                      color: '#0A192F',
+                      color: 'var(--text-primary)',
                       marginBottom: '8px',
                     }}
                   >
@@ -533,12 +647,12 @@ export default function SaaSPage() {
                   </p>
 
                   <p
-                    className="saas-card-details"
+                    className="saas-card-details kw-subheading"
                     style={{
                       fontSize: '0.96rem',
                       lineHeight: 1.65,
-                      color: '#1E293B',
-                      fontWeight: 600,
+                      color: 'var(--text-secondary)',
+                      fontWeight: 500,
                       marginBottom: '24px',
                       maxWidth: '740px',
                     }}
@@ -547,10 +661,11 @@ export default function SaaSPage() {
                   </p>
 
                   <h4
+                    className="kw-heading"
                     style={{
                       fontSize: '0.9rem',
                       fontWeight: 800,
-                      color: '#0A192F',
+                      color: 'var(--text-primary)',
                       textTransform: 'uppercase',
                       letterSpacing: '0.04em',
                       marginBottom: '14px',
@@ -559,40 +674,93 @@ export default function SaaSPage() {
                       gap: '8px',
                     }}
                   >
-                    <span style={{ width: '4px', height: '14px', background: '#004FEB', borderRadius: '2px' }}></span>
+                    <span style={{ width: '4px', height: '14px', background: product.accentColor, borderRadius: '2px' }}></span>
                     Key Capabilities
                   </h4>
 
+                  {/* ── Option 1: Modern Glassmorphic Glow Chips (Symmetrical 3x2 Grid) ── */}
                   <div
+                    className="saas-capabilities-grid"
                     style={{
                       display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
                       gap: '12px',
-                      marginBottom: '28px',
+                      marginBottom: '32px',
                     }}
                   >
                     {product.features.map((feature, i) => (
-                      <div
+                      <motion.div
                         key={i}
-                        className="saas-capability-item"
+                        className="saas-capability-chip"
+                        initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                        viewport={{ once: true, margin: '-20px' }}
+                        transition={{
+                          duration: 0.45,
+                          delay: i * 0.08,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
                         style={{
                           display: 'flex',
                           alignItems: 'center',
-                          gap: '10px',
-                          fontSize: '0.92rem',
-                          color: '#0A192F',
+                          gap: '12px',
+                          fontSize: '0.91rem',
+                          color: '#0F172A',
                           fontWeight: 600,
-                          background: '#FFFFFF',
-                          padding: '12px 18px',
-                          borderRadius: '10px',
-                          border: '1.5px solid #CBD5E1',
-                          boxShadow: '0 3px 10px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04)',
-                          transition: 'all 0.2s ease',
+                          background: 'rgba(255, 255, 255, 0.82)',
+                          backdropFilter: 'blur(12px)',
+                          WebkitBackdropFilter: 'blur(12px)',
+                          padding: '13px 18px',
+                          borderRadius: '12px',
+                          border: `1.5px solid rgba(0, 0, 0, 0.06)`,
+                          boxShadow: `0 3px 12px rgba(0, 0, 0, 0.03), 0 0 0 1px ${product.accentColor}12`,
+                          transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+                          cursor: 'default',
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.transform = 'translateY(-2px)';
+                          e.currentTarget.style.background = '#FFFFFF';
+                          e.currentTarget.style.borderColor = `${product.accentColor}55`;
+                          e.currentTarget.style.boxShadow = `0 10px 24px -4px ${product.accentColor}25, 0 0 16px ${product.accentColor}18`;
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.transform = 'translateY(0)';
+                          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.82)';
+                          e.currentTarget.style.borderColor = 'rgba(0, 0, 0, 0.06)';
+                          e.currentTarget.style.boxShadow = `0 3px 12px rgba(0, 0, 0, 0.03), 0 0 0 1px ${product.accentColor}12`;
                         }}
                       >
-                        <span style={{ color: '#004FEB', fontWeight: 800, fontSize: '1rem', flexShrink: 0 }}>✓</span>
-                        <span style={{ lineHeight: 1.4 }}>{feature}</span>
-                      </div>
+                        {/* Luminous Glowing Node Badge */}
+                        <div
+                          style={{
+                            width: '24px',
+                            height: '24px',
+                            borderRadius: '7px',
+                            background: `${product.accentColor}14`,
+                            border: `1px solid ${product.accentColor}35`,
+                            color: product.accentColor,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0,
+                            boxShadow: `0 0 10px ${product.accentColor}22`,
+                          }}
+                        >
+                          <svg
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="3.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                        </div>
+                        <span style={{ lineHeight: 1.45, color: '#0F172A' }}>{feature}</span>
+                      </motion.div>
                     ))}
                   </div>
 
@@ -602,19 +770,7 @@ export default function SaaSPage() {
                         href={product.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{
-                          textDecoration: 'none',
-                          background: '#004FEB',
-                          color: '#FFFFFF',
-                          fontWeight: 600,
-                          fontSize: '0.9rem',
-                          padding: '10px 22px',
-                          borderRadius: '8px',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '6px',
-                          boxShadow: '0 2px 8px rgba(0, 79, 235, 0.25)',
-                        }}
+                        className="saas-btn-primary"
                       >
                         Visit {product.name} ↗
                       </a>
@@ -622,46 +778,38 @@ export default function SaaSPage() {
 
                     <Link
                       href={`/contact?product=${encodeURIComponent(product.name)}`}
-                      style={{
-                        textDecoration: 'none',
-                        background: product.url ? 'rgba(0, 79, 235, 0.08)' : '#004FEB',
-                        color: product.url ? '#004FEB' : '#FFFFFF',
-                        fontWeight: 600,
-                        fontSize: '0.9rem',
-                        padding: '10px 22px',
-                        borderRadius: '8px',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                      }}
+                      className={product.url ? 'saas-btn-secondary' : 'saas-btn-primary'}
                     >
                       Request Demo &gt;
                     </Link>
 
                     <Link
                       href="/quickassist"
-                      style={{
-                        textDecoration: 'none',
-                        background: '#FFFFFF',
-                        color: '#475569',
-                        border: '1px solid #CBD5E1',
-                        fontWeight: 600,
-                        fontSize: '0.9rem',
-                        padding: '10px 20px',
-                        borderRadius: '8px',
-                      }}
+                      className="saas-btn-outline"
                     >
                       Replacing an existing system?
                     </Link>
                   </div>
                 </div>
               </div>
+            </motion.div>
             ))}
           </div>
         </div>
       </section>
 
       <BottomCTASection />
+
+      <style jsx global>{`
+        @keyframes spinBorder {
+          0% {
+            transform: translate(-50%, -50%) rotate(0deg);
+          }
+          100% {
+            transform: translate(-50%, -50%) rotate(360deg);
+          }
+        }
+      `}</style>
     </div>
   );
 }

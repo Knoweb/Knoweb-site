@@ -3,6 +3,14 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { submitLeadToStrapi } from '@/lib/strapi';
+import { CrowdCanvas } from '@/components/ui/skiper39';
+import {
+    TechEmailIcon,
+    TechPhoneIcon,
+    TechWhatsappIcon,
+    TechLocationIcon,
+    TechSendIcon,
+} from '@/components/ui/TechGlowIcons';
 
 interface LeafletMapInstance {
     remove: () => void;
@@ -90,23 +98,23 @@ export default function ContactPage() {
             // Position zoom controls in the top-right corner
             L.control.zoom({ position: 'topright' }).addTo(map);
 
-            // OpenStreetMap Standard Tiles (100% Free, No API Key Required)
+            // OpenStreetMap Standard Tiles
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
                 maxZoom: 19,
                 subdomains: ['a', 'b', 'c'],
             }).addTo(map);
 
-            // Sleek Custom Red Marker Pin matching reference
-            const redPinIcon = L.divIcon({
+            // Sleek Custom Marker Pin
+            const pinIcon = L.divIcon({
                 className: 'custom-map-pin',
                 html: `
                     <div style="position: relative; display: flex; flex-direction: column; align-items: center; cursor: pointer;">
-                        <div style="position: absolute; bottom: 3px; width: 14px; height: 14px; border-radius: 50%; background: rgba(234, 67, 53, 0.4); animation: mapBeaconPulse 2s cubic-bezier(0, 0.2, 0.8, 1) infinite;"></div>
-                        <svg width="34" height="42" viewBox="0 0 24 30" fill="none" style="filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)) drop-shadow(0 0 12px rgba(234,67,53,0.7)); transform: translateY(-2px);">
-                            <path d="M12 0C5.37 0 0 5.37 0 12C0 20.25 10.5 28.88 11.25 29.5C11.47 29.68 11.73 29.78 12 29.78C12.27 29.78 12.53 29.68 12.75 29.5C13.5 28.88 24 20.25 24 12C24 5.37 18.63 0 12 0Z" fill="#EA4335"/>
+                        <div style="position: absolute; bottom: 3px; width: 14px; height: 14px; border-radius: 50%; background: rgba(0, 102, 255, 0.4); animation: mapBeaconPulse 2s cubic-bezier(0, 0.2, 0.8, 1) infinite;"></div>
+                        <svg width="34" height="42" viewBox="0 0 24 30" fill="none" style="filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3)); transform: translateY(-2px);">
+                            <path d="M12 0C5.37 0 0 5.37 0 12C0 20.25 10.5 28.88 11.25 29.5C11.47 29.68 11.73 29.78 12 29.78C12.27 29.78 12.53 29.68 12.75 29.5C13.5 28.88 24 20.25 24 12C24 5.37 18.63 0 12 0Z" fill="#0066FF"/>
                             <circle cx="12" cy="11" r="4.5" fill="#FFFFFF"/>
-                            <circle cx="12" cy="11" r="2.2" fill="#B31412"/>
+                            <circle cx="12" cy="11" r="2.2" fill="#004FEB"/>
                         </svg>
                     </div>
                 `,
@@ -115,17 +123,20 @@ export default function ContactPage() {
                 popupAnchor: [0, -38],
             });
 
-            const marker = L.marker(pinCoords, { icon: redPinIcon });
+            const marker = L.marker(pinCoords, { icon: pinIcon });
             marker.addTo(map);
             marker.bindPopup(`
                 <div style="font-family: Inter, sans-serif; padding: 4px 6px; min-width: 190px;">
                     <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
-                        <span style="width: 7px; height: 7px; border-radius: 50%; background: #00E5FF; box-shadow: 0 0 6px #00E5FF;"></span>
-                        <span style="font-weight: 700; color: #FFFFFF; font-size: 13px;">Knoweb (Pvt) Ltd</span>
+                        <span style="width: 7px; height: 7px; border-radius: 50%; background: #0066FF;"></span>
+                        <span style="font-weight: 700; color: #0A192F; font-size: 13px;">Knoweb (Pvt) Ltd</span>
                     </div>
-                    <div style="color: #CBD5E1; font-size: 11.5px; line-height: 1.45;">
+                    <div style="color: #475569; font-size: 11.5px; line-height: 1.45;">
                         No. 11/1/2, Udugama Road,<br/>Makuluwa, Galle, Sri Lanka
                     </div>
+                    <a href="https://maps.google.com/?q=6.0428,80.2186" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 600; color: #0066FF; text-decoration: none;">
+                        Open in Google Maps &rarr;
+                    </a>
                 </div>
             `).openPopup();
 
@@ -166,7 +177,6 @@ export default function ContactPage() {
         return () => {
             if (mapInstance) {
                 mapInstance.remove();
-                mapInstance = null;
             }
         };
     }, []);
@@ -177,14 +187,20 @@ export default function ContactPage() {
         setErrorMessage(null);
 
         try {
-            const res = await submitLeadToStrapi(formData);
-            if (res.success) {
-                setSubmitted(true);
-            } else {
-                setErrorMessage(res.message || 'Something went wrong. Please try again.');
-            }
+            await submitLeadToStrapi({
+                name: formData.name,
+                email: formData.email,
+                company: formData.company || undefined,
+                role: formData.role || undefined,
+                inquiry: formData.inquiry,
+                message: formData.message,
+            });
+
+            setSubmitted(true);
         } catch (err: unknown) {
-            setErrorMessage(err instanceof Error ? err.message : 'Failed to submit form. Please try again.');
+            console.error('Lead submission failed:', err);
+            const message = err instanceof Error ? err.message : 'Failed to submit form. Please try again.';
+            setErrorMessage(message);
         } finally {
             setIsSubmitting(false);
         }
@@ -204,19 +220,38 @@ export default function ContactPage() {
                     borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
                 }}
             >
-                {/* Embedded Right-Side Interactive Leaflet Map */}
+                {/* ── Right-Side Feature Visual: Dynamic Animated Crowd (Option 2) ── */}
                 <div
-                    ref={mapContainerRef}
-                    className="contact-map-bg"
+                    className="contact-crowd-stage"
                     style={{
                         position: 'absolute',
                         top: 0,
                         right: 0,
                         bottom: 0,
-                        zIndex: 0,
-                        background: '#0a1628 url(/galle-map.jpg) center 35%/cover no-repeat',
+                        width: '58%',
+                        zIndex: 2,
+                        overflow: 'hidden',
+                        display: 'flex',
+                        alignItems: 'flex-end',
+                        pointerEvents: 'none',
+                        maskImage:
+                            'linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.4) 10%, rgba(0, 0, 1) 25%)',
+                        WebkitMaskImage:
+                            'linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.4) 10%, rgba(0, 0, 1) 25%)',
                     }}
-                />
+                >
+                    <CrowdCanvas
+                        src="https://cdn.21st.dev/assets/localized/abdb8990a7bef8c2f5af3e45f0a3c969c4b0603fba8be92e81347de4ea4e1ed7.png"
+                        rows={15}
+                        cols={7}
+                        className="w-full h-full"
+                        style={{
+                            width: '100%',
+                            height: '100%',
+                            filter: 'invert(1) opacity(0.92) drop-shadow(0 2px 14px rgba(0, 229, 255, 0.35))',
+                        }}
+                    />
+                </div>
 
                 {/* Ambient Pulsating Glow 1 (Violet / Purple) */}
                 <div
@@ -279,68 +314,7 @@ export default function ContactPage() {
                     }}
                 />
 
-                {/* Custom Map Styles */}
-                <style>{`
-                    @keyframes mapBeaconPulse {
-                        0% {
-                            transform: scale(0.7);
-                            opacity: 0.95;
-                        }
-                        70% {
-                            transform: scale(2.5);
-                            opacity: 0;
-                        }
-                        100% {
-                            transform: scale(2.5);
-                            opacity: 0;
-                        }
-                    }
-
-                    .contact-map-bg {
-                        width: 64%;
-                    }
-
-                    @media (max-width: 768px) {
-                        .contact-map-bg {
-                            width: 100%;
-                            opacity: 0.55;
-                        }
-                    }
-
-                    .leaflet-popup-content-wrapper {
-                        background: rgba(13, 32, 59, 0.94) !important;
-                        backdrop-filter: blur(12px) !important;
-                        -webkit-backdrop-filter: blur(12px) !important;
-                        color: #FFFFFF !important;
-                        border: 1px solid rgba(0, 229, 255, 0.35) !important;
-                        border-radius: 12px !important;
-                        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45) !important;
-                    }
-
-                    .leaflet-popup-tip {
-                        background: rgba(13, 32, 59, 0.94) !important;
-                    }
-
-                    .leaflet-popup-close-button {
-                        color: #94A3B8 !important;
-                        padding: 6px !important;
-                    }
-
-                    .leaflet-control-zoom a {
-                        background: rgba(13, 32, 59, 0.88) !important;
-                        color: #FFFFFF !important;
-                        border-color: rgba(255, 255, 255, 0.15) !important;
-                        backdrop-filter: blur(8px) !important;
-                        -webkit-backdrop-filter: blur(8px) !important;
-                    }
-
-                    .leaflet-control-zoom a:hover {
-                        background: #004FEB !important;
-                        color: #FFFFFF !important;
-                    }
-                `}</style>
-
-                {/* Edge-to-edge Content Container with Left Alignment matching Home */}
+                {/* Edge-to-edge Content Container */}
                 <div
                     className="container-max"
                     style={{
@@ -377,7 +351,7 @@ export default function ContactPage() {
                             <span style={{ color: '#E2E8F0', fontWeight: 500 }}>Contact</span>
                         </div>
 
-                        {/* Main Headline (H1): Exact styling as Home Hero (Light 300 weight, pure white) */}
+                        {/* Main Headline (H1) */}
                         <h1
                             style={{
                                 fontFamily:
@@ -393,7 +367,7 @@ export default function ContactPage() {
                             Start a Conversation
                         </h1>
 
-                        {/* Description Paragraph: Exact styling as Home Hero (400 weight, #94A3B8, max-width ~620px) */}
+                        {/* Description Paragraph */}
                         <p
                             style={{
                                 fontFamily:
@@ -406,260 +380,406 @@ export default function ContactPage() {
                                 margin: 0,
                             }}
                         >
-                            Whether you need a platform demo, a custom software discussion, or simply want to explore your options — we are ready to talk.
+                            Whether you need a platform demo, a custom software discussion, or
+                            simply want to explore your options — we are ready to talk.
                         </p>
                     </div>
                 </div>
             </section>
 
-            <section className="section-pad">
-                <div className="container-max">
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '64px', alignItems: 'start' }}>
-                        {/* Left — info */}
-                        <div>
-                            <h2 style={{ fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: '1.5rem', color: '#0A0F1E', marginBottom: '20px' }}>
-                                Choose How to Connect
-                            </h2>
-                            <p style={{ color: '#6B7280', lineHeight: 1.7, marginBottom: '40px', fontSize: '0.95rem' }}>
-                                Our solutions team is available to discuss your requirements, answer questions, and guide you to the right solution path.
-                            </p>
+            {/* ── Contact Form & Direct Channels (Modern Luxury Redesign) ── */}
+            <section className="contact-section-wrap">
+                {/* Ambient Decorative Glow Elements in Background */}
+                <div
+                    style={{
+                        position: 'absolute',
+                        top: '10%',
+                        left: '-5%',
+                        width: '500px',
+                        height: '500px',
+                        borderRadius: '50%',
+                        background: 'radial-gradient(circle, rgba(0, 229, 255, 0.08) 0%, transparent 70%)',
+                        pointerEvents: 'none',
+                        filter: 'blur(70px)',
+                        zIndex: 0,
+                    }}
+                />
+                <div
+                    style={{
+                        position: 'absolute',
+                        bottom: '5%',
+                        right: '-5%',
+                        width: '600px',
+                        height: '600px',
+                        borderRadius: '50%',
+                        background: 'radial-gradient(circle, rgba(168, 85, 247, 0.08) 0%, transparent 70%)',
+                        pointerEvents: 'none',
+                        filter: 'blur(80px)',
+                        zIndex: 0,
+                    }}
+                />
 
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '40px' }}>
-                                {[
-                                    {
-                                        icon: (
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                                <path d="M3 5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z" stroke="#0057FF" strokeWidth="1.3" />
-                                                <path d="M3 7l7 5 7-5" stroke="#0057FF" strokeWidth="1.3" strokeLinecap="round" />
-                                            </svg>
-                                        ),
-                                        label: 'Email',
-                                        value: 'info@knowebsolutions.com',
-                                        href: 'mailto:info@knowebsolutions.com',
-                                    },
-                                    {
-                                        icon: (
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                                <path d="M3 4a1 1 0 011-1h3l1.5 4-2 1.5a11 11 0 005 5L13 12l4 1.5v3a1 1 0 01-1 1C7 18 2 13 2 5a1 1 0 011-1z" stroke="#0057FF" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        ),
-                                        label: 'Phone',
-                                        value: '0711 102 102',
-                                        href: 'tel:0711102102',
-                                    },
-                                    {
-                                        icon: (
-                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366">
-                                                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 1.67c4.54 0 8.24 3.7 8.24 8.24 0 2.2-.86 4.27-2.42 5.82a8.19 8.19 0 01-5.82 2.42c-1.48 0-2.93-.39-4.21-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.64c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.35-.77-1.85c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.31z" />
-                                            </svg>
-                                        ),
-                                        label: 'WhatsApp',
-                                        value: '0711 102 102',
-                                        href: 'https://wa.me/94711102102',
-                                    },
-                                    {
-                                        icon: (
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                                <path d="M10 2C6.69 2 4 4.69 4 8c0 5 6 10 6 10s6-5 6-10c0-3.31-2.69-6-6-6z" stroke="#0057FF" strokeWidth="1.3" />
-                                                <circle cx="10" cy="8" r="2" stroke="#0057FF" strokeWidth="1.3" />
-                                            </svg>
-                                        ),
-                                        label: 'Location',
-                                        value: 'No. 11/1/2, Udugama Road, Makuluwa, Galle, Sri Lanka',
-                                    },
-                                ].map((item) => (
-                                    <div key={item.label} style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                                        <div className="icon-box" style={{ width: '40px', height: '40px', borderRadius: '8px', margin: 0, flexShrink: 0 }}>
-                                            {item.icon}
-                                        </div>
+                <div className="container-max" style={{ position: 'relative', zIndex: 1 }}>
+                    <div
+                        style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                            gap: '48px',
+                            alignItems: 'start',
+                        }}
+                    >
+                        {/* ── Left column: Direct Channels + Interactive Map ── */}
+                        <div>
+                            <div style={{ marginBottom: '32px' }}>
+                                <div
+                                    style={{
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '8px',
+                                        padding: '6px 14px',
+                                        borderRadius: '999px',
+                                        background: 'rgba(0, 174, 239, 0.10)',
+                                        border: '1px solid rgba(0, 174, 239, 0.25)',
+                                        color: '#00AEEF',
+                                        fontSize: '0.82rem',
+                                        fontWeight: 700,
+                                        letterSpacing: '0.04em',
+                                        textTransform: 'uppercase',
+                                        marginBottom: '16px',
+                                    }}
+                                >
+                                    <span
+                                        style={{
+                                            width: '6px',
+                                            height: '6px',
+                                            borderRadius: '50%',
+                                            background: '#00E5FF',
+                                            boxShadow: '0 0 8px #00E5FF',
+                                        }}
+                                    />
+                                    Direct Channels
+                                </div>
+
+                                <h2
+                                    className="kw-heading"
+                                    style={{
+                                        fontSize: 'clamp(1.75rem, 2.5vw, 2.3rem)',
+                                        fontWeight: 800,
+                                        letterSpacing: '-0.025em',
+                                        lineHeight: 1.2,
+                                        marginBottom: '12px',
+                                    }}
+                                >
+                                    We respond within one business day.
+                                </h2>
+                                <p
+                                    className="kw-subheading"
+                                    style={{
+                                        fontSize: '0.98rem',
+                                        lineHeight: 1.65,
+                                    }}
+                                >
+                                    Choose the channel that suits your preference. For urgent production matters or rapid estimates, WhatsApp provides the fastest response.
+                                </p>
+                            </div>
+
+                            {/* Contact Method Sleek Minimalist Rows */}
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '32px' }}>
+                                {/* Email Address */}
+                                <a
+                                    href="mailto:contact@knowebsolutions.com"
+                                    className="contact-minimal-row"
+                                >
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
+                                        <TechEmailIcon size={34} color="#0055FF" idPrefix="contact-email" />
                                         <div>
-                                            <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#9CA3AF', marginBottom: '2px' }}>{item.label}</div>
-                                            {item.href ? (
-                                                <a
-                                                    href={item.href}
-                                                    target={item.href.startsWith('http') ? '_blank' : undefined}
-                                                    rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                                                    style={{
-                                                        textDecoration: 'none',
-                                                        fontWeight: 600,
-                                                        color: '#0A0F1E',
-                                                        fontSize: '0.95rem',
-                                                        transition: 'color 0.2s ease',
-                                                    }}
-                                                    onMouseEnter={(e) => (e.currentTarget.style.color = '#0057FF')}
-                                                    onMouseLeave={(e) => (e.currentTarget.style.color = '#0A0F1E')}
-                                                >
-                                                    {item.value}
-                                                </a>
-                                            ) : (
-                                                <div style={{ fontWeight: 600, color: '#0A0F1E', fontSize: '0.95rem' }}>{item.value}</div>
-                                            )}
+                                            <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                                                Email Address
+                                            </div>
+                                            <div className="kw-heading" style={{ fontSize: '1rem', fontWeight: 700, marginTop: '2px' }}>
+                                                contact@knowebsolutions.com
+                                            </div>
                                         </div>
                                     </div>
-                                ))}
+                                    <div className="contact-row-arrow" style={{ color: '#0055FF', display: 'flex', alignItems: 'center' }}>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M5 12h14" />
+                                            <path d="m12 5 7 7-7 7" />
+                                        </svg>
+                                    </div>
+                                </a>
+
+                                {/* Direct Phone */}
+                                <a
+                                    href="tel:+94711102102"
+                                    className="contact-minimal-row"
+                                >
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
+                                        <TechPhoneIcon size={34} color="#0055FF" idPrefix="contact-phone" />
+                                        <div>
+                                            <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                                                Direct Phone
+                                            </div>
+                                            <div className="kw-heading" style={{ fontSize: '1rem', fontWeight: 700, marginTop: '2px' }}>
+                                                +94 71 110 2102
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="contact-row-arrow" style={{ color: '#0055FF', display: 'flex', alignItems: 'center' }}>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M5 12h14" />
+                                            <path d="m12 5 7 7-7 7" />
+                                        </svg>
+                                    </div>
+                                </a>
+
+                                {/* Instant WhatsApp */}
+                                <a
+                                    href="https://wa.me/94711102102"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="contact-minimal-row"
+                                >
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
+                                        <TechWhatsappIcon size={34} color="#0055FF" idPrefix="contact-wa" />
+                                        <div>
+                                            <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                                                Instant WhatsApp
+                                            </div>
+                                            <div className="kw-heading" style={{ fontSize: '1rem', fontWeight: 700, marginTop: '2px' }}>
+                                                +94 71 110 2102
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="contact-row-arrow" style={{ color: '#0055FF', display: 'flex', alignItems: 'center' }}>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M5 12h14" />
+                                            <path d="m12 5 7 7-7 7" />
+                                        </svg>
+                                    </div>
+                                </a>
+
+                                {/* Headquarters Location */}
+                                <a
+                                    href="https://maps.google.com/?q=6.0428,80.2186"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="contact-minimal-row"
+                                >
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
+                                        <TechLocationIcon size={34} color="#0055FF" idPrefix="contact-loc" />
+                                        <div>
+                                            <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                                                Headquarters Location
+                                            </div>
+                                            <div className="kw-heading" style={{ fontSize: '0.96rem', fontWeight: 700, marginTop: '2px' }}>
+                                                No. 11/1/2, Udugama Road, Makuluwa, Galle
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="contact-row-arrow" style={{ color: '#0055FF', display: 'flex', alignItems: 'center' }}>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M5 12h14" />
+                                            <path d="m12 5 7 7-7 7" />
+                                        </svg>
+                                    </div>
+                                </a>
                             </div>
 
-                            {/* Quick links */}
-                            <div style={{ background: '#F8FAFF', border: '1px solid #E5E7EB', borderRadius: '12px', padding: '24px', marginBottom: '20px' }}>
-                                <div style={{ fontWeight: 700, color: '#0A0F1E', fontSize: '0.9rem', marginBottom: '16px' }}>Quick Actions</div>
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                                    {[
-                                        { label: 'Request a Demo', href: '#contact-form' },
-                                        { label: 'Explore SaaS Products', href: '/saas' },
-                                        { label: 'Explore Practical ERP', href: '/erp' },
-                                        { label: 'Explore Solutions', href: '/solutions' },
-                                        { label: 'Development & Services', href: '/services' },
-                                    ].map((a) => (
-                                        <Link key={a.label} href={a.href} style={{
-                                             display: 'flex',
-                                             alignItems: 'center',
-                                             justifyContent: 'space-between',
-                                             color: '#374151',
-                                             textDecoration: 'none',
-                                             fontSize: '0.875rem',
-                                             padding: '10px 12px',
-                                             background: '#fff',
-                                             border: '1px solid #E5E7EB',
-                                             borderRadius: '8px',
-                                             fontWeight: 500,
-                                         }}>
-                                            {a.label}
-                                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                                                <path d="M2 6H10M6 2L10 6L6 10" stroke="#004FEB" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </Link>
-                                    ))}
-                                </div>
-                            </div>
+                            {/* ── Interactive Map Card ── */}
+                            <div className="contact-map-card">
+                                <div
+                                    style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'space-between',
+                                        marginBottom: '16px',
+                                    }}
+                                >
+                                    <div>
+                                        <h3 className="kw-heading" style={{ fontSize: '1rem', fontWeight: 800, margin: 0 }}>
+                                            Visit Our Office
+                                        </h3>
+                                        <p className="kw-subheading" style={{ fontSize: '0.82rem', margin: '3px 0 0' }}>
+                                            Galle, Southern Province, Sri Lanka
+                                        </p>
+                                    </div>
 
-                            {/* QuickAssist Urgent Support Highlight Box */}
-                            <div style={{
-                                background: '#FFFFFF',
-                                border: '2px solid #004FEB',
-                                borderRadius: '12px',
-                                padding: '24px',
-                                boxShadow: '0 4px 18px rgba(0,79,235,0.08)'
-                            }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#004FEB', fontWeight: 700, fontSize: '0.78rem', textTransform: 'uppercase', marginBottom: '8px' }}>
-                                    <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#004FEB' }} />
-                                    Urgent Problem Guidance
+                                    <a
+                                        href="https://maps.google.com/?q=6.0428,80.2186"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        style={{
+                                            display: 'inline-flex',
+                                            alignItems: 'center',
+                                            gap: '6px',
+                                            padding: '8px 16px',
+                                            borderRadius: '999px',
+                                            background: 'linear-gradient(135deg, rgba(0, 174, 239, 0.15) 0%, rgba(37, 99, 235, 0.15) 100%)',
+                                            border: '1px solid rgba(0, 174, 239, 0.35)',
+                                            color: '#00AEEF',
+                                            fontWeight: 700,
+                                            fontSize: '0.82rem',
+                                            textDecoration: 'none',
+                                            transition: 'all 0.2s ease',
+                                        }}
+                                    >
+                                        <span>Directions</span>
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                                            <polyline points="7 7 17 7 17 17"></polyline>
+                                        </svg>
+                                    </a>
                                 </div>
-                                <h3 style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.2rem', fontWeight: 800, color: '#0A192F', marginBottom: '6px' }}>
-                                    QuickAssist Triage
-                                </h3>
-                                <p style={{ color: '#475569', fontSize: '0.86rem', lineHeight: 1.5, marginBottom: '16px' }}>
-                                    Facing software errors, an unresponsive developer, or a broken system? Get fast technical assessment and clear next steps.
-                                </p>
-                                <Link href="/quickassist" style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '6px',
-                                    color: '#004FEB',
-                                    fontWeight: 700,
-                                    fontSize: '0.9rem',
-                                    textDecoration: 'none'
-                                }}>
-                                    Go to QuickAssist &gt;
-                                </Link>
+
+                                <div
+                                    ref={mapContainerRef}
+                                    style={{
+                                        width: '100%',
+                                        height: '240px',
+                                        borderRadius: '12px',
+                                        overflow: 'hidden',
+                                        border: '1px solid var(--border)',
+                                        position: 'relative',
+                                        zIndex: 1,
+                                    }}
+                                />
                             </div>
                         </div>
 
-                        {/* Right — form */}
-                        <div id="contact-form">
+                        {/* ── Right column: Luxury Enquiry Form ── */}
+                        <div className="contact-form-card">
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                                <h2 className="kw-heading" style={{ fontSize: '1.45rem', fontWeight: 800, margin: 0 }}>
+                                    Send us an enquiry
+                                </h2>
+                                <span
+                                    style={{
+                                        fontSize: '0.78rem',
+                                        fontWeight: 700,
+                                        color: '#10B981',
+                                        background: 'rgba(16, 185, 129, 0.1)',
+                                        border: '1px solid rgba(16, 185, 129, 0.25)',
+                                        padding: '4px 10px',
+                                        borderRadius: '999px',
+                                    }}
+                                >
+                                    ● Avg. Reply: &lt; 2h
+                                </span>
+                            </div>
+
+                            <p className="kw-subheading" style={{ fontSize: '0.92rem', marginBottom: '32px', lineHeight: 1.6 }}>
+                                Fill out the form below. A solutions specialist will review your requirements and follow up shortly.
+                            </p>
+
                             {submitted ? (
-                                <div style={{
-                                    background: '#F0FDF9',
-                                    border: '1px solid rgba(16,185,129,0.2)',
-                                    borderRadius: '14px',
-                                    padding: '48px 40px',
-                                    textAlign: 'center',
-                                }}>
-                                    <div style={{ fontSize: '3rem', marginBottom: '16px' }}>✅</div>
-                                    <h3 style={{ fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: '1.3rem', color: '#065F46', marginBottom: '12px' }}>
-                                        Message Received
+                                <div
+                                    style={{
+                                        padding: '48px 24px',
+                                        background: 'rgba(16, 185, 129, 0.08)',
+                                        borderRadius: '16px',
+                                        border: '1px solid rgba(16, 185, 129, 0.25)',
+                                        textAlign: 'center',
+                                    }}
+                                >
+                                    <div
+                                        style={{
+                                            width: '56px',
+                                            height: '56px',
+                                            borderRadius: '50%',
+                                            background: 'rgba(16, 185, 129, 0.18)',
+                                            border: '1px solid rgba(16, 185, 129, 0.4)',
+                                            color: '#10B981',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            margin: '0 auto 20px',
+                                        }}
+                                    >
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                                            <path d="M5 13l4 4L19 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </div>
+                                    <h3 className="kw-heading" style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '8px' }}>
+                                        Enquiry Received
                                     </h3>
-                                    <p style={{ color: '#047857', fontSize: '0.9rem', lineHeight: 1.65 }}>
-                                        Thank you for reaching out. A member of the Knoweb team will respond within one business day.
+                                    <p className="kw-subheading" style={{ fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '400px', margin: '0 auto' }}>
+                                        Thank you for reaching out. A Knoweb solutions architect will review your project requirements and respond within one business day.
                                     </p>
                                 </div>
                             ) : (
-                                <form
-                                    onSubmit={handleSubmit}
-                                    style={{
-                                        background: '#fff',
-                                        border: '1px solid #E5E7EB',
-                                        borderRadius: '14px',
-                                        padding: '40px',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '20px',
-                                    }}
-                                >
-                                    <h3 style={{ fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: '1.3rem', color: '#0A0F1E', marginBottom: '4px' }}>
-                                        Send Us a Message
-                                    </h3>
-                                    <p style={{ color: '#6B7280', fontSize: '0.875rem', marginBottom: '8px' }}>
-                                        Fill in the form and the right team member will get back to you promptly.
-                                    </p>
+                                <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
+                                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                                        <div>
+                                            <label htmlFor="name" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '8px' }}>
+                                                Full Name <span style={{ color: '#00E5FF' }}>*</span>
+                                            </label>
+                                            <input
+                                                id="name"
+                                                type="text"
+                                                placeholder="e.g. Priyantha Silva"
+                                                required
+                                                value={formData.name}
+                                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                                className="contact-field-input"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label htmlFor="email" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '8px' }}>
+                                                Work Email <span style={{ color: '#00E5FF' }}>*</span>
+                                            </label>
+                                            <input
+                                                id="email"
+                                                type="email"
+                                                placeholder="priyantha@company.com"
+                                                required
+                                                value={formData.email}
+                                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                                className="contact-field-input"
+                                            />
+                                        </div>
+                                    </div>
 
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-                                        {[
-                                            { id: 'name', label: 'Full Name', placeholder: 'Your full name', type: 'text' },
-                                            { id: 'email', label: 'Business Email', placeholder: 'you@company.com', type: 'email' },
-                                            { id: 'company', label: 'Company Name', placeholder: 'Your company', type: 'text' },
-                                            { id: 'role', label: 'Your Role', placeholder: 'e.g. CEO, IT Manager', type: 'text' },
-                                        ].map((field) => (
-                                            <div key={field.id}>
-                                                <label htmlFor={field.id} style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#374151', marginBottom: '6px' }}>
-                                                    {field.label}
-                                                </label>
-                                                <input
-                                                    id={field.id}
-                                                    type={field.type}
-                                                    placeholder={field.placeholder}
-                                                    required
-                                                    value={formData[field.id as keyof typeof formData]}
-                                                    onChange={(e) => setFormData({ ...formData, [field.id]: e.target.value })}
-                                                    style={{
-                                                        width: '100%',
-                                                        padding: '10px 14px',
-                                                        border: '1px solid #D1D5DB',
-                                                        borderRadius: '8px',
-                                                        fontSize: '0.875rem',
-                                                        color: '#0A0F1E',
-                                                        background: '#fff',
-                                                        outline: 'none',
-                                                        transition: 'border-color 0.2s',
-                                                        fontFamily: 'Inter, sans-serif',
-                                                    }}
-                                                    onFocus={(e) => (e.target.style.borderColor = '#0057FF')}
-                                                    onBlur={(e) => (e.target.style.borderColor = '#D1D5DB')}
-                                                />
-                                            </div>
-                                        ))}
+                                        <div>
+                                            <label htmlFor="company" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '8px' }}>
+                                                Company / Organization
+                                            </label>
+                                            <input
+                                                id="company"
+                                                type="text"
+                                                placeholder="e.g. Apex Holdings"
+                                                value={formData.company}
+                                                onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                                                className="contact-field-input"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label htmlFor="role" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '8px' }}>
+                                                Your Role
+                                            </label>
+                                            <input
+                                                id="role"
+                                                type="text"
+                                                placeholder="e.g. Managing Director"
+                                                value={formData.role}
+                                                onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                                                className="contact-field-input"
+                                            />
+                                        </div>
                                     </div>
 
                                     <div>
-                                        <label htmlFor="inquiry" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#374151', marginBottom: '6px' }}>
-                                            Nature of Enquiry
+                                        <label htmlFor="inquiry" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '8px' }}>
+                                            Nature of Enquiry <span style={{ color: '#00E5FF' }}>*</span>
                                         </label>
                                         <select
                                             id="inquiry"
                                             required
                                             value={formData.inquiry}
                                             onChange={(e) => setFormData({ ...formData, inquiry: e.target.value })}
-                                            style={{
-                                                width: '100%',
-                                                padding: '10px 14px',
-                                                border: '1px solid #D1D5DB',
-                                                borderRadius: '8px',
-                                                fontSize: '0.875rem',
-                                                color: formData.inquiry ? '#0A0F1E' : '#9CA3AF',
-                                                outline: 'none',
-                                                background: '#fff',
-                                                fontFamily: 'Inter, sans-serif',
-                                                cursor: 'pointer',
-                                            }}
+                                            className="contact-field-input"
+                                            style={{ cursor: 'pointer' }}
                                         >
                                             <option value="">Select enquiry type</option>
                                             {inquiryTypes.map((t) => <option key={t} value={t}>{t}</option>)}
@@ -667,8 +787,8 @@ export default function ContactPage() {
                                     </div>
 
                                     <div>
-                                        <label htmlFor="message" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#374151', marginBottom: '6px' }}>
-                                            Message
+                                        <label htmlFor="message" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '8px' }}>
+                                            Message <span style={{ color: '#00E5FF' }}>*</span>
                                         </label>
                                         <textarea
                                             id="message"
@@ -677,20 +797,8 @@ export default function ContactPage() {
                                             required
                                             value={formData.message}
                                             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                            style={{
-                                                width: '100%',
-                                                padding: '10px 14px',
-                                                border: '1px solid #D1D5DB',
-                                                borderRadius: '8px',
-                                                fontSize: '0.875rem',
-                                                color: '#0A0F1E',
-                                                background: '#fff',
-                                                outline: 'none',
-                                                resize: 'vertical',
-                                                fontFamily: 'Inter, sans-serif',
-                                            }}
-                                            onFocus={(e) => (e.target.style.borderColor = '#0057FF')}
-                                            onBlur={(e) => (e.target.style.borderColor = '#D1D5DB')}
+                                            className="contact-field-input"
+                                            style={{ resize: 'vertical' }}
                                         />
                                     </div>
 
@@ -713,22 +821,40 @@ export default function ContactPage() {
                                     <button
                                         type="submit"
                                         disabled={isSubmitting}
-                                        className="btn-primary"
                                         style={{
                                             alignSelf: 'flex-start',
-                                            padding: '13px 32px',
-                                            fontSize: '0.95rem',
+                                            padding: '14px 34px',
+                                            fontSize: '0.98rem',
+                                            fontWeight: 700,
+                                            background: 'linear-gradient(135deg, #0052FF 0%, #0066FF 50%, #00AEEF 100%)',
+                                            color: '#FFFFFF',
+                                            border: 'none',
+                                            borderRadius: '10px',
                                             opacity: isSubmitting ? 0.7 : 1,
                                             cursor: isSubmitting ? 'not-allowed' : 'pointer',
                                             display: 'inline-flex',
                                             alignItems: 'center',
-                                            gap: '8px',
+                                            gap: '10px',
+                                            boxShadow: '0 8px 24px -4px rgba(0, 82, 255, 0.45)',
+                                            transition: 'all 0.25s ease',
+                                        }}
+                                        onMouseEnter={(e) => {
+                                            if (!isSubmitting) {
+                                                e.currentTarget.style.transform = 'translateY(-2px)';
+                                                e.currentTarget.style.boxShadow = '0 12px 30px -4px rgba(0, 82, 255, 0.6), 0 0 18px rgba(0, 174, 239, 0.35)';
+                                            }
+                                        }}
+                                        onMouseLeave={(e) => {
+                                            if (!isSubmitting) {
+                                                e.currentTarget.style.transform = 'translateY(0)';
+                                                e.currentTarget.style.boxShadow = '0 8px 24px -4px rgba(0, 82, 255, 0.45)';
+                                            }
                                         }}
                                     >
                                         {isSubmitting ? 'Sending Message...' : 'Send Message'}
                                         {!isSubmitting && (
                                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M2 8h12M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                                <path d="M2 8h12M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
                                         )}
                                     </button>

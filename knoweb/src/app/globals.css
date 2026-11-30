@@ -1,25 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
 
 @import "tailwindcss";
+
+@theme {
+  --font-heading: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  --font-sans: var(--font-sans, 'Inter', sans-serif);
+}
 
 /* ============================================================
    DARK THEME DESIGN SYSTEM — Knoweb
    ============================================================ */
 
 :root {
+  /* Font system mapping */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
   /* Colors */
   --bg-base: #FFFFFF;
-  --bg-surface: #F9FAFB;
-  --bg-surface-alt: #F3F4F6;
+  --bg-surface: #F8FAFC;
+  --bg-surface-alt: #F1F5F9;
   --bg-card: #FFFFFF;
-  --bg-card-hover: #F9FAFB;
+  --bg-card-alt: #F0F5FA;
+  --bg-card-hover: #F1F5F9;
 
   /* Borders */
-  --border: #E5E7EB;
-  --border-hover: #D1D5DB;
+  --border: #E2E8F0;
+  --border-hover: #CBD5E1;
 
-  /* Accent — electric blue */
+  /* Accent — electric blue & cyan */
   --accent: #004FEB;
+  --accent-cyan: #00AEEF;
   --accent-glow: rgba(0, 79, 235, 0.15);
   --accent-dim: rgba(0, 79, 235, 0.06);
 
@@ -29,14 +40,18 @@
 
   /* Text */
   --text-primary: #0A0F1E;
-  --text-secondary: #4B5563;
-  --text-muted: #9CA3AF;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.05);
   --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.08);
   --shadow-glow: 0 0 20px var(--accent-glow);
+
+  /* Card specific */
+  --card-border: #E2E8F0;
+  --card-border-hover: rgba(0, 174, 239, 0.45);
 
   /* Radius */
   --radius-sm: 0px;
@@ -58,72 +73,132 @@
 
 html {
   scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  color: var(--text-primary);
-  background: var(--bg-base);
-  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1,
+body {
+  font-family: var(--font-sans), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text-primary);
+  background: var(--bg-base);
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Section & Card Headings: Plus Jakarta Sans */
 h2,
 h3,
 h4,
 h5,
-h6 {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+h6,
+.font-heading,
+.kw-heading {
+  font-family: var(--font-heading), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1 {
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
+/* Hero Main Headings: Preserved original sleek Inter (300 weight) style */
+h1,
+.hero-heading {
+  font-family: var(--font-sans), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-weight: 300 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.15 !important;
 }
 
-h2 {
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+/* Section Eyebrows / Kickers — IFS Style */
+.section-eyebrow,
+.section-kicker,
+.eyebrow,
+.kicker {
+  font-family: var(--font-sans), 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  font-size: 0.8125rem !important;
+  /* 12px–13px */
+  letter-spacing: 0.08em !important;
+  line-height: 1.4 !important;
 }
 
-h3 {
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.3;
+/* Section Headings (h2) — IFS Style */
+h2,
+.section-heading {
+  font-family: var(--font-heading), 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.2 !important;
 }
 
+/* Card, Product & Service Row Titles (h3) — IFS Style */
+h3,
+.card-title,
+.service-title,
+.product-title {
+  font-family: var(--font-heading), 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.3 !important;
+}
+
+h4 {
+  font-family: var(--font-heading), 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.35 !important;
+}
+
+/* Body Copy & Descriptions */
 p,
 span,
 li,
 input,
 textarea,
 select,
-button {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+.body-copy {
+  font-family: var(--font-sans), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 p {
   line-height: 1.6;
   font-weight: 400;
+  letter-spacing: -0.005em;
 }
 
-/* Badges, Buttons & Pill Tags */
+/* Navigation Links, Buttons & Action Links — IFS Style */
+nav a,
+.nav-link,
 button,
 .btn,
+.btn-primary,
+.btn-secondary,
+.action-link,
+.kw-link {
+  font-family: var(--font-sans), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Badges, Pill Tags & Stats */
 .tag,
 .tag-dark,
 .badge,
 .pill {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+/* Numeric Badges & Stats */
+.tabular-nums,
+.stat-number,
+.badge-number,
+.service-number,
+.step-number {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ============================================================
@@ -177,6 +252,13 @@ button,
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .container-max {
+    padding: 0 16px;
+  }
 }
 
 /* ============================================================
@@ -814,11 +896,13 @@ textarea::placeholder {
 }
 
 @keyframes heroAuraPulse {
+
   0%,
   100% {
     transform: scale(1) translate(0, 0);
     opacity: 0.55;
   }
+
   50% {
     transform: scale(1.15) translate(-15px, 10px);
     opacity: 0.85;
@@ -826,11 +910,13 @@ textarea::placeholder {
 }
 
 @keyframes heroAuraPulseSecondary {
+
   0%,
   100% {
     transform: scale(1) translate(0, 0);
     opacity: 0.45;
   }
+
   50% {
     transform: scale(1.22) translate(12px, -8px);
     opacity: 0.75;
@@ -968,6 +1054,7 @@ textarea::placeholder {
     transform: translateY(18px);
     filter: blur(4px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -980,6 +1067,7 @@ textarea::placeholder {
     opacity: 0;
     transform: translateY(22px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -991,6 +1079,7 @@ textarea::placeholder {
     opacity: 0;
     transform: translateY(26px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -1001,6 +1090,7 @@ textarea::placeholder {
 .hero-glass-card {
   transition: all 0.35s ease;
 }
+
 .hero-glass-card:hover {
   border-color: rgba(0, 229, 255, 0.32) !important;
   box-shadow: 0 28px 75px rgba(0, 0, 0, 0.55), 0 0 40px rgba(0, 212, 255, 0.14) !important;
@@ -1012,6 +1102,7 @@ textarea::placeholder {
   transform-origin: left center;
   transition: transform 0.3s ease, text-shadow 0.3s ease;
 }
+
 .hero-headline-container:hover,
 .hero-glass-card:hover .hero-headline-container {
   transform: scale(1.02);
@@ -1022,6 +1113,7 @@ textarea::placeholder {
 .hero-subtitle-text {
   transition: color 0.3s ease, text-shadow 0.3s ease;
 }
+
 .hero-subtitle-text:hover,
 .hero-glass-card:hover .hero-subtitle-text {
   color: #F1F5F9 !important;
@@ -1036,53 +1128,68 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-html.dark, [data-theme="dark"] {
-  --bg-base: #071224;
-  --bg-surface: #0B192E;
-  --bg-surface-alt: #0D203B;
-  --bg-card: #0E223D;
-  --bg-card-hover: #132A4B;
-  --border: rgba(255, 255, 255, 0.12);
-  --border-hover: rgba(0, 229, 255, 0.35);
-  --text-primary: #FFFFFF;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
+html.dark,
+[data-theme="dark"] {
+  --bg-base: #070D19;
+  --bg-surface: #0A1120;
+  --bg-surface-alt: #0D172A;
+  --bg-card: #0F172A;
+  --bg-card-alt: #131F37;
+  --bg-card-hover: #162544;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(0, 174, 239, 0.45);
+  --accent: #2563EB;
+  --accent-cyan: #00AEEF;
+  --accent-glow: rgba(0, 174, 239, 0.2);
+  --accent-dim: rgba(0, 174, 239, 0.08);
+  --brand-primary: #00AEEF;
+  --brand-accent: #2563EB;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-border-hover: rgba(0, 174, 239, 0.45);
   color-scheme: dark;
 }
 
 html.dark body {
-  background-color: #071224 !important;
+  background-color: #070D19 !important;
   color: #F8FAFC !important;
 }
 
 html.dark main {
-  background-color: #071224;
+  background-color: #070D19 !important;
 }
 
 /* Surface & Sections in Dark Mode */
 html.dark .surface-light,
 html.dark .surface-mid,
 html.dark .section-surface {
-  background: #0B192E !important;
+  background: #0A1120 !important;
   color: #F8FAFC !important;
 }
 
-html.dark .card {
-  background: #0E223D !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
-  color: #FFFFFF !important;
+html.dark .card,
+[data-theme="dark"] .card {
+  background: #0F172A !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #F8FAFC !important;
 }
 
-html.dark .card:hover {
-  background: #132A4B !important;
-  border-color: rgba(0, 229, 255, 0.35) !important;
+html.dark .card:hover,
+[data-theme="dark"] .card:hover {
+  background: #162544 !important;
+  border-color: rgba(0, 174, 239, 0.45) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 20px rgba(0, 174, 239, 0.12) !important;
 }
 
-html.dark .section-header h2 {
-  color: #FFFFFF !important;
+html.dark .section-header h2,
+[data-theme="dark"] .section-header h2 {
+  color: #F8FAFC !important;
 }
 
-html.dark .section-header p {
+html.dark .section-header p,
+[data-theme="dark"] .section-header p {
   color: #94A3B8 !important;
 }
 
@@ -1107,20 +1214,6 @@ html.dark textarea::placeholder {
 }
 
 /* QuickAssist & other forms in Dark Mode */
-html.dark .qa-grid > div {
-  background: #0E223D !important;
-  border-color: rgba(0, 229, 255, 0.35) !important;
-  color: #FFFFFF !important;
-}
-
-html.dark .qa-grid h2,
-html.dark .qa-grid h3 {
-  color: #FFFFFF !important;
-}
-
-html.dark .qa-grid p {
-  color: #CBD5E1 !important;
-}
 
 /* Global Light-Section Inversion in Dark Mode */
 html.dark section[style*="background: #FFFFFF"],
@@ -1164,6 +1257,7 @@ html.dark label {
 .saas-logo-light {
   display: block !important;
 }
+
 .saas-logo-dark {
   display: none !important;
 }
@@ -1178,18 +1272,31 @@ html.dark .saas-logo-dark,
   display: block !important;
 }
 
+/* SaaS Product Titles in Dark Mode */
+html.dark .saas-product-title,
+[data-theme="dark"] .saas-product-title,
+html.dark .saas-product-card h2,
+[data-theme="dark"] .saas-product-card h2 {
+  color: #FFFFFF !important;
+}
+
+html.dark .saas-product-card h4,
+[data-theme="dark"] .saas-product-card h4 {
+  color: #F8FAFC !important;
+}
+
 /* SaaS Product Cards in Dark Mode */
 html.dark .saas-product-card,
 [data-theme="dark"] .saas-product-card {
-  background: #0E223D !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: #0F172A !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
 }
 
 html.dark .saas-product-card:hover,
 [data-theme="dark"] .saas-product-card:hover {
-  background: #132A4B !important;
-  border-color: rgba(0, 229, 255, 0.4) !important;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 0 0 15px rgba(0, 229, 255, 0.1) !important;
+  background: #162544 !important;
+  border-color: rgba(0, 174, 239, 0.45) !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 0 0 20px rgba(0, 174, 239, 0.12) !important;
 }
 
 /* ── SaaS Product Card Background Visual Enhancements ── */
@@ -1197,6 +1304,7 @@ html.dark .saas-product-card:hover,
 .saas-card-edge-dark {
   display: none !important;
 }
+
 .saas-card-vignette-light,
 .saas-card-edge-light {
   display: block !important;
@@ -1207,6 +1315,7 @@ html.dark .saas-card-vignette-dark,
 html.dark .saas-card-edge-dark,
 [data-theme="dark"] .saas-card-edge-dark {
   display: block !important;
+  background: linear-gradient(90deg, rgba(11, 18, 33, 0.95) 0%, rgba(11, 18, 33, 0.85) 50%, rgba(11, 18, 33, 0.70) 100%) !important;
 }
 
 html.dark .saas-card-vignette-light,
@@ -1216,20 +1325,166 @@ html.dark .saas-card-edge-light,
   display: none !important;
 }
 
+html.dark .saas-card-bg-image,
+[data-theme="dark"] .saas-card-bg-image {
+  opacity: 0.35 !important;
+}
+
 /* Capability boxes in dark mode */
 html.dark .saas-capability-item,
 [data-theme="dark"] .saas-capability-item {
-  background: #132A4B !important;
-  border-color: rgba(255, 255, 255, 0.18) !important;
-  color: #FFFFFF !important;
+  background: rgba(15, 23, 42, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #F8FAFC !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 /* Capability box hover micro-lift */
 .saas-capability-item:hover {
   transform: translateY(-2px);
-  border-color: #004FEB !important;
-  box-shadow: 0 6px 16px rgba(0, 79, 235, 0.12), 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+  border-color: #00AEEF !important;
+  box-shadow: 0 6px 16px rgba(0, 174, 239, 0.18), 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* ── Mobile Solutions Tab Switcher & Pagination ── */
+.solution-tabs-sticky {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+html.dark .solution-tabs-sticky,
+[data-theme="dark"] .solution-tabs-sticky {
+  background: rgba(7, 13, 25, 0.95) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .solution-tab-inactive,
+[data-theme="dark"] .solution-tab-inactive {
+  background: #0F172A !important;
+  color: #94A3B8 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+}
+
+html.dark .solution-mobile-pagination,
+[data-theme="dark"] .solution-mobile-pagination {
+  background: #0F172A !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+.solution-nav-circle-btn:hover {
+  background: #003DB8 !important;
+  transform: scale(1.06);
+}
+.solution-nav-circle-btn:active {
+  transform: scale(0.92);
+}
+
+html.dark .solution-nav-circle-btn,
+[data-theme="dark"] .solution-nav-circle-btn {
+  background: #0066FF !important;
+  box-shadow: 0 4px 14px rgba(0, 102, 255, 0.45) !important;
+}
+
+html.dark .solution-nav-circle-btn:hover,
+[data-theme="dark"] .solution-nav-circle-btn:hover {
+  background: #0052CC !important;
+}
+
+html.dark .solution-mobile-cur-title,
+[data-theme="dark"] .solution-mobile-cur-title {
+  color: #38BDF8 !important;
+}
+
+html.dark .solution-mobile-pagination .counter-text,
+[data-theme="dark"] .solution-mobile-pagination .counter-text {
+  color: #94A3B8 !important;
+}
+
+/* ── Hero Section Mobile Optimization (< 768px) ── */
+@media (max-width: 767px) {
+  .hero-section-wrap {
+    min-height: 72vh !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .hero-content-container {
+    padding-top: 2.5rem !important; /* pt-10 */
+    padding-bottom: 3rem !important; /* pb-12 */
+  }
+  .hero-content-container h1 {
+    margin-bottom: 16px !important;
+  }
+  .hero-content-container p {
+    margin-bottom: 24px !important;
+  }
+  .hero-cta-btn-group {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important; /* gap-2.5 */
+    width: 100% !important;
+    margin-top: 1.5rem !important; /* mt-6 */
+  }
+  .hero-cta-btn-group a {
+    padding: 12px 12px !important; /* py-3 px-3 */
+    font-size: 0.8125rem !important; /* text-xs sm:text-sm */
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    letter-spacing: -0.01em !important;
+  }
+}
+
+/* ── Bottom CTA Buttons: One line on mobile ── */
+.bottom-cta-btn-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+@media (max-width: 639px) {
+  .bottom-cta-btn-group {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  .bottom-cta-btn-group .bottom-cta-btn-primary,
+  .bottom-cta-btn-group .bottom-cta-btn-secondary {
+    flex: 1 1 0px !important;
+    min-width: 0 !important;
+    padding: 12px 10px !important;
+    font-size: 0.84rem !important;
+    text-align: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (min-width: 640px) {
+  .bottom-cta-btn-group {
+    width: auto !important;
+    gap: 16px !important;
+  }
+  .bottom-cta-btn-group .bottom-cta-btn-primary {
+    padding: 12px 28px !important;
+    flex: none !important;
+  }
+  .bottom-cta-btn-group .bottom-cta-btn-secondary {
+    padding: 11px 22px !important;
+    flex: none !important;
+  }
 }
 
 /* Tagline badge in dark mode */
@@ -1243,7 +1498,7 @@ html.dark .saas-tagline-badge,
 /* Interactive Hover effect */
 .saas-product-card:hover .saas-card-bg-image {
   transform: scale(1.025) !important;
-  opacity: 0.75 !important;
+  opacity: 0.50 !important;
 }
 
 /* Card Content Crisp Readability Enhancements */
@@ -1258,25 +1513,122 @@ html.dark .saas-tagline-badge,
 html.dark .saas-card-summary,
 [data-theme="dark"] .saas-card-summary {
   color: #FFFFFF !important;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
 }
 
 html.dark .saas-card-details,
 [data-theme="dark"] .saas-card-details {
-  color: #E2E8F0 !important;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85) !important;
+  color: #CBD5E1 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+}
+
+/* ── SaaS Product Card Action Buttons ── */
+.saas-btn-primary {
+  text-decoration: none;
+  background: #004FEB;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 10px 22px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 10px rgba(0, 79, 235, 0.35);
+  transition: all 0.25s ease;
+}
+
+.saas-btn-primary:hover {
+  background: #00AEEF !important;
+  box-shadow: 0 4px 16px rgba(0, 174, 239, 0.5) !important;
+  transform: translateY(-1px);
+}
+
+.saas-btn-secondary {
+  text-decoration: none;
+  background: rgba(0, 79, 235, 0.08);
+  color: #004FEB;
+  border: 1px solid rgba(0, 79, 235, 0.22);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 10px 22px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.25s ease;
+}
+
+.saas-btn-secondary:hover {
+  background: rgba(0, 79, 235, 0.14) !important;
+  border-color: rgba(0, 79, 235, 0.45) !important;
+  transform: translateY(-1px);
+}
+
+html.dark .saas-btn-secondary,
+[data-theme="dark"] .saas-btn-secondary {
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+html.dark .saas-btn-secondary:hover,
+[data-theme="dark"] .saas-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.20) !important;
+  border-color: rgba(0, 174, 239, 0.5) !important;
+  color: #00AEEF !important;
+  transform: translateY(-1px);
+}
+
+.saas-btn-outline {
+  text-decoration: none;
+  background: #FFFFFF;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 10px 20px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.25s ease;
+}
+
+.saas-btn-outline:hover {
+  background: #F8FAFC !important;
+  border-color: #94A3B8 !important;
+  color: #0A192F !important;
+  transform: translateY(-1px);
+}
+
+html.dark .saas-btn-outline,
+[data-theme="dark"] .saas-btn-outline {
+  background: transparent !important;
+  color: #94A3B8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+html.dark .saas-btn-outline:hover,
+[data-theme="dark"] .saas-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.40) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
 }
 
 @media (max-width: 768px) {
   .saas-card-bg-wrap {
     width: 100% !important;
   }
+
   .saas-card-vignette-light {
     background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 35%, rgba(255, 255, 255, 0.92) 65%, rgba(255, 255, 255, 0.45) 100%) !important;
   }
+
   html.dark .saas-card-vignette-dark,
   [data-theme="dark"] .saas-card-vignette-dark {
-    background: linear-gradient(180deg, #0E223D 0%, #0E223D 35%, rgba(14, 34, 61, 0.92) 65%, rgba(14, 34, 61, 0.50) 100%) !important;
+    background: linear-gradient(180deg, rgba(11, 18, 33, 0.97) 0%, rgba(11, 18, 33, 0.90) 45%, rgba(11, 18, 33, 0.75) 100%) !important;
   }
 }
 
@@ -1296,8 +1648,73 @@ html.dark a[href^="tel:"]:hover,
 }
 
 /* ============================================================
-   BLOGS SECTION DARK MODE STYLING
+   KNOWEB CARD & SECTION SYSTEM
    ============================================================ */
+.kw-section-base {
+  background-color: var(--bg-base);
+  transition: background-color 0.3s ease;
+}
+
+.kw-section-surface {
+  background-color: var(--bg-surface);
+  transition: background-color 0.3s ease;
+}
+
+.kw-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kw-card:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(0, 174, 239, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(0, 174, 239, 0.12);
+  transform: translateY(-2px);
+}
+
+.kw-card-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: all 0.25s ease;
+}
+
+.kw-card-container:hover {
+  border-color: rgba(0, 174, 239, 0.4);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25), 0 0 15px rgba(0, 174, 239, 0.08);
+}
+
+.kw-heading {
+  color: var(--text-primary) !important;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.kw-subheading {
+  color: var(--text-secondary) !important;
+}
+
+.kw-muted {
+  color: var(--text-muted) !important;
+}
+
+.kw-link {
+  color: #00AEEF !important;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.kw-link:hover {
+  color: #38BDF8 !important;
+  gap: 10px;
+}
+
 html.dark .blog-card-item,
 [data-theme="dark"] .blog-card-item {
   background: #0B192C !important;
@@ -1310,6 +1727,197 @@ html.dark .blog-card-item:hover,
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 15px rgba(0, 229, 255, 0.15) !important;
 }
 
+/* ============================================================
+   CONTACT PAGE LUXURY REDESIGN SYSTEM
+   ============================================================ */
 
+.contact-section-wrap {
+  background: var(--bg-surface);
+  transition: background-color 0.3s ease;
+  padding: 88px 0;
+  position: relative;
+  overflow: hidden;
+}
 
+html.dark .contact-section-wrap,
+[data-theme="dark"] .contact-section-wrap {
+  background: #060B17 !important;
+}
 
+/* Sleek Minimalist Contact Rows */
+.contact-minimal-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 4px 20px 4px;
+  background: transparent;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.22s ease;
+}
+
+.contact-minimal-row::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  border-bottom: 1px solid rgba(0, 85, 255, 0.18);
+  border-left: 1px solid rgba(0, 85, 255, 0.18);
+  border-right: 1px solid rgba(0, 85, 255, 0.18);
+  border-radius: 0 0 8px 8px;
+  pointer-events: none;
+  transition: border-color 0.22s ease;
+}
+
+html.dark .contact-minimal-row::after,
+[data-theme="dark"] .contact-minimal-row::after {
+  border-bottom-color: rgba(0, 140, 255, 0.28);
+  border-left-color: rgba(0, 140, 255, 0.28);
+  border-right-color: rgba(0, 140, 255, 0.28);
+}
+
+.contact-minimal-row:hover::after {
+  border-bottom-color: #0055FF;
+  border-left-color: #0055FF;
+  border-right-color: #0055FF;
+}
+
+html.dark .contact-minimal-row:hover::after,
+[data-theme="dark"] .contact-minimal-row:hover::after {
+  border-bottom-color: #38BDF8;
+  border-left-color: #38BDF8;
+  border-right-color: #38BDF8;
+}
+
+.contact-row-arrow {
+  transition: transform 0.22s ease, opacity 0.22s ease;
+  opacity: 0.85;
+}
+
+.contact-minimal-row:hover .contact-row-arrow {
+  transform: translateX(4px);
+  opacity: 1;
+}
+
+/* Luxury Contact Card */
+.contact-luxury-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  border: 1px solid #E2E8F0;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+html.dark .contact-luxury-card,
+[data-theme="dark"] .contact-luxury-card {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.contact-luxury-card:hover {
+  transform: translateY(-3px);
+  border-color: #00AEEF !important;
+  box-shadow: 0 12px 30px -4px rgba(0, 174, 239, 0.18), 0 0 16px rgba(0, 174, 239, 0.08) !important;
+}
+
+html.dark .contact-luxury-card:hover,
+[data-theme="dark"] .contact-luxury-card:hover {
+  border-color: rgba(0, 229, 255, 0.45) !important;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45), 0 0 20px rgba(0, 229, 255, 0.18) !important;
+}
+
+/* Luxury Form Card */
+.contact-form-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid #E2E8F0;
+  padding: 40px;
+  box-shadow: 0 20px 50px -10px rgba(15, 23, 42, 0.06);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+html.dark .contact-form-card,
+[data-theme="dark"] .contact-form-card {
+  background: rgba(13, 22, 45, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 25px 65px -15px rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Contact Inputs */
+.contact-field-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #D1D5DB;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  color: #0A0F1E;
+  background: #FFFFFF;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s ease;
+}
+
+html.dark .contact-field-input,
+[data-theme="dark"] .contact-field-input {
+  background: rgba(9, 15, 30, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #F8FAFC !important;
+}
+
+.contact-field-input:focus {
+  border-color: #0057FF !important;
+  box-shadow: 0 0 0 3px rgba(0, 87, 255, 0.15) !important;
+}
+
+html.dark .contact-field-input:focus,
+[data-theme="dark"] .contact-field-input:focus {
+  border-color: #00E5FF !important;
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.2) !important;
+}
+
+/* Map Card */
+.contact-map-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1px solid #E2E8F0;
+  padding: 24px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+  transition: all 0.3s ease;
+}
+
+html.dark .contact-map-card,
+[data-theme="dark"] .contact-map-card {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ── Snap-Scroll Carousel Utility ── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}

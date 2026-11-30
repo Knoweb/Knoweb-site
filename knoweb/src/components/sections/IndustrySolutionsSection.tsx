@@ -1,79 +1,282 @@
 'use client';
 
+import { useState, useRef } from 'react';
 import Link from 'next/link';
 
-const solutions = [
+interface SolutionBrief {
+  id: string;
+  title: string;
+  shortTitle: string;
+  description: string;
+  badge: string;
+  status: string;
+  accent: string;
+}
+
+const solutions: SolutionBrief[] = [
   {
     id: 'wewili',
     title: 'Wewili Plantation Dashboard',
-    description: 'Plantation operations and management information.',
+    shortTitle: 'Wewili Plantation',
+    description: 'Plantation operations, field yields and management information in real-time.',
+    badge: 'IoT Telemetry',
+    status: 'Live Sensor Stream',
+    accent: '#10B981',
   },
   {
     id: 'inspection',
     title: 'Inspection Dashboard',
-    description: 'Inspection records, observations and follow-up.',
+    shortTitle: 'Inspection Audits',
+    description: 'Digital inspection records, field observations, photographic audits and SLA follow-up.',
+    badge: 'Offline Audit',
+    status: 'Zero-Latency Sync',
+    accent: '#0066FF',
   },
   {
     id: 'greenhouse',
     title: 'Greenhouse Monitoring',
-    description: 'Environmental conditions and greenhouse monitoring.',
+    shortTitle: 'Greenhouse System',
+    description: 'Automated environmental conditions, sensor logging, and smart climate control.',
+    badge: 'Climate AI',
+    status: 'Microclimate Alert',
+    accent: '#06B6D4',
   },
   {
     id: 'atm',
     title: 'ATM Alarming System',
-    description: 'Equipment alerts and ATM monitoring.',
+    shortTitle: 'ATM Alarming',
+    description: 'Critical hardware telemetry, automated alarm triggers, and 24/7 security monitoring.',
+    badge: '24/7 Uptime',
+    status: 'Automated Response',
+    accent: '#8B5CF6',
   },
 ];
 
 export default function IndustrySolutionsSection() {
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const handleScroll = () => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const cardWidth = el.offsetWidth * 0.85 + 12;
+    const index = Math.round(el.scrollLeft / cardWidth);
+    setActiveSlide(Math.min(Math.max(index, 0), solutions.length - 1));
+  };
+
+  const scrollToSlide = (idx: number) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const cardWidth = el.offsetWidth * 0.85 + 12;
+    el.scrollTo({ left: idx * cardWidth, behavior: 'smooth' });
+    setActiveSlide(idx);
+  };
+
   return (
     <section
+      className="kw-section-surface"
       style={{
         paddingTop: '36px',
         paddingBottom: '36px',
-        background: '#FFFFFF',
+        background: 'var(--bg-surface)',
+        transition: 'background 0.3s ease',
       }}
     >
       <div className="container-max">
-        {/* Outlined Container Box as in Wireframe Part 2 */}
+        {/* Outlined Container Box */}
         <div
+          className="kw-card-container"
           style={{
-            background: '#FFFFFF',
+            background: 'var(--bg-card)',
             borderRadius: '16px',
-            border: '1.5px solid #CBD5E1',
+            border: '1px solid var(--border)',
             padding: '36px 36px',
+            transition: 'all 0.25s ease',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.borderColor = 'rgba(0, 174, 239, 0.45)';
+            e.currentTarget.style.boxShadow =
+              '0 8px 30px rgba(0, 0, 0, 0.25), 0 0 15px rgba(0, 174, 239, 0.08)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.borderColor = 'var(--border)';
+            e.currentTarget.style.boxShadow = 'none';
           }}
         >
           {/* Section Header */}
-          <div style={{ marginBottom: '26px' }}>
-            <h2
+          <div style={{ marginBottom: '24px' }}>
+            <div
+              className="section-eyebrow"
               style={{
-                fontFamily: 'Inter, sans-serif',
-                fontSize: '1.45rem',
-                fontWeight: 800,
-                color: '#0A192F',
+                fontFamily: "var(--font-sans), 'Inter', sans-serif",
+                fontSize: '0.8125rem',
+                fontWeight: 600,
+                color: '#0066FF',
                 textTransform: 'uppercase',
-                letterSpacing: '0.02em',
+                letterSpacing: '0.08em',
                 marginBottom: '6px',
               }}
             >
-              INDUSTRY & OPERATIONAL SOLUTIONS
-            </h2>
-            <p
+              INDUSTRY &amp; OPERATIONAL SOLUTIONS
+            </div>
+            <h2
+              className="kw-heading"
               style={{
-                fontSize: '1rem',
-                color: '#475569',
+                fontFamily: "var(--font-heading), 'Plus Jakarta Sans', sans-serif",
+                fontSize: 'clamp(1.45rem, 2.5vw, 2rem)',
+                fontWeight: 700,
+                color: 'var(--text-primary)',
+                letterSpacing: '-0.025em',
+                lineHeight: 1.2,
                 margin: 0,
               }}
             >
               Specialized applications and monitoring systems.
-            </p>
+            </h2>
           </div>
 
-          {/* 4 Cards (2x2 Grid) */}
+          {/* ── Mobile View: Snap-Scroll Spotlight Cards Carousel (< 768px) ── */}
+          <div className="block md:hidden mb-6">
+            <div
+              ref={carouselRef}
+              onScroll={handleScroll}
+              className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-3 no-scrollbar"
+              style={{
+                scrollbarWidth: 'none',
+                msOverflowStyle: 'none',
+                WebkitOverflowScrolling: 'touch',
+                paddingLeft: '2px',
+                paddingRight: '2px',
+              }}
+            >
+              {solutions.map((item, idx) => (
+                <div
+                  key={item.id}
+                  className="w-[85%] shrink-0 snap-start rounded-2xl p-5 border transition-all duration-300 flex flex-col justify-between"
+                  style={{
+                    background: 'var(--bg-card-alt)',
+                    borderColor: 'var(--border)',
+                    boxShadow: '0 8px 24px -4px rgba(0, 0, 0, 0.08)',
+                    minHeight: '210px',
+                    boxSizing: 'border-box',
+                  }}
+                >
+                  <div>
+                    {/* Top Header Row with Live Status Badge & Index */}
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <div
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider"
+                        style={{
+                          background: `${item.accent}15`,
+                          color: item.accent,
+                          border: `1px solid ${item.accent}30`,
+                        }}
+                      >
+                        <span
+                          className="w-1.5 h-1.5 rounded-full animate-pulse"
+                          style={{ background: item.accent, boxShadow: `0 0 6px ${item.accent}` }}
+                        />
+                        <span>{item.badge}</span>
+                      </div>
+
+                      <span
+                        style={{
+                          fontSize: '0.74rem',
+                          fontWeight: 700,
+                          color: 'var(--text-secondary)',
+                          fontFamily: "var(--font-sans), 'Inter', sans-serif",
+                          fontVariantNumeric: 'tabular-nums',
+                        }}
+                      >
+                        0{idx + 1} / 0{solutions.length}
+                      </span>
+                    </div>
+
+                    {/* Title */}
+                    <h3
+                      style={{
+                        fontFamily: "var(--font-heading), 'Plus Jakarta Sans', sans-serif",
+                        fontSize: '1.18rem',
+                        fontWeight: 600,
+                        color: 'var(--text-primary)',
+                        letterSpacing: '-0.015em',
+                        lineHeight: 1.3,
+                        marginBottom: '6px',
+                      }}
+                    >
+                      {item.title}
+                    </h3>
+
+                    {/* Description */}
+                    <p
+                      style={{
+                        fontFamily: "var(--font-sans), 'Inter', sans-serif",
+                        fontSize: '0.86rem',
+                        fontWeight: 400,
+                        color: 'var(--text-secondary)',
+                        lineHeight: 1.5,
+                        letterSpacing: '-0.005em',
+                        margin: 0,
+                      }}
+                    >
+                      {item.description}
+                    </p>
+                  </div>
+
+                  {/* Bottom Action Link */}
+                  <div style={{ marginTop: '18px' }}>
+                    <Link
+                      href={`/solutions#${item.id}`}
+                      style={{
+                        fontFamily: "var(--font-sans), 'Inter', sans-serif",
+                        fontWeight: 600,
+                        letterSpacing: '-0.01em',
+                        fontSize: '0.90rem',
+                        color: '#0066FF',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <span>Explore solution</span>
+                      <span>&rarr;</span>
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Animated Pill Pagination Dots */}
+            <div className="flex items-center justify-center gap-1.5 mb-2 mt-2">
+              {solutions.map((item, idx) => {
+                const isCurrent = activeSlide === idx;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => scrollToSlide(idx)}
+                    aria-label={`Slide ${idx + 1}`}
+                    style={{
+                      height: '6px',
+                      width: isCurrent ? '24px' : '6px',
+                      borderRadius: '9999px',
+                      background: isCurrent ? '#0066FF' : 'rgba(148, 163, 184, 0.35)',
+                      border: 'none',
+                      padding: 0,
+                      cursor: 'pointer',
+                      transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                    }}
+                  />
+                );
+              })}
+            </div>
+          </div>
+
+          {/* ── Desktop View: 4 Cards (2x2 Grid) (>= 768px) ── */}
           <div
+            className="hidden md:grid"
             style={{
-              display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
               gap: '20px',
               marginBottom: '26px',
@@ -82,46 +285,57 @@ export default function IndustrySolutionsSection() {
             {solutions.map((item) => (
               <div
                 key={item.id}
+                className="kw-card"
                 style={{
-                  background: '#F0F5FA',
+                  background: 'var(--bg-card-alt)',
                   borderRadius: '12px',
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid var(--border)',
                   padding: '24px 22px',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
                   minHeight: '120px',
-                  transition: 'all 0.2s ease',
+                  transition: 'all 0.25s ease',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = '#EBF2F8';
-                  e.currentTarget.style.borderColor = '#CBD5E1';
+                  e.currentTarget.style.background = 'var(--bg-card-hover)';
+                  e.currentTarget.style.borderColor = 'rgba(0, 174, 239, 0.45)';
+                  e.currentTarget.style.boxShadow =
+                    '0 8px 24px rgba(0, 0, 0, 0.25), 0 0 15px rgba(0, 174, 239, 0.1)';
                   e.currentTarget.style.transform = 'translateY(-2px)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = '#F0F5FA';
-                  e.currentTarget.style.borderColor = '#E2E8F0';
+                  e.currentTarget.style.background = 'var(--bg-card-alt)';
+                  e.currentTarget.style.borderColor = 'var(--border)';
+                  e.currentTarget.style.boxShadow = 'none';
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
                 <div>
                   <h3
+                    className="kw-heading"
                     style={{
-                      fontFamily: 'Inter, sans-serif',
+                      fontFamily: "var(--font-heading), 'Plus Jakarta Sans', sans-serif",
                       fontSize: '1.2rem',
-                      fontWeight: 700,
-                      color: '#0A192F',
+                      fontWeight: 600,
+                      color: 'var(--text-primary)',
+                      letterSpacing: '-0.015em',
+                      lineHeight: 1.3,
                       marginBottom: '4px',
                     }}
                   >
                     {item.title}
                   </h3>
                   <p
+                    className="kw-subheading"
                     style={{
+                      fontFamily: "var(--font-sans), 'Inter', sans-serif",
                       fontSize: '0.88rem',
-                      color: '#64748B',
+                      fontWeight: 400,
+                      color: 'var(--text-secondary)',
                       margin: 0,
-                      lineHeight: 1.4,
+                      lineHeight: 1.6,
+                      letterSpacing: '-0.005em',
                     }}
                   >
                     {item.description}
@@ -131,14 +345,12 @@ export default function IndustrySolutionsSection() {
                 <div style={{ marginTop: '14px' }}>
                   <Link
                     href={`/solutions#${item.id}`}
+                    className="kw-link"
                     style={{
-                      textDecoration: 'none',
-                      color: '#004FEB',
-                      fontWeight: 600,
+                      fontFamily: "var(--font-sans), 'Inter', sans-serif",
+                      fontWeight: 500,
+                      letterSpacing: '-0.01em',
                       fontSize: '0.9rem',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '4px',
                     }}
                   >
                     Explore solution &gt;
@@ -152,21 +364,13 @@ export default function IndustrySolutionsSection() {
           <div>
             <Link
               href="/solutions"
+              className="kw-link"
               style={{
-                textDecoration: 'none',
-                color: '#004FEB',
-                fontWeight: 700,
+                fontFamily: "var(--font-sans), 'Inter', sans-serif",
+                fontWeight: 600,
+                letterSpacing: '-0.01em',
                 fontSize: '1rem',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                transition: 'gap 0.2s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.gap = '10px';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.gap = '6px';
+                color: '#00AEEF',
               }}
             >
               Explore Industry Solutions &gt;

@@ -275,7 +275,7 @@ export default function ErpPillarsCoverflow({
     // Inward Y-axis perspective rotation up to 28 degrees
     const rotateY = diff * -28;
     // Spacing along the horizontal cylindrical arc, adapted to viewport width to prevent awkward overlap
-    const spacing = windowWidth < 640 ? 260 : windowWidth < 1024 ? 300 : 335;
+    const spacing = windowWidth < 640 ? 280 : windowWidth < 1024 ? 320 : 350;
     const translateX = diff * spacing;
     // Deep Z-axis recession bending cards into the background cylinder
     const translateZ = isCenter ? 50 : -absDiff * 130;
@@ -304,7 +304,7 @@ export default function ErpPillarsCoverflow({
   return (
     <section
       ref={containerRef}
-      className="relative w-full overflow-hidden select-none py-16 md:py-20"
+      className="relative w-full overflow-hidden select-none py-20 md:py-24"
       style={{
         background: 'linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 45%, #F8FAFC 100%)',
         borderTop: '1px solid #E2E8F0',
@@ -332,9 +332,9 @@ export default function ErpPillarsCoverflow({
           marginRight: 'auto',
         }}
       >
-        {/* ── Section Header (Dead-centered with balanced, compact spacing) ── */}
+        {/* ── Section Header (Apple-Style Pure Minimalist Luxury) ── */}
         <div
-          className="w-full flex flex-col items-center justify-center text-center mx-auto mb-10 sm:mb-12 md:mb-14"
+          className="relative w-full flex flex-col items-center justify-center text-center mx-auto mb-14 sm:mb-18 md:mb-20"
           style={{
             maxWidth: '780px',
             marginLeft: 'auto',
@@ -342,39 +342,79 @@ export default function ErpPillarsCoverflow({
             textAlign: 'center',
           }}
         >
-          {/* Badge */}
+          {/* Subtle Ambient Radial Lighting Behind Header */}
           <div
-            className="inline-flex items-center justify-center gap-2 px-3.5 py-1 rounded-full bg-blue-50/95 border border-blue-200/90 text-blue-700 text-xs font-bold tracking-wider uppercase mb-3.5 shadow-xs"
+            className="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 w-[620px] h-[260px] rounded-full blur-[80px] opacity-70"
             style={{
+              background: 'radial-gradient(ellipse at center, rgba(0, 82, 255, 0.08) 0%, rgba(99, 102, 241, 0.04) 50%, transparent 70%)',
+            }}
+          />
+
+          {/* Luxury Glassmorphic Badge */}
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              padding: '6px 18px',
+              borderRadius: '999px',
+              background: 'rgba(0, 82, 255, 0.05)',
+              border: '1px solid rgba(0, 82, 255, 0.16)',
+              backdropFilter: 'blur(12px)',
+              boxShadow: '0 2px 10px rgba(0, 82, 255, 0.05)',
+              color: '#0052FF',
+              fontSize: '0.76rem',
+              fontWeight: 700,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              marginBottom: '18px',
               marginLeft: 'auto',
               marginRight: 'auto',
             }}
           >
-            <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+            <span
+              style={{
+                width: '6px',
+                height: '6px',
+                borderRadius: '50%',
+                background: '#0052FF',
+                boxShadow: '0 0 8px rgba(0, 82, 255, 0.8)',
+              }}
+            />
             Unified ERP Architecture
           </div>
 
-          {/* Heading */}
+          {/* Heading with Authoritative Typography */}
           <h2
-            className="w-full text-center text-3xl sm:text-4xl md:text-[42px] font-extrabold text-[#0A192F] tracking-tight leading-tight mb-3.5"
             style={{
               fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+              fontSize: 'clamp(2.2rem, 3.8vw, 3.2rem)',
+              fontWeight: 800,
+              letterSpacing: '-0.035em',
+              lineHeight: 1.15,
+              color: '#0A192F',
               textAlign: 'center',
-              marginLeft: 'auto',
-              marginRight: 'auto',
+              margin: '0 0 16px',
+              width: '100%',
             }}
           >
             {title}
           </h2>
 
-          {/* Subtitle with compact, comfortable typography */}
+          {/* Subtitle with High-Legibility Editorial Spacing */}
           <p
-            className="w-full text-slate-600 text-sm sm:text-[15px] leading-relaxed text-center mx-auto"
             style={{
+              fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+              fontSize: 'clamp(1rem, 1.25vw, 1.12rem)',
+              fontWeight: 400,
+              color: '#475569',
+              lineHeight: 1.65,
+              letterSpacing: '-0.01em',
               maxWidth: '620px',
+              margin: '0 auto',
               textAlign: 'center',
-              marginLeft: 'auto',
-              marginRight: 'auto',
+              width: '100%',
             }}
           >
             {subtitle}
@@ -385,7 +425,7 @@ export default function ErpPillarsCoverflow({
         <div
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
-          className="relative w-full h-[495px] sm:h-[515px] md:h-[535px] flex items-center justify-center pt-1"
+          className="relative w-full h-[515px] sm:h-[530px] md:h-[545px] flex items-center justify-center pt-2"
           style={{
             perspective: '1400px',
             perspectiveOrigin: 'center center',
@@ -464,11 +504,10 @@ export default function ErpPillarsCoverflow({
                     damping: 24,
                     mass: 0.85,
                   }}
-                  className={`absolute top-1/2 -translate-y-1/2 w-[325px] sm:w-[355px] md:w-[380px] h-[435px] sm:h-[450px] rounded-2xl overflow-hidden flex flex-col justify-between transition-shadow duration-300 ${
-                    isCenter
-                      ? 'cursor-default ring-1 ring-blue-500/20'
-                      : 'cursor-pointer hover:shadow-lg'
-                  }`}
+                  className={`absolute top-1/2 -translate-y-1/2 w-[335px] sm:w-[365px] md:w-[390px] h-[465px] sm:h-[475px] rounded-2xl overflow-hidden flex flex-col transition-shadow duration-300 ${isCenter
+                    ? 'cursor-default ring-1 ring-blue-500/20'
+                    : 'cursor-pointer hover:shadow-lg'
+                    }`}
                   style={{
                     zIndex,
                     transformStyle: 'preserve-3d',
@@ -507,9 +546,8 @@ export default function ErpPillarsCoverflow({
                     <img
                       src={pillar.image}
                       alt={pillar.title}
-                      className={`w-full h-full object-cover object-center transition-transform duration-500 ${
-                        isCenter ? 'scale-100' : 'scale-105 filter brightness-95'
-                      }`}
+                      className={`w-full h-full object-cover object-center transition-transform duration-500 ${isCenter ? 'scale-100' : 'scale-105 filter brightness-95'
+                        }`}
                       loading="eager"
                     />
 
@@ -522,9 +560,9 @@ export default function ErpPillarsCoverflow({
                       }}
                     />
 
-                    {/* Top Badges Row Floating Over Image */}
-                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10 pointer-events-none">
-                      {/* Frosted Glass Pillar Icon */}
+                    {/* Top Icon Floating Over Image */}
+                    <div className="absolute top-3.5 left-3.5 z-10 pointer-events-none">
+                      {/* Frosted Glass Icon */}
                       <div
                         className="w-10 h-10 rounded-xl flex items-center justify-center backdrop-blur-md shadow-md transition-all duration-300"
                         style={{
@@ -535,153 +573,71 @@ export default function ErpPillarsCoverflow({
                       >
                         {pillar.icon}
                       </div>
-
-                      {/* Frosted Pillar Tag */}
-                      <span
-                        className="text-[11px] font-mono font-bold px-3 py-1 rounded-full backdrop-blur-md shadow-md"
-                        style={{
-                          background: isCenter ? '#0052FF' : 'rgba(15, 23, 42, 0.80)',
-                          color: '#FFFFFF',
-                          border: isCenter ? '1px solid rgba(255, 255, 255, 0.4)' : '1px solid rgba(255, 255, 255, 0.2)',
-                        }}
-                      >
-                        PILLAR {pillar.pillarNumber}
-                      </span>
                     </div>
                   </div>
 
-                  {/* ── Card Body Content (Vertically centered, balanced py-6 padding, zero empty bottom space) ── */}
-                  <div className="px-6 sm:px-7 py-6 flex-1 flex flex-col justify-center items-center text-center relative z-10">
-                    <div className="w-full flex flex-col items-center">
-                      {/* Pillar Title with Hero Inter font - Centered with top spacing */}
+                  {/* ── Card Body Content: Natural, Cohesive Flow (No Giant White Void) ── */}
+                  <div className="px-5 sm:px-6 pt-3.5 pb-4 flex-1 flex flex-col justify-start items-center text-center relative z-10 w-full">
+                    {/* Header info */}
+                    <div className="w-full flex flex-col items-center mb-2.5">
                       <h3
-                        className="text-xl sm:text-[22px] font-extrabold text-[#0A192F] tracking-tight leading-snug mt-1.5 sm:mt-2 mb-2 text-center"
+                        className="text-[18px] sm:text-[20px] font-extrabold text-[#0A192F] tracking-tight leading-snug mb-1 text-center"
                         style={{
                           fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-                          letterSpacing: '-0.025em',
+                          letterSpacing: '-0.02em',
                         }}
                       >
                         {pillar.title}
                       </h3>
 
-                      {/* Summary with high legibility - Centered */}
-                      <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed mb-3 text-center max-w-[320px] mx-auto">
+                      <p className="text-slate-500 text-xs sm:text-[12.5px] leading-relaxed text-center max-w-[325px] mx-auto">
                         {pillar.summary}
                       </p>
+                    </div>
 
-                      {/* Clean Centered Accent Divider */}
-                      <div
-                        className="h-[2px] w-16 mb-4 mx-auto rounded-full transition-all duration-300"
-                        style={{
-                          background: isCenter
-                            ? 'linear-gradient(90deg, rgba(0, 82, 255, 0.15) 0%, #0052FF 50%, rgba(0, 82, 255, 0.15) 100%)'
-                            : '#E2E8F0',
-                        }}
-                      />
-
-                      {/* Bullet Points with Crisp Vector SVG Checkmark Icons & space-y-3 */}
-                      <ul className="w-full max-w-[315px] sm:max-w-[325px] mx-auto space-y-3 text-left">
-                        {pillar.points.map((point, idx) => (
-                          <li
-                            key={idx}
-                            className="flex items-start gap-2.5 text-[13px] sm:text-[13.5px] text-slate-800 font-medium"
+                    {/* 4 Structured Capability Rows with Balanced Spacing */}
+                    <div className="w-full flex flex-col gap-2">
+                      {pillar.points.map((point, idx) => (
+                        <div
+                          key={idx}
+                          className="w-full flex items-center gap-2.5 px-3 py-2 sm:py-2.5 rounded-xl transition-all duration-200 text-left shadow-sm"
+                          style={{
+                            background: isCenter ? '#F8FAFC' : 'rgba(248, 250, 252, 0.85)',
+                            border: isCenter ? '1px solid #E2E8F0' : '1px solid rgba(226, 232, 240, 0.6)',
+                          }}
+                        >
+                          <span
+                            className="w-[20px] h-[20px] rounded-md flex items-center justify-center shrink-0"
+                            style={{
+                              background: isCenter ? `${pillar.accentColor}14` : '#F1F5F9',
+                              border: isCenter ? `1px solid ${pillar.accentColor}35` : '1px solid #E2E8F0',
+                              color: isCenter ? pillar.accentColor : '#94A3B8',
+                            }}
                           >
-                            <span
-                              className={`mt-0.5 w-[18px] h-[18px] rounded-full flex items-center justify-center shrink-0 transition-colors shadow-2xs ${
-                                isCenter
-                                  ? 'bg-[#0052FF] text-white shadow-xs'
-                                  : 'bg-slate-100 text-slate-500 border border-slate-200'
-                              }`}
+                            <svg
+                              width="11"
+                              height="11"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
                             >
-                              <svg
-                                width="11"
-                                height="11"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="3.2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              >
-                                <polyline points="20 6 9 17 4 12" />
-                              </svg>
-                            </span>
-                            <span className="leading-snug">{point}</span>
-                          </li>
-                        ))}
-                      </ul>
+                              <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                          </span>
+                          <span className="text-[12px] sm:text-[12.5px] font-semibold text-slate-800 leading-snug">
+                            {point}
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </motion.div>
               );
             })}
           </motion.div>
-        </div>
-
-        {/* ── Segmented Bottom Pill Indicator & Controls Dock ── */}
-        <div
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          className="mt-8 flex flex-col items-center justify-center"
-        >
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-full bg-white/95 border border-slate-200/90 shadow-sm backdrop-blur-md">
-            {/* Previous Card Button */}
-            <button
-              onClick={prevCard}
-              aria-label="Previous Pillar"
-              className="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 hover:text-[#0052FF] hover:bg-slate-100 active:scale-95 transition-all"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </button>
-
-            {/* Segmented Pill Tabs for all 5 Pillars */}
-            <div className="flex items-center gap-1">
-              {items.map((item, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => setActiveIndex(idx)}
-                    aria-label={`Jump to ${item.title}`}
-                    className="relative px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold transition-colors duration-200"
-                  >
-                    {isActive && (
-                      <motion.div
-                        layoutId="activeSegmentedPill"
-                        className="absolute inset-0 bg-[#0052FF] rounded-full shadow-sm"
-                        transition={{
-                          type: 'spring',
-                          stiffness: 350,
-                          damping: 28,
-                        }}
-                      />
-                    )}
-                    <span
-                      className={`relative z-10 transition-colors duration-200 flex items-center gap-1.5 ${
-                        isActive ? 'text-white' : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      <span className="font-mono text-[11px] opacity-80">{item.pillarNumber}</span>
-                      <span className="hidden sm:inline">{item.shortTitle}</span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Next Card Button */}
-            <button
-              onClick={nextCard}
-              aria-label="Next Pillar"
-              className="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 hover:text-[#0052FF] hover:bg-slate-100 active:scale-95 transition-all"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
-          </div>
         </div>
       </div>
     </section>

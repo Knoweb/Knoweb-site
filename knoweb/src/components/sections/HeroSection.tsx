@@ -56,9 +56,9 @@ export default function HeroSection() {
       const isMobile = width < 768;
 
       // Automatically simplify node count on mobile for smooth 60fps
-      nodeCount = isMobile ? 36 : 84;
-      satelliteCount = isMobile ? 10 : 26;
-      baseRadius = isMobile ? 155 : 225;
+      nodeCount = isMobile ? 42 : 84;
+      satelliteCount = isMobile ? 12 : 26;
+      baseRadius = isMobile ? 145 : 225;
       nodes = [];
 
       // 1. Primary constellation cluster (Fibonacci sphere distribution)
@@ -196,12 +196,12 @@ export default function HeroSection() {
         const isMobile = width < 768;
         const isTablet = width >= 768 && width < 1024;
         const centerX = isMobile
-          ? width * 0.5
+          ? width * 0.76
           : isTablet
-          ? width * 0.68
-          : width * 0.73;
+            ? width * 0.68
+            : width * 0.73;
         const centerY = isMobile
-          ? height * 0.66 + floatY
+          ? height * 0.35 + floatY
           : height * 0.48 + floatY;
         const fov = 430;
 
@@ -248,7 +248,7 @@ export default function HeroSection() {
         }
 
         // 6. Draw connecting filaments between close primary nodes
-        const maxDist = isMobile ? 65 : 124;
+        const maxDist = isMobile ? 85 : 124;
         const maxDistSq = maxDist * maxDist;
 
         for (let i = 0; i < nodeCount; i++) {
@@ -330,6 +330,7 @@ export default function HeroSection() {
 
   return (
     <section
+      className="hero-section-wrap"
       style={{
         position: 'relative',
         minHeight: 'calc(100vh - 68px)',
@@ -406,7 +407,26 @@ export default function HeroSection() {
         }}
       />
 
-      {/* Mobile Top-to-Bottom Vignette Overlay */}
+      {/* ── Mobile Upper-Right Subtle Cyan/Blue Radial Glow ── */}
+      <div
+        className="block md:hidden"
+        style={{
+          position: 'absolute',
+          top: '6%',
+          right: '-5%',
+          width: '300px',
+          height: '300px',
+          borderRadius: '50%',
+          background:
+            'radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, rgba(14, 165, 233, 0.10) 45%, transparent 70%)',
+          pointerEvents: 'none',
+          filter: 'blur(45px)',
+          animation: 'heroAuraPulseSecondary 8s ease-in-out infinite alternate',
+          zIndex: 1,
+        }}
+      />
+
+      {/* Mobile Protective Contrast Vignette Overlay */}
       <div
         className="block md:hidden"
         style={{
@@ -416,7 +436,7 @@ export default function HeroSection() {
           right: 0,
           bottom: 0,
           background:
-            'linear-gradient(180deg, #050811 0%, #050811 40%, rgba(5, 8, 17, 0.70) 70%, rgba(5, 8, 17, 0.15) 100%)',
+            'linear-gradient(180deg, rgba(5, 8, 17, 0.72) 0%, rgba(5, 8, 17, 0.50) 45%, rgba(5, 8, 17, 0.88) 100%)',
           pointerEvents: 'none',
           zIndex: 2,
         }}
@@ -424,7 +444,7 @@ export default function HeroSection() {
 
       {/* ── Edge-to-edge Content Container with Left Alignment ── */}
       <div
-        className="container-max"
+        className="container-max hero-content-container"
         style={{
           position: 'relative',
           zIndex: 3,
@@ -434,41 +454,47 @@ export default function HeroSection() {
         }}
       >
         <div style={{ maxWidth: '680px' }}>
-          {/* Main Headline (H1): Light / Thin stroke (300 weight), Pure White */}
+          {/* Main Headline (H1): Original Sleek Inter, Light (300) */}
           <h1
             style={{
               fontFamily:
-                "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-              fontSize: 'clamp(2.75rem, 5.8vw, 5.25rem)',
+                "var(--font-sans), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+              fontSize: 'clamp(2rem, 5.8vw, 5.25rem)',
               fontWeight: 300,
-              lineHeight: 1.12,
+              lineHeight: 1.15,
               color: '#FFFFFF',
               letterSpacing: '-0.025em',
               marginBottom: '24px',
+              wordBreak: 'break-word',
+              overflowWrap: 'break-word',
             }}
           >
             Practical Software &amp; Digital Solutions
           </h1>
 
-          {/* Description Paragraph: 400 weight, muted slate/grey (#94A3B8), max-width ~600px */}
+          {/* Description Paragraph: Inter, Regular (400), line-height 1.6, letter-spacing -0.005em */}
           <p
             style={{
               fontFamily:
-                "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-              fontSize: 'clamp(1.05rem, 1.35vw, 1.2rem)',
+                "var(--font-sans), 'Inter', -apple-system, sans-serif",
+              fontSize: 'clamp(0.95rem, 1.35vw, 1.2rem)',
               fontWeight: 400,
-              lineHeight: 1.65,
+              lineHeight: 1.6,
+              letterSpacing: '-0.005em',
               color: '#94A3B8',
               maxWidth: '580px',
               marginBottom: '38px',
+              wordBreak: 'break-word',
+              overflowWrap: 'break-word',
             }}
           >
             Business software, ERP, custom development and digital services.
             Solutions for new projects and existing systems.
           </p>
 
-          {/* Buttons: Styling matching reference blue and dark aesthetic */}
+          {/* Buttons: Inter, Medium (500), letter-spacing -0.01em */}
           <div
+            className="hero-cta-btn-group grid grid-cols-2 gap-2.5 w-full mt-6 md:flex md:flex-wrap md:items-center md:gap-4 md:mt-0"
             style={{
               display: 'flex',
               flexWrap: 'wrap',
@@ -479,12 +505,15 @@ export default function HeroSection() {
             {/* Primary Button: Vibrant Royal Blue */}
             <Link
               href="/solutions"
+              className="w-full justify-center whitespace-nowrap text-xs sm:text-sm py-3 px-3 md:w-auto md:text-[0.98rem] md:py-[13px] md:px-[30px]"
               style={{
+                fontFamily: "var(--font-sans), 'Inter', sans-serif",
                 textDecoration: 'none',
                 borderRadius: '10px',
                 background: '#0066FF',
                 color: '#FFFFFF',
-                fontWeight: 600,
+                fontWeight: 500,
+                letterSpacing: '-0.01em',
                 fontSize: '0.98rem',
                 padding: '13px 30px',
                 display: 'inline-flex',
@@ -512,13 +541,16 @@ export default function HeroSection() {
             {/* Secondary Button: Dark translucent with subtle border */}
             <Link
               href="/contact"
+              className="w-full justify-center whitespace-nowrap text-xs sm:text-sm py-3 px-3 md:w-auto md:text-[0.98rem] md:py-[12px] md:px-[28px]"
               style={{
+                fontFamily: "var(--font-sans), 'Inter', sans-serif",
                 textDecoration: 'none',
                 border: '1.5px solid rgba(255, 255, 255, 0.28)',
                 color: '#FFFFFF',
                 borderRadius: '10px',
                 padding: '12px 28px',
-                fontWeight: 600,
+                fontWeight: 500,
+                letterSpacing: '-0.01em',
                 fontSize: '0.98rem',
                 background: 'rgba(255, 255, 255, 0.05)',
                 backdropFilter: 'blur(8px)',

@@ -64,16 +64,18 @@ export default function CTASection() {
             </p>
 
             <div
+              className="bottom-cta-btn-group"
               style={{
                 display: 'flex',
-                flexWrap: 'wrap',
                 alignItems: 'center',
-                gap: '20px',
+                gap: '12px',
+                width: '100%',
               }}
             >
               {/* Primary button */}
               <Link
                 href="/contact"
+                className="bottom-cta-btn-primary"
                 style={{
                   textDecoration: 'none',
                   background: '#004FEB',
@@ -84,8 +86,10 @@ export default function CTASection() {
                   borderRadius: '8px',
                   display: 'inline-flex',
                   alignItems: 'center',
+                  justifyContent: 'center',
                   transition: 'all 0.2s ease',
                   boxShadow: '0 4px 14px rgba(0, 79, 235, 0.35)',
+                  whiteSpace: 'nowrap',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = '#0040C8';
@@ -102,24 +106,31 @@ export default function CTASection() {
               {/* Secondary CTA: Get QuickAssist > */}
               <Link
                 href="/quickassist"
+                className="bottom-cta-btn-secondary"
                 style={{
                   textDecoration: 'none',
                   color: '#FFFFFF',
+                  border: '1px solid rgba(255, 255, 255, 0.25)',
                   fontWeight: 600,
-                  fontSize: '0.98rem',
+                  fontSize: '0.94rem',
                   display: 'inline-flex',
                   alignItems: 'center',
+                  justifyContent: 'center',
                   gap: '6px',
                   transition: 'all 0.2s ease',
-                  padding: '8px 12px',
-                  borderRadius: '6px',
+                  padding: '11px 20px',
+                  borderRadius: '8px',
+                  background: 'rgba(255, 255, 255, 0.04)',
+                  whiteSpace: 'nowrap',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.color = '#38BDF8';
+                  e.currentTarget.style.borderColor = '#38BDF8';
                   e.currentTarget.style.gap = '10px';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.color = '#FFFFFF';
+                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.25)';
                   e.currentTarget.style.gap = '6px';
                 }}
               >

@@ -1,13 +1,13 @@
 import { BLOG_POSTS, BlogPost } from '@/data/blogData';
 
 export const STRAPI_BASE_URL =
-  process.env.NEXT_PUBLIC_STRAPI_URL || 'http://127.0.0.1:1337';
+  process.env.NEXT_PUBLIC_STRAPI_URL || 'https://cms.knowebsolutions.com';
 
 /**
  * Normalizes an image path from Strapi or local public asset.
  */
 export function getStrapiMediaUrl(url: string | null | undefined): string {
-  if (!url) return '/blog-1.jpg';
+  if (!url) return '';
   if (url.startsWith('http://') || url.startsWith('https://')) {
     return url;
   }
@@ -114,13 +114,15 @@ export function normalizeStrapiPost(raw: StrapiBlogItem): BlogPost {
   const authorAvatarUrl =
     authorData.avatar?.data?.attributes?.url ||
     authorData.avatar?.url ||
-    '/favicon.ico';
+    '';
 
   const coverImageUrl =
     item.coverImage?.data?.attributes?.url ||
     item.coverImage?.url ||
     item.image ||
-    '/blog-1.jpg';
+    '';
+
+  const finalCoverImage = coverImageUrl ? getStrapiMediaUrl(coverImageUrl) : '';
 
   let rawContent: string[] = [];
   if (Array.isArray(item.content)) {
@@ -133,7 +135,13 @@ export function normalizeStrapiPost(raw: StrapiBlogItem): BlogPost {
       return '';
     });
   } else if (typeof item.content === 'string') {
-    rawContent = item.content.split('\n\n').filter(Boolean);
+    rawContent = item.content
+      .split(/\r?\n\s*\r?\n/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (rawContent.length === 0 && item.content.trim()) {
+      rawContent = item.content.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    }
   }
 
   const rawTags = Array.isArray(item.tags)
@@ -141,6 +149,12 @@ export function normalizeStrapiPost(raw: StrapiBlogItem): BlogPost {
         typeof t === 'string' ? t : t.name || ''
       )
     : [];
+
+  const autoExcerpt =
+    item.excerpt ||
+    (rawContent[0]
+      ? rawContent[0].replace(/^[0-9.]+\s*/, '').slice(0, 160) + '...'
+      : 'Read this article on Knoweb Insights.');
 
   return {
     id: String(item.id || item.documentId || Math.random()),
@@ -150,7 +164,7 @@ export function normalizeStrapiPost(raw: StrapiBlogItem): BlogPost {
     author: {
       name: authorData.name || 'Knoweb Team',
       role: authorData.role || 'Enterprise Solutions Specialist',
-      avatar: getStrapiMediaUrl(authorAvatarUrl),
+      avatar: authorAvatarUrl ? getStrapiMediaUrl(authorAvatarUrl) : '',
     },
     date: item.publishedAt
       ? new Date(item.publishedAt).toLocaleDateString('en-US', {
@@ -160,9 +174,9 @@ export function normalizeStrapiPost(raw: StrapiBlogItem): BlogPost {
         })
       : 'Nov 2026',
     readTime: item.readTime || '5 min read',
-    excerpt: item.excerpt || '',
+    excerpt: autoExcerpt,
     content: rawContent.length > 0 ? rawContent : ['Content pending publication.'],
-    image: getStrapiMediaUrl(coverImageUrl),
+    image: finalCoverImage,
     tags: rawTags.length > 0 ? rawTags : ['Technology', 'Cloud ERP'],
     featured: Boolean(item.featured),
   };
@@ -177,7 +191,10 @@ export async function fetchStrapiBlogs(options?: {
 }): Promise<BlogPost[]> {
   try {
     const params = new URLSearchParams();
-    params.set('populate', '*');
+    params.set('populate[coverImage]', 'true');
+    params.set('populate[category]', 'true');
+    params.set('populate[author][populate][avatar]', 'true');
+    params.set('pagination[pageSize]', '100');
     params.set('sort', 'publishedAt:desc');
 
     if (options?.categorySlug) {
@@ -210,8 +227,14 @@ export async function fetchStrapiBlogs(options?: {
  */
 export async function fetchStrapiBlogBySlug(slug: string): Promise<BlogPost | null> {
   try {
+    const params = new URLSearchParams();
+    params.set('populate[coverImage]', 'true');
+    params.set('populate[category]', 'true');
+    params.set('populate[author][populate][avatar]', 'true');
+    params.set('filters[slug][$eq]', slug);
+
     const res = await fetch(
-      `${STRAPI_BASE_URL}/api/blogs?filters[slug][$eq]=${encodeURIComponent(slug)}&populate=*`,
+      `${STRAPI_BASE_URL}/api/blogs?${params.toString()}`,
       { next: { revalidate: 60 } }
     );
 

@@ -14,7 +14,7 @@ import { fetchStrapiBlogs } from '@/lib/strapi';
 const POSTS_PER_PAGE = 4;
 
 export default function BlogsPage() {
-  const [posts, setPosts] = useState<BlogPost[]>(BLOG_POSTS);
+  const [posts, setPosts] = useState<BlogPost[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -28,9 +28,7 @@ export default function BlogsPage() {
       try {
         const livePosts = await fetchStrapiBlogs();
         if (isMounted && livePosts && livePosts.length > 0) {
-          const seenSlugs = new Set(livePosts.map((p) => p.slug));
-          const remainingStatic = BLOG_POSTS.filter((p) => !seenSlugs.has(p.slug));
-          setPosts([...livePosts, ...remainingStatic]);
+          setPosts(livePosts);
         }
       } catch (err) {
         console.warn('Failed to load posts from Strapi:', err);
@@ -91,8 +89,22 @@ export default function BlogsPage() {
 
   // 4 latest posts for sidebar
   const latestPosts = useMemo(() => {
-    return [...BLOG_POSTS].slice(0, 4);
-  }, []);
+    return posts.slice(0, 4);
+  }, [posts]);
+
+  // Dynamically compute category counts from active Strapi posts
+  const categoriesList = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const p of posts) {
+      if (p.category) {
+        counts[p.category] = (counts[p.category] || 0) + 1;
+      }
+    }
+    return BLOG_CATEGORIES.map((cat) => ({
+      ...cat,
+      count: counts[cat.name] || 0,
+    }));
+  }, [posts]);
 
   return (
     <main style={{ minHeight: '100vh', background: 'var(--bg-base)' }}>
@@ -370,7 +382,7 @@ export default function BlogsPage() {
                         borderRadius: '10px',
                         overflow: 'hidden',
                         display: 'grid',
-                        gridTemplateColumns: '320px 1fr',
+                        gridTemplateColumns: post.image ? '320px 1fr' : '1fr',
                         transition: 'transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease',
                         boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
                       }}
@@ -385,30 +397,49 @@ export default function BlogsPage() {
                         e.currentTarget.style.borderColor = 'var(--border)';
                       }}
                     >
-                      {/* Left: Thumbnail Image */}
-                      <Link
-                        href={`/blogs/${post.slug}`}
-                        style={{
-                          display: 'block',
-                          position: 'relative',
-                          height: '100%',
-                          minHeight: '230px',
-                          overflow: 'hidden',
-                          background: '#0D203B',
-                        }}
-                      >
-                        <Image
-                          src={post.image}
-                          alt={post.title}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 320px"
+                      {/* Left: Thumbnail Image with Ambient Blur Backdrop (Only if post has image) */}
+                      {Boolean(post.image) && (
+                        <Link
+                          href={`/blogs/${post.slug}`}
                           style={{
-                            objectFit: 'cover',
-                            transition: 'transform 0.4s ease',
+                            display: 'block',
+                            position: 'relative',
+                            height: '100%',
+                            minHeight: '240px',
+                            overflow: 'hidden',
+                            background: '#070C18',
                           }}
-                          className="blog-card-img"
-                        />
-                      </Link>
+                        >
+                          {/* Ambient Backdrop */}
+                          <div
+                            style={{
+                              position: 'absolute',
+                              inset: -15,
+                              backgroundImage: `url(${post.image})`,
+                              backgroundSize: 'cover',
+                              backgroundPosition: 'center',
+                              filter: 'blur(24px) brightness(0.6)',
+                              opacity: 0.8,
+                              transform: 'scale(1.2)',
+                            }}
+                          />
+
+                          {/* Foreground Unclipped Image */}
+                          <Image
+                            src={post.image}
+                            alt={post.title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 320px"
+                            style={{
+                              objectFit: 'contain',
+                              position: 'relative',
+                              zIndex: 1,
+                              transition: 'transform 0.4s ease',
+                            }}
+                            className="blog-card-img"
+                          />
+                        </Link>
+                      )}
 
                       {/* Right: Content & Read More */}
                       <div
@@ -455,22 +486,56 @@ export default function BlogsPage() {
                           >
                             {/* Author pill with initial avatar */}
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                              <span
-                                style={{
-                                  width: '28px',
-                                  height: '28px',
-                                  borderRadius: '50%',
-                                  background: 'linear-gradient(135deg, #004FEB, #38BDF8)',
-                                  color: '#FFFFFF',
-                                  fontSize: '0.72rem',
-                                  fontWeight: 700,
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                }}
-                              >
-                                {post.author.avatar}
-                              </span>
+                              {post.author.avatar &&
+                              (post.author.avatar.startsWith('http') || post.author.avatar.startsWith('/')) &&
+                              !post.author.avatar.endsWith('.ico') &&
+                              !post.author.avatar.includes('favicon') ? (
+                                <div
+                                  style={{
+                                    position: 'relative',
+                                    width: '28px',
+                                    height: '28px',
+                                    borderRadius: '50%',
+                                    overflow: 'hidden',
+                                    flexShrink: 0,
+                                  }}
+                                >
+                                  <Image
+                                    src={post.author.avatar}
+                                    alt={post.author.name}
+                                    fill
+                                    style={{ objectFit: 'cover' }}
+                                  />
+                                </div>
+                              ) : (
+                                <span
+                                  style={{
+                                    width: '28px',
+                                    height: '28px',
+                                    borderRadius: '50%',
+                                    background: 'linear-gradient(135deg, #004FEB, #38BDF8)',
+                                    color: '#FFFFFF',
+                                    fontSize: '0.72rem',
+                                    fontWeight: 700,
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    flexShrink: 0,
+                                  }}
+                                >
+                                  {post.author.avatar &&
+                                  !post.author.avatar.startsWith('http') &&
+                                  !post.author.avatar.startsWith('/')
+                                    ? post.author.avatar
+                                    : post.author.name
+                                        .split(' ')
+                                        .filter(Boolean)
+                                        .map((w) => w[0])
+                                        .join('')
+                                        .slice(0, 2)
+                                        .toUpperCase() || 'KW'}
+                                </span>
+                              )}
                               <span
                                 style={{
                                   fontSize: '0.84rem',
@@ -726,7 +791,7 @@ export default function BlogsPage() {
 
                 {/* Categories List */}
                 <ul style={{ listStyle: 'none', padding: '12px 18px', margin: 0 }}>
-                  {BLOG_CATEGORIES.map((cat) => {
+                  {categoriesList.map((cat) => {
                     const isSelected = selectedCategory === cat.name;
 
                     return (
@@ -909,28 +974,30 @@ export default function BlogsPage() {
                         paddingBottom: '12px',
                       }}
                     >
-                      {/* Thumbnail */}
-                      <Link
-                        href={`/blogs/${post.slug}`}
-                        style={{
-                          flexShrink: 0,
-                          width: '60px',
-                          height: '60px',
-                          borderRadius: '4px',
-                          position: 'relative',
-                          overflow: 'hidden',
-                          background: '#0D203B',
-                          display: 'block',
-                        }}
-                      >
-                        <Image
-                          src={post.image}
-                          alt={post.title}
-                          fill
-                          sizes="60px"
-                          style={{ objectFit: 'cover' }}
-                        />
-                      </Link>
+                      {/* Thumbnail with Fallback */}
+                      {Boolean(post.image) && (
+                        <Link
+                          href={`/blogs/${post.slug}`}
+                          style={{
+                            flexShrink: 0,
+                            width: '60px',
+                            height: '60px',
+                            borderRadius: '4px',
+                            position: 'relative',
+                            overflow: 'hidden',
+                            background: '#0D203B',
+                            display: 'block',
+                          }}
+                        >
+                          <Image
+                            src={post.image}
+                            alt={post.title}
+                            fill
+                            sizes="60px"
+                            style={{ objectFit: 'cover' }}
+                          />
+                        </Link>
+                      )}
 
                       {/* Content */}
                       <div style={{ flex: 1, minWidth: 0 }}>

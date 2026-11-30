@@ -4,6 +4,21 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
+        protocol: 'https',
+        hostname: 'cms.knowebsolutions.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'knowebsolutions.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'http',
+        hostname: '167.71.217.97',
+        pathname: '/**',
+      },
+      {
         protocol: 'http',
         hostname: 'localhost',
         port: '1337',
