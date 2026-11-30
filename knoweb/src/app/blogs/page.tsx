@@ -4,7 +4,6 @@ import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  BLOG_POSTS,
   BLOG_CATEGORIES,
   FEATURED_PROJECTS,
   BlogPost,

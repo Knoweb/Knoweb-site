@@ -9,7 +9,6 @@ import {
     TechPhoneIcon,
     TechWhatsappIcon,
     TechLocationIcon,
-    TechSendIcon,
 } from '@/components/ui/TechGlowIcons';
 
 interface LeafletMapInstance {

@@ -29,7 +29,7 @@ export type TiltStackScrollProps = {
 }
 
 // #region pose
-export const clamp = (v: number, a: number, b: number) => (v < a ? a : v)
+export const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v)
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
 
 export type Pose = { y: number; scale: number; rx: number; rz: number; shade: number; opacity: number }
@@ -301,6 +301,7 @@ export function TiltStackScroll({
 
                   {/* Right Column: Visual Art Panel */}
                   <div className="tss-right">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={card.image} alt={card.alt || card.title} />
                     <div className="tss-right-grad" />
                     <div className="tss-right-content">
@@ -352,6 +353,7 @@ export function TiltStackScroll({
         {cards.map((card, i) => (
           <div key={i} id={`service-card-${i}`} className="tss-mobile-card">
             <div className="tss-mobile-img-box">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={card.image} alt={card.title} className="tss-mobile-img" />
               <div className="tss-mobile-img-grad" />
               <div className="tss-mobile-img-overlay">
