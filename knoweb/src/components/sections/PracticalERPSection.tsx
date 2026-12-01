@@ -122,7 +122,10 @@ export default function PracticalERPSection() {
             </h2>
 
             {/* Horizontal Scrollable Pill Row */}
-            <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            <div
+              className="flex overflow-x-auto no-scrollbar pb-1"
+              style={{ gap: '8px', marginTop: '20px', marginBottom: '20px' }}
+            >
               {erpModules.map((m) => {
                 const isSelected = activeModule === m.id;
                 return (
@@ -130,11 +133,12 @@ export default function PracticalERPSection() {
                     key={m.id}
                     type="button"
                     onClick={() => setActiveModule(m.id)}
-                    className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs transition-all duration-200 cursor-pointer ${
+                    className={`shrink-0 rounded-full text-xs transition-all duration-200 cursor-pointer ${
                       isSelected
                         ? 'bg-cyan-500 text-slate-950 font-semibold shadow-[0_0_14px_rgba(6,182,212,0.45)]'
                         : 'bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-slate-200'
                     }`}
+                    style={{ padding: '8px 14px' }}
                   >
                     {m.name}
                   </button>
@@ -143,32 +147,45 @@ export default function PracticalERPSection() {
             </div>
 
             {/* Elevated Glass Spotlight Card */}
-            <div className="mt-5 rounded-2xl bg-slate-900/60 border border-slate-800 p-5">
+            <div
+              className="rounded-2xl bg-slate-900/60 border border-slate-800"
+              style={{ padding: '18px', marginBottom: '20px' }}
+            >
               <div className="flex items-center justify-between gap-2 mb-2.5">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
                     <ModuleMetricIcon id={currentModule.id} className="w-4 h-4 shrink-0" />
                   </div>
-                  <h3 className="text-sm font-semibold text-white m-0">
+                  <h3
+                    className="text-sm font-semibold"
+                    style={{ color: '#ffffff', margin: 0 }}
+                  >
                     {currentModule.name}
                   </h3>
                 </div>
 
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 whitespace-nowrap">
+                <span
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 whitespace-nowrap"
+                  style={{ padding: '4px 10px' }}
+                >
                   {currentModule.metric}
                 </span>
               </div>
 
-              <p className="text-xs text-slate-300 leading-relaxed m-0">
+              <p
+                className="text-xs leading-relaxed"
+                style={{ color: '#cbd5e1', margin: 0 }}
+              >
                 {currentModule.highlight}
               </p>
             </div>
 
             {/* High-Contrast Gradient CTA Button */}
-            <div className="mt-6">
+            <div>
               <Link
                 href="/erp"
-                className="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold flex items-center justify-between no-underline shadow-lg shadow-cyan-500/20"
+                className="w-full rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold flex items-center justify-between no-underline shadow-lg shadow-cyan-500/20"
+                style={{ padding: '14px 20px' }}
               >
                 <span>Explore Practical ERP</span>
                 <ArrowRight className="w-4 h-4" />
