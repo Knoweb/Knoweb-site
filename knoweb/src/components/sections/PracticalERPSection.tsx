@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { z } from 'zod';
 import { ArrowRight, Zap, TrendingDown, Target, Clock, ShieldCheck } from 'lucide-react';
+import { AnimatedBadgeText } from '@/components/ui/AnimatedBadgeText';
 
 const ErpModuleSchema = z.object({
   id: z.enum(['sales', 'purchasing', 'inventory', 'finance', 'admin']),
@@ -102,8 +103,7 @@ export default function PracticalERPSection() {
                 marginBottom: '8px',
               }}
             >
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#38BDF8', boxShadow: '0 0 8px #38BDF8' }} />
-              PRACTICAL ERP
+              <AnimatedBadgeText text="PRACTICAL ERP" />
             </div>
 
             {/* Headline */}

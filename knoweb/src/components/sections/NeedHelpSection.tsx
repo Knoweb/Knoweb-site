@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { TechLightningIcon, TechServicesIcon } from '@/components/ui/TechGlowIcons';
+import { AnimatedBadgeText } from '@/components/ui/AnimatedBadgeText';
 
 export default function NeedHelpSection() {
   const [activeHelpTab, setActiveHelpTab] = useState<'quickassist' | 'services'>('quickassist');
@@ -68,7 +69,6 @@ export default function NeedHelpSection() {
               alignItems: 'center',
               gap: '6px',
               background: 'rgba(0, 229, 255, 0.12)',
-              border: '1px solid rgba(0, 229, 255, 0.4)',
               color: '#00E5FF',
               fontSize: isMobile ? '0.7rem' : '0.78rem',
               fontWeight: 700,
@@ -80,17 +80,7 @@ export default function NeedHelpSection() {
               boxShadow: '0 0 14px rgba(0, 229, 255, 0.2)',
             }}
           >
-            <span
-              className="qa-badge-dot"
-              style={{
-                width: '6px',
-                height: '6px',
-                borderRadius: '50%',
-                background: '#00E5FF',
-                boxShadow: '0 0 8px #00E5FF',
-              }}
-            />
-            Immediate Guidance
+            <AnimatedBadgeText text="Immediate Guidance" />
           </div>
 
           <h3
@@ -264,7 +254,6 @@ export default function NeedHelpSection() {
               alignItems: 'center',
               gap: '6px',
               background: 'rgba(226, 232, 240, 0.85)',
-              border: '1px solid rgba(148, 163, 184, 0.45)',
               color: '#334155',
               fontSize: isMobile ? '0.7rem' : '0.78rem',
               fontWeight: 700,
@@ -275,7 +264,7 @@ export default function NeedHelpSection() {
               marginBottom: isMobile ? '8px' : '14px',
             }}
           >
-            Defined Delivery
+            <AnimatedBadgeText text="Defined Delivery" />
           </div>
 
           <h3
