@@ -2,20 +2,33 @@
 
 import { useState, useRef } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Sprout, ClipboardCheck, ThermometerSun, Server } from 'lucide-react';
 
-function SolutionCardIcon({ id }: { id: string }) {
-  switch (id) {
-    case 'wewili':
-      return <Sprout className="w-5 h-5 text-slate-700" />;
-    case 'inspection':
-      return <ClipboardCheck className="w-5 h-5 text-slate-700" />;
-    case 'greenhouse':
-      return <ThermometerSun className="w-5 h-5 text-slate-700" />;
-    case 'atm':
-    default:
-      return <Server className="w-5 h-5 text-slate-700" />;
-  }
+function SolutionCardIcon({ id, accent }: { id: string; accent: string }) {
+  const icon = (() => {
+    switch (id) {
+      case 'wewili':
+        return <Sprout className="w-5 h-5" style={{ color: accent }} />;
+      case 'inspection':
+        return <ClipboardCheck className="w-5 h-5" style={{ color: accent }} />;
+      case 'greenhouse':
+        return <ThermometerSun className="w-5 h-5" style={{ color: accent }} />;
+      case 'atm':
+      default:
+        return <Server className="w-5 h-5" style={{ color: accent }} />;
+    }
+  })();
+
+  return (
+    <motion.div
+      animate={{ y: [0, -2.5, 0], scale: [1, 1.08, 1] }}
+      transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+      style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+    >
+      {icon}
+    </motion.div>
+  );
 }
 
 interface SolutionBrief {
@@ -186,7 +199,7 @@ export default function IndustrySolutionsSection() {
 
                   {/* Inner Card Content */}
                   <div
-                    className="relative z-10 w-full h-full rounded-none bg-slate-50/95 flex flex-col justify-between"
+                    className="relative z-10 w-full h-full rounded-none bg-white flex flex-col justify-between"
                     style={{
                       padding: '20px',
                       borderRadius: 0,
@@ -195,9 +208,9 @@ export default function IndustrySolutionsSection() {
                     }}
                   >
                   <div>
-                    {/* Top Header Row with Monochrome Icon & Index */}
+                    {/* Top Header Row with Animated Icon & Index */}
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <SolutionCardIcon id={item.id} />
+                      <SolutionCardIcon id={item.id} accent={item.accent} />
 
                       <span
                         style={{
