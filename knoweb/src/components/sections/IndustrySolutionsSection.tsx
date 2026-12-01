@@ -162,9 +162,10 @@ export default function IndustrySolutionsSection() {
               {solutions.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="w-[85%] shrink-0 snap-start rounded-2xl relative overflow-hidden shadow-sm"
+                  className="w-[85%] shrink-0 snap-start rounded-none relative overflow-hidden shadow-sm"
                   style={{
                     padding: '2px',
+                    borderRadius: 0,
                     minHeight: '205px',
                     boxSizing: 'border-box',
                   }}
@@ -185,9 +186,10 @@ export default function IndustrySolutionsSection() {
 
                   {/* Inner Card Content */}
                   <div
-                    className="relative z-10 w-full h-full rounded-[14px] bg-slate-50/95 flex flex-col justify-between"
+                    className="relative z-10 w-full h-full rounded-none bg-slate-50/95 flex flex-col justify-between"
                     style={{
                       padding: '20px',
+                      borderRadius: 0,
                       minHeight: '201px',
                       boxSizing: 'border-box',
                     }}
