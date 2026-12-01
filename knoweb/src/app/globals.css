@@ -1381,6 +1381,7 @@ html.dark .solution-mobile-pagination,
   background: #003DB8 !important;
   transform: scale(1.06);
 }
+
 .solution-nav-circle-btn:active {
   transform: scale(0.92);
 }
@@ -1413,26 +1414,37 @@ html.dark .solution-mobile-pagination .counter-text,
     display: flex !important;
     align-items: center !important;
   }
+
   .hero-content-container {
-    padding-top: 2.5rem !important; /* pt-10 */
-    padding-bottom: 3rem !important; /* pb-12 */
+    padding-top: 2.5rem !important;
+    /* pt-10 */
+    padding-bottom: 3rem !important;
+    /* pb-12 */
   }
+
   .hero-content-container h1 {
     margin-bottom: 16px !important;
   }
+
   .hero-content-container p {
     margin-bottom: 24px !important;
   }
+
   .hero-cta-btn-group {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important; /* gap-2.5 */
+    gap: 10px !important;
+    /* gap-2.5 */
     width: 100% !important;
-    margin-top: 1.5rem !important; /* mt-6 */
+    margin-top: 1.5rem !important;
+    /* mt-6 */
   }
+
   .hero-cta-btn-group a {
-    padding: 12px 12px !important; /* py-3 px-3 */
-    font-size: 0.8125rem !important; /* text-xs sm:text-sm */
+    padding: 12px 12px !important;
+    /* py-3 px-3 */
+    font-size: 0.8125rem !important;
+    /* text-xs sm:text-sm */
     justify-content: center !important;
     text-align: center !important;
     white-space: nowrap !important;
@@ -1459,6 +1471,7 @@ html.dark .solution-mobile-pagination .counter-text,
     gap: 10px !important;
     width: 100% !important;
   }
+
   .bottom-cta-btn-group .bottom-cta-btn-primary,
   .bottom-cta-btn-group .bottom-cta-btn-secondary {
     flex: 1 1 0px !important;
@@ -1477,14 +1490,29 @@ html.dark .solution-mobile-pagination .counter-text,
     width: auto !important;
     gap: 16px !important;
   }
+
   .bottom-cta-btn-group .bottom-cta-btn-primary {
     padding: 12px 28px !important;
     flex: none !important;
   }
+
   .bottom-cta-btn-group .bottom-cta-btn-secondary {
     padding: 11px 22px !important;
     flex: none !important;
   }
+}
+
+@keyframes spin-border-glow {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.animate-border-spin {
+  animation: spin-border-glow 4s linear infinite;
 }
 
 /* Tagline badge in dark mode */
@@ -1917,6 +1945,7 @@ html.dark .contact-map-card,
 .no-scrollbar::-webkit-scrollbar {
   display: none !important;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none !important;
   scrollbar-width: none !important;

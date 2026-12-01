@@ -18,20 +18,6 @@ function SolutionCardIcon({ id }: { id: string }) {
   }
 }
 
-function getTopAccentClass(id: string): string {
-  switch (id) {
-    case 'wewili':
-      return 'border-t-2 border-t-emerald-500';
-    case 'inspection':
-      return 'border-t-2 border-t-blue-500';
-    case 'greenhouse':
-      return 'border-t-2 border-t-teal-500';
-    case 'atm':
-    default:
-      return 'border-t-2 border-t-indigo-500';
-  }
-}
-
 interface SolutionBrief {
   id: string;
   title: string;
@@ -176,13 +162,36 @@ export default function IndustrySolutionsSection() {
               {solutions.map((item, idx) => (
                 <div
                   key={item.id}
-                  className={`w-[85%] shrink-0 snap-start rounded-2xl p-5 bg-slate-50/90 border border-slate-200/80 shadow-sm transition-all duration-300 flex flex-col justify-between ${getTopAccentClass(item.id)}`}
+                  className="w-[85%] shrink-0 snap-start rounded-2xl relative overflow-hidden shadow-sm"
                   style={{
-                    padding: '20px',
+                    padding: '2px',
                     minHeight: '205px',
                     boxSizing: 'border-box',
                   }}
                 >
+                  {/* Animated Colorful Rotating Border */}
+                  <div
+                    className="animate-border-spin pointer-events-none"
+                    style={{
+                      position: 'absolute',
+                      top: '50%',
+                      left: '50%',
+                      width: '200%',
+                      height: '200%',
+                      background: `conic-gradient(from 0deg, ${item.accent}, #00AEEF, #6366F1, ${item.accent})`,
+                      zIndex: 0,
+                    }}
+                  />
+
+                  {/* Inner Card Content */}
+                  <div
+                    className="relative z-10 w-full h-full rounded-[14px] bg-slate-50/95 flex flex-col justify-between"
+                    style={{
+                      padding: '20px',
+                      minHeight: '201px',
+                      boxSizing: 'border-box',
+                    }}
+                  >
                   <div>
                     {/* Top Header Row with Monochrome Icon & Index */}
                     <div className="flex items-center justify-between gap-2 mb-3">
@@ -241,6 +250,7 @@ export default function IndustrySolutionsSection() {
                       <span>View system</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </Link>
+                  </div>
                   </div>
                 </div>
               ))}
