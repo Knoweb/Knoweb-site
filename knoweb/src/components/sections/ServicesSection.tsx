@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Code2, Cpu, Wrench, ArrowRight } from 'lucide-react';
+import { Code2, Cpu, Wrench } from 'lucide-react';
 
 interface ServiceItem {
   id: string;
@@ -247,11 +247,10 @@ export default function ServicesSection() {
                 setActiveCategory('core');
                 setMobileExpandedService('web-dev');
               }}
-              className={`flex items-center justify-center gap-1.5 py-2.5 text-xs sm:text-sm whitespace-nowrap transition-colors duration-200 cursor-pointer ${
-                activeCategory === 'core'
-                  ? 'border-b-2 border-blue-600 text-blue-600 font-semibold'
-                  : 'text-slate-500 font-medium'
-              }`}
+              className={`flex items-center justify-center gap-1.5 py-2.5 text-xs sm:text-sm whitespace-nowrap transition-colors duration-200 cursor-pointer ${activeCategory === 'core'
+                ? 'border-b-2 border-blue-600 text-blue-600 font-semibold'
+                : 'text-slate-500 font-medium'
+                }`}
               style={{ background: 'transparent' }}
             >
               <Cpu className="w-4 h-4 shrink-0" />
@@ -263,11 +262,10 @@ export default function ServicesSection() {
                 setActiveCategory('support');
                 setMobileExpandedService('web-takeover');
               }}
-              className={`flex items-center justify-center gap-1.5 py-2.5 text-xs sm:text-sm whitespace-nowrap transition-colors duration-200 cursor-pointer ${
-                activeCategory === 'support'
-                  ? 'border-b-2 border-blue-600 text-blue-600 font-semibold'
-                  : 'text-slate-500 font-medium'
-              }`}
+              className={`flex items-center justify-center gap-1.5 py-2.5 text-xs sm:text-sm whitespace-nowrap transition-colors duration-200 cursor-pointer ${activeCategory === 'support'
+                ? 'border-b-2 border-blue-600 text-blue-600 font-semibold'
+                : 'text-slate-500 font-medium'
+                }`}
               style={{ background: 'transparent' }}
             >
               <Wrench className="w-4 h-4 shrink-0" />
@@ -534,16 +532,6 @@ export default function ServicesSection() {
               </div>
             )}
           </div>
-
-          {/* Mobile Bottom Outlined CTA Button */}
-          <Link
-            href="/services"
-            className="md:hidden mt-4 w-full py-3 px-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-sm font-semibold flex items-center justify-between no-underline"
-            style={{ padding: '12px 16px' }}
-          >
-            <span>Explore All 7 Services</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
 
         {/* ── Desktop View: Modern Interactive Showcase with Animated Glowing Border ── */}
