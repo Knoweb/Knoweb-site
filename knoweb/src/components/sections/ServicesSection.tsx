@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { Code2, Cpu, Wrench, ArrowRight } from 'lucide-react';
 
 interface ServiceItem {
   id: string;
@@ -153,7 +154,7 @@ export default function ServicesSection() {
                 fontFamily: "var(--font-sans), 'Inter', sans-serif",
               }}
             >
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#0066FF' }} />
+              <Code2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
               DEVELOPMENT, REVAMPS &amp; MAINTENANCE
             </div>
             <h2
@@ -171,7 +172,7 @@ export default function ServicesSection() {
               Specialized Engineering Services
             </h2>
             <p
-              className="kw-subheading"
+              className="kw-subheading hidden md:block"
               style={{
                 fontFamily: "var(--font-sans), 'Inter', sans-serif",
                 fontSize: '1rem',
@@ -185,13 +186,27 @@ export default function ServicesSection() {
             >
               Select any capability on the left to inspect architecture, deliverables, and implementation blueprints in real time.
             </p>
+            <p
+              className="kw-subheading block md:hidden"
+              style={{
+                fontFamily: "var(--font-sans), 'Inter', sans-serif",
+                fontSize: '0.95rem',
+                fontWeight: 400,
+                lineHeight: 1.55,
+                letterSpacing: '-0.005em',
+                color: 'var(--text-secondary)',
+                margin: 0,
+              }}
+            >
+              Tap any capability below to inspect architecture, deliverables, and implementation blueprints.
+            </p>
           </div>
 
           <Link
             href="/services"
+            className="hidden md:inline-flex"
             style={{
               textDecoration: 'none',
-              display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
               fontWeight: 600,
@@ -224,41 +239,23 @@ export default function ServicesSection() {
 
         {/* ── Mobile View: Tabs + Interactive Accordion List ── */}
         <div className="block md:hidden mb-6">
-          {/* Segmented Category Tabs */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              background: 'var(--bg-card)',
-              padding: '4px',
-              borderRadius: '12px',
-              border: '1px solid var(--border)',
-              marginBottom: '14px',
-              gap: '6px',
-            }}
-          >
+          {/* Underline Category Tabs */}
+          <div className="grid grid-cols-2 border-b border-slate-200 mb-4">
             <button
               type="button"
               onClick={() => {
                 setActiveCategory('core');
                 setMobileExpandedService('web-dev');
               }}
-              style={{
-                padding: '9px 8px',
-                borderRadius: '8px',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                border: 'none',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                background: activeCategory === 'core' ? '#0066FF' : 'transparent',
-                color: activeCategory === 'core' ? '#FFFFFF' : 'var(--text-secondary)',
-                boxShadow: activeCategory === 'core' ? '0 2px 8px rgba(0, 102, 255, 0.35)' : 'none',
-                whiteSpace: 'nowrap',
-                textAlign: 'center',
-              }}
+              className={`flex items-center justify-center gap-1.5 py-2.5 text-xs sm:text-sm whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                activeCategory === 'core'
+                  ? 'border-b-2 border-blue-600 text-blue-600 font-semibold'
+                  : 'text-slate-500 font-medium'
+              }`}
+              style={{ background: 'transparent' }}
             >
-              💻 Core Engineering
+              <Cpu className="w-4 h-4 shrink-0" />
+              <span>Core Engineering</span>
             </button>
             <button
               type="button"
@@ -266,22 +263,15 @@ export default function ServicesSection() {
                 setActiveCategory('support');
                 setMobileExpandedService('web-takeover');
               }}
-              style={{
-                padding: '9px 8px',
-                borderRadius: '8px',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                border: 'none',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                background: activeCategory === 'support' ? '#0066FF' : 'transparent',
-                color: activeCategory === 'support' ? '#FFFFFF' : 'var(--text-secondary)',
-                boxShadow: activeCategory === 'support' ? '0 2px 8px rgba(0, 102, 255, 0.35)' : 'none',
-                whiteSpace: 'nowrap',
-                textAlign: 'center',
-              }}
+              className={`flex items-center justify-center gap-1.5 py-2.5 text-xs sm:text-sm whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                activeCategory === 'support'
+                  ? 'border-b-2 border-blue-600 text-blue-600 font-semibold'
+                  : 'text-slate-500 font-medium'
+              }`}
+              style={{ background: 'transparent' }}
             >
-              🛠️ Maintenance &amp; Support
+              <Wrench className="w-4 h-4 shrink-0" />
+              <span>Maintenance &amp; Support</span>
             </button>
           </div>
 
@@ -544,6 +534,16 @@ export default function ServicesSection() {
               </div>
             )}
           </div>
+
+          {/* Mobile Bottom Outlined CTA Button */}
+          <Link
+            href="/services"
+            className="md:hidden mt-4 w-full py-3 px-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-sm font-semibold flex items-center justify-between no-underline"
+            style={{ padding: '12px 16px' }}
+          >
+            <span>Explore All 7 Services</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
 
         {/* ── Desktop View: Modern Interactive Showcase with Animated Glowing Border ── */}
@@ -728,185 +728,185 @@ export default function ServicesSection() {
               }}
             >
               {/* Background Floating Art Image */}
-            <div
-              key={activeService.id}
-              style={{
-                position: 'absolute',
-                inset: 0,
-                backgroundImage: `url(${activeService.image})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                filter: 'brightness(0.65) contrast(1.1)',
-                animation: 'zoomFloat 0.7s cubic-bezier(0.16, 1, 0.3, 1)',
-                transition: 'all 0.5s ease',
-              }}
-            />
+              <div
+                key={activeService.id}
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  backgroundImage: `url(${activeService.image})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  filter: 'brightness(0.65) contrast(1.1)',
+                  animation: 'zoomFloat 0.7s cubic-bezier(0.16, 1, 0.3, 1)',
+                  transition: 'all 0.5s ease',
+                }}
+              />
 
-            {/* Glassmorphic Gradient Overlay */}
-            <div
-              style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(180deg, rgba(11,17,32,0.55) 0%, rgba(11,17,32,0.85) 60%, rgba(11,17,32,0.98) 100%)',
-                pointerEvents: 'none',
-              }}
-            />
-
-            {/* Top Pill & Category */}
-            <div style={{ position: 'relative', zIndex: 3 }}>
+              {/* Glassmorphic Gradient Overlay */}
               <div
                 style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'linear-gradient(180deg, rgba(11,17,32,0.55) 0%, rgba(11,17,32,0.85) 60%, rgba(11,17,32,0.98) 100%)',
+                  pointerEvents: 'none',
+                }}
+              />
+
+              {/* Top Pill & Category */}
+              <div style={{ position: 'relative', zIndex: 3 }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    marginBottom: '20px',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: '6px 14px',
+                      borderRadius: '999px',
+                      background: 'rgba(255, 255, 255, 0.1)',
+                      backdropFilter: 'blur(12px)',
+                      border: '1px solid rgba(255, 255, 255, 0.15)',
+                      color: '#FFFFFF',
+                      fontSize: '0.78rem',
+                      fontWeight: 700,
+                      letterSpacing: '0.12em',
+                      textTransform: 'uppercase',
+                    }}
+                  >
+                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: activeService.accent }} />
+                    {activeService.category}
+                  </div>
+
+                  <div
+                    style={{
+                      fontSize: '1rem',
+                      fontWeight: 700,
+                      fontFamily: "var(--font-sans), 'Inter', sans-serif",
+                      fontVariantNumeric: 'tabular-nums',
+                      color: activeService.accent,
+                    }}
+                  >
+                    {activeService.number} / 07
+                  </div>
+                </div>
+
+                {/* Title */}
+                <h3
+                  style={{
+                    fontFamily: "var(--font-heading), 'Plus Jakarta Sans', sans-serif",
+                    fontSize: 'clamp(1.5rem, 2.5vw, 2.1rem)',
+                    fontWeight: 600,
+                    letterSpacing: '-0.015em',
+                    lineHeight: 1.3,
+                    color: '#FFFFFF',
+                    margin: '0 0 14px',
+                    textShadow: '0 2px 10px rgba(0,0,0,0.5)',
+                  }}
+                >
+                  {activeService.title}
+                </h3>
+
+                {/* Description */}
+                <p
+                  style={{
+                    fontFamily: "var(--font-sans), 'Inter', sans-serif",
+                    fontSize: '0.98rem',
+                    fontWeight: 400,
+                    lineHeight: 1.6,
+                    letterSpacing: '-0.005em',
+                    color: '#CBD5E1',
+                    margin: '0 0 24px',
+                    maxWidth: '540px',
+                  }}
+                >
+                  {activeService.description}
+                </p>
+
+                {/* Bullets Grid */}
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '10px',
+                    marginBottom: '32px',
+                  }}
+                >
+                  {activeService.bullets.map((b, idx) => (
+                    <div
+                      key={idx}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '10px',
+                        fontSize: '0.92rem',
+                        color: '#F1F5F9',
+                        background: 'rgba(255, 255, 255, 0.08)',
+                        backdropFilter: 'blur(10px)',
+                        padding: '10px 16px',
+                        borderRadius: '10px',
+                        border: '1px solid rgba(255, 255, 255, 0.12)',
+                      }}
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={activeService.accent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      <span>{b}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom CTA Button */}
+              <div
+                style={{
+                  position: 'relative',
+                  zIndex: 3,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  marginBottom: '20px',
+                  flexWrap: 'wrap',
+                  gap: '16px',
+                  paddingTop: '20px',
+                  borderTop: '1px solid rgba(255, 255, 255, 0.12)',
                 }}
               >
-                <div
+                <div style={{ fontSize: '0.86rem', color: '#94A3B8' }}>
+                  Delivery Scope &amp; Architecture Ready
+                </div>
+
+                <Link
+                  href={`/services#${activeService.id}`}
                   style={{
+                    textDecoration: 'none',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '8px',
-                    padding: '6px 14px',
+                    padding: '12px 26px',
                     borderRadius: '999px',
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    backdropFilter: 'blur(12px)',
-                    border: '1px solid rgba(255, 255, 255, 0.15)',
+                    background: activeService.accent,
                     color: '#FFFFFF',
-                    fontSize: '0.78rem',
                     fontWeight: 700,
-                    letterSpacing: '0.12em',
-                    textTransform: 'uppercase',
+                    fontSize: '0.92rem',
+                    boxShadow: `0 6px 20px ${activeService.accent}60`,
+                    transition: 'all 0.2s ease',
                   }}
                 >
-                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: activeService.accent }} />
-                  {activeService.category}
-                </div>
-
-                <div
-                  style={{
-                    fontSize: '1rem',
-                    fontWeight: 700,
-                    fontFamily: "var(--font-sans), 'Inter', sans-serif",
-                    fontVariantNumeric: 'tabular-nums',
-                    color: activeService.accent,
-                  }}
-                >
-                  {activeService.number} / 07
-                </div>
+                  <span>Discuss {activeService.title}</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </Link>
               </div>
-
-              {/* Title */}
-              <h3
-                style={{
-                  fontFamily: "var(--font-heading), 'Plus Jakarta Sans', sans-serif",
-                  fontSize: 'clamp(1.5rem, 2.5vw, 2.1rem)',
-                  fontWeight: 600,
-                  letterSpacing: '-0.015em',
-                  lineHeight: 1.3,
-                  color: '#FFFFFF',
-                  margin: '0 0 14px',
-                  textShadow: '0 2px 10px rgba(0,0,0,0.5)',
-                }}
-              >
-                {activeService.title}
-              </h3>
-
-              {/* Description */}
-              <p
-                style={{
-                  fontFamily: "var(--font-sans), 'Inter', sans-serif",
-                  fontSize: '0.98rem',
-                  fontWeight: 400,
-                  lineHeight: 1.6,
-                  letterSpacing: '-0.005em',
-                  color: '#CBD5E1',
-                  margin: '0 0 24px',
-                  maxWidth: '540px',
-                }}
-              >
-                {activeService.description}
-              </p>
-
-              {/* Bullets Grid */}
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '10px',
-                  marginBottom: '32px',
-                }}
-              >
-                {activeService.bullets.map((b, idx) => (
-                  <div
-                    key={idx}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '10px',
-                      fontSize: '0.92rem',
-                      color: '#F1F5F9',
-                      background: 'rgba(255, 255, 255, 0.08)',
-                      backdropFilter: 'blur(10px)',
-                      padding: '10px 16px',
-                      borderRadius: '10px',
-                      border: '1px solid rgba(255, 255, 255, 0.12)',
-                    }}
-                  >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={activeService.accent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                    <span>{b}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Bottom CTA Button */}
-            <div
-              style={{
-                position: 'relative',
-                zIndex: 3,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                flexWrap: 'wrap',
-                gap: '16px',
-                paddingTop: '20px',
-                borderTop: '1px solid rgba(255, 255, 255, 0.12)',
-              }}
-            >
-              <div style={{ fontSize: '0.86rem', color: '#94A3B8' }}>
-                Delivery Scope &amp; Architecture Ready
-              </div>
-
-              <Link
-                href={`/services#${activeService.id}`}
-                style={{
-                  textDecoration: 'none',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '12px 26px',
-                  borderRadius: '999px',
-                  background: activeService.accent,
-                  color: '#FFFFFF',
-                  fontWeight: 700,
-                  fontSize: '0.92rem',
-                  boxShadow: `0 6px 20px ${activeService.accent}60`,
-                  transition: 'all 0.2s ease',
-                }}
-              >
-                <span>Discuss {activeService.title}</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </Link>
             </div>
           </div>
         </div>
-      </div>
 
         {/* Notice bottom callout (Desktop) */}
         <div
