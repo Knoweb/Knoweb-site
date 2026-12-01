@@ -537,7 +537,6 @@ export default function ServicesSection() {
         {/* ── Desktop View: Modern Interactive Showcase with Animated Glowing Border ── */}
         <div
           style={{
-            display: 'grid',
             gridTemplateColumns: 'minmax(320px, 1.15fr) minmax(360px, 1.25fr)',
             gap: '24px',
             marginBottom: '28px',
