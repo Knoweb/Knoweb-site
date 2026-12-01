@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { ArrowRight, Zap, TrendingDown, Target, Clock, ShieldCheck } from 'lucide-react';
 
 interface ErpModule {
   id: string;
@@ -15,37 +16,52 @@ const erpModules: ErpModule[] = [
     id: 'sales',
     name: 'Sales',
     highlight: 'Quotation-to-invoice automation, client CRM & real-time dispatch tracking.',
-    metric: '⚡ 3x Faster Billing',
+    metric: '3x Faster Billing',
   },
   {
     id: 'purchasing',
     name: 'Purchasing',
     highlight: 'Automated PO workflows, multi-vendor approvals & cost variance alerts.',
-    metric: '📉 15% Cost Savings',
+    metric: '15% Cost Savings',
   },
   {
     id: 'inventory',
     name: 'Inventory',
     highlight: 'Multi-warehouse batch tracking, barcode scanning & automated reorder levels.',
-    metric: '🎯 99.8% Stock Accuracy',
+    metric: '99.8% Accuracy',
   },
   {
     id: 'finance',
     name: 'Finance',
     highlight: 'Automated double-entry ledgers, VAT/tax filing & live cash flow P&L reporting.',
-    metric: '⏱️ Instant Audit Trail',
+    metric: 'Instant Audit Trail',
   },
   {
     id: 'admin',
     name: 'Administration',
     highlight: 'Granular role-based permissions, automated audit logs & executive analytics.',
-    metric: '🔒 Enterprise Security',
+    metric: 'Enterprise Security',
   },
 ];
 
+function ModuleMetricIcon({ id }: { id: string }) {
+  switch (id) {
+    case 'sales':
+      return <Zap className="w-3 h-3 shrink-0" />;
+    case 'purchasing':
+      return <TrendingDown className="w-3 h-3 shrink-0" />;
+    case 'inventory':
+      return <Target className="w-3 h-3 shrink-0" />;
+    case 'finance':
+      return <Clock className="w-3 h-3 shrink-0" />;
+    case 'admin':
+    default:
+      return <ShieldCheck className="w-3 h-3 shrink-0" />;
+  }
+}
+
 export default function PracticalERPSection() {
   const [activeModule, setActiveModule] = useState<string>('inventory');
-  const currentModule = erpModules.find((m) => m.id === activeModule) || erpModules[2];
 
   return (
     <section
@@ -61,8 +77,9 @@ export default function PracticalERPSection() {
         {/* ── Mobile View: Dark Interactive Bento Card (< 768px) ── */}
         <div className="block md:hidden">
           <div
-            className="bg-gradient-to-br from-[#0B1120] to-slate-900 text-white border border-slate-800 rounded-2xl p-5 shadow-2xl relative overflow-hidden"
+            className="bg-gradient-to-br from-[#0B1120] to-slate-900 text-white border border-slate-800 rounded-2xl p-6 shadow-2xl relative overflow-hidden"
             style={{
+              padding: '24px',
               boxShadow: '0 16px 36px -10px rgba(0, 0, 0, 0.5), 0 0 24px rgba(6, 182, 212, 0.08)',
             }}
           >
@@ -115,119 +132,61 @@ export default function PracticalERPSection() {
               One configurable platform for connected business operations.
             </h2>
 
-            {/* Interactive Module Pill Chips */}
-            <div className="flex flex-wrap gap-2 mb-3.5">
+            {/* Connected Vertical Module Timeline */}
+            <div className="border-l border-slate-800 ml-2 pl-4 space-y-3 mb-6">
               {erpModules.map((m) => {
                 const isSelected = activeModule === m.id;
                 return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setActiveModule(m.id)}
-                    style={{
-                      padding: '6px 12px',
-                      borderRadius: '9999px',
-                      fontSize: '0.78rem',
-                      fontWeight: 600,
-                      border: isSelected ? '1px solid #38BDF8' : '1px solid rgba(51, 65, 85, 0.7)',
-                      background: isSelected ? 'rgba(56, 189, 248, 0.18)' : 'rgba(15, 23, 42, 0.6)',
-                      color: isSelected ? '#38BDF8' : '#94A3B8',
-                      boxShadow: isSelected ? '0 0 12px rgba(56, 189, 248, 0.3)' : 'none',
-                      transition: 'all 0.2s ease',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    {m.name}
-                  </button>
+                  <div key={m.id} className="relative">
+                    {/* Timeline Indicator Dot */}
+                    <span
+                      className={`absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full transition-all duration-200 ${
+                        isSelected
+                          ? 'bg-cyan-400 shadow-[0_0_8px_#22d3ee]'
+                          : 'bg-slate-700'
+                      }`}
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveModule(m.id)}
+                      className="w-full text-left flex items-center justify-between gap-2 py-0.5 cursor-pointer"
+                      style={{ background: 'transparent', border: 'none', padding: 0 }}
+                    >
+                      <span
+                        className={`text-sm font-semibold transition-colors duration-200 ${
+                          isSelected ? 'text-white' : 'text-slate-400'
+                        }`}
+                      >
+                        {m.name}
+                      </span>
+
+                      {isSelected && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 whitespace-nowrap">
+                          <ModuleMetricIcon id={m.id} />
+                          <span>{m.metric}</span>
+                        </span>
+                      )}
+                    </button>
+
+                    {isSelected && (
+                      <p className="text-xs text-slate-300 leading-relaxed mt-1.5 mb-0">
+                        {m.highlight}
+                      </p>
+                    )}
+                  </div>
                 );
               })}
             </div>
 
-            {/* Dynamic Mini-Preview Box */}
-            <div
-              style={{
-                background: 'rgba(5, 10, 20, 0.85)',
-                border: '1px solid rgba(51, 65, 85, 0.75)',
-                borderRadius: '12px',
-                padding: '12px 14px',
-                marginBottom: '16px',
-                backdropFilter: 'blur(8px)',
-                transition: 'all 0.25s ease',
-              }}
+            {/* Full-Width Dark-Glass CTA Button */}
+            <Link
+              href="/erp"
+              className="w-full py-2.5 px-4 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-sm font-medium flex items-center justify-between no-underline hover:bg-cyan-500/15 transition-colors duration-200"
             >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '8px',
-                  marginBottom: '6px',
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: '0.74rem',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.06em',
-                    color: '#E2E8F0',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                  }}
-                >
-                  <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#38BDF8' }} />
-                  {currentModule.name} Capability
-                </span>
-                <span
-                  style={{
-                    fontSize: '0.7rem',
-                    fontWeight: 600,
-                    padding: '2px 8px',
-                    borderRadius: '9999px',
-                    background: 'rgba(56, 189, 248, 0.15)',
-                    color: '#38BDF8',
-                    border: '1px solid rgba(56, 189, 248, 0.3)',
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  {currentModule.metric}
-                </span>
-              </div>
-              <p
-                style={{
-                  fontSize: '0.80rem',
-                  color: '#CBD5E1',
-                  lineHeight: 1.5,
-                  margin: 0,
-                  fontFamily: "var(--font-sans), 'Inter', sans-serif",
-                }}
-              >
-                {currentModule.highlight}
-              </p>
-            </div>
-
-            {/* Cyan CTA Link */}
-            <div>
-              <Link
-                href="/erp"
-                style={{
-                  fontFamily: "var(--font-sans), 'Inter', sans-serif",
-                  color: '#38BDF8',
-                  fontWeight: 600,
-                  letterSpacing: '-0.01em',
-                  fontSize: '0.92rem',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  textDecoration: 'none',
-                  transition: 'gap 0.2s ease',
-                }}
-              >
-                <span>Explore Practical ERP</span>
-                <span>&rarr;</span>
-              </Link>
-            </div>
+              <span>Explore Practical ERP</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
 

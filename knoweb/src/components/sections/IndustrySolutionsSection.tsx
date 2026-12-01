@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 interface SolutionBrief {
   id: string;
@@ -152,8 +153,9 @@ export default function IndustrySolutionsSection() {
               {solutions.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="w-[85%] shrink-0 snap-start rounded-2xl p-5 border transition-all duration-300 flex flex-col justify-between"
+                  className="w-[85%] shrink-0 snap-start rounded-2xl p-4 border transition-all duration-300 flex flex-col justify-between"
                   style={{
+                    padding: '16px',
                     background: 'var(--bg-card-alt)',
                     borderColor: 'var(--border)',
                     boxShadow: '0 8px 24px -4px rgba(0, 0, 0, 0.08)',
@@ -248,7 +250,7 @@ export default function IndustrySolutionsSection() {
             </div>
 
             {/* Animated Pill Pagination Dots */}
-            <div className="flex items-center justify-center gap-1.5 mb-2 mt-2">
+            <div className="flex items-center justify-center gap-1.5 mt-3 mb-4">
               {solutions.map((item, idx) => {
                 const isCurrent = activeSlide === idx;
                 return (
@@ -361,10 +363,10 @@ export default function IndustrySolutionsSection() {
           </div>
 
           {/* Bottom Link inside Container */}
-          <div>
+          <div className="pb-2">
             <Link
               href="/solutions"
-              className="kw-link"
+              className="kw-link inline-flex items-center gap-1.5 group"
               style={{
                 fontFamily: "var(--font-sans), 'Inter', sans-serif",
                 fontWeight: 600,
@@ -373,7 +375,8 @@ export default function IndustrySolutionsSection() {
                 color: '#00AEEF',
               }}
             >
-              Explore Industry Solutions &gt;
+              <span>Explore Industry Solutions</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
