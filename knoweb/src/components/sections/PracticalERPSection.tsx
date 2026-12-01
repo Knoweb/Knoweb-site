@@ -2,16 +2,19 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { z } from 'zod';
 import { ArrowRight, Zap, TrendingDown, Target, Clock, ShieldCheck } from 'lucide-react';
 
-interface ErpModule {
-  id: string;
-  name: string;
-  highlight: string;
-  metric: string;
-}
+const ErpModuleSchema = z.object({
+  id: z.enum(['sales', 'purchasing', 'inventory', 'finance', 'admin']),
+  name: z.string(),
+  highlight: z.string(),
+  metric: z.string(),
+});
 
-const erpModules: ErpModule[] = [
+type ErpModule = z.infer<typeof ErpModuleSchema>;
+
+const erpModules: ErpModule[] = z.array(ErpModuleSchema).parse([
   {
     id: 'sales',
     name: 'Sales',
@@ -42,26 +45,27 @@ const erpModules: ErpModule[] = [
     highlight: 'Granular role-based permissions, automated audit logs & executive analytics.',
     metric: 'Enterprise Security',
   },
-];
+]);
 
-function ModuleMetricIcon({ id }: { id: string }) {
+function ModuleMetricIcon({ id, className = 'w-4 h-4 shrink-0' }: { id: string; className?: string }) {
   switch (id) {
     case 'sales':
-      return <Zap className="w-3 h-3 shrink-0" />;
+      return <Zap className={className} />;
     case 'purchasing':
-      return <TrendingDown className="w-3 h-3 shrink-0" />;
+      return <TrendingDown className={className} />;
     case 'inventory':
-      return <Target className="w-3 h-3 shrink-0" />;
+      return <Target className={className} />;
     case 'finance':
-      return <Clock className="w-3 h-3 shrink-0" />;
+      return <Clock className={className} />;
     case 'admin':
     default:
-      return <ShieldCheck className="w-3 h-3 shrink-0" />;
+      return <ShieldCheck className={className} />;
   }
 }
 
 export default function PracticalERPSection() {
   const [activeModule, setActiveModule] = useState<string>('inventory');
+  const currentModule = erpModules.find((m) => m.id === activeModule) || erpModules[2];
 
   return (
     <section
@@ -74,29 +78,14 @@ export default function PracticalERPSection() {
       }}
     >
       <div className="container-max">
-        {/* ── Mobile View: Dark Interactive Bento Card (< 768px) ── */}
+        {/* ── Mobile View: Elevated Glass Bento (< 768px) ── */}
         <div className="block md:hidden">
           <div
-            className="bg-gradient-to-br from-[#0B1120] to-slate-900 text-white border border-slate-800 rounded-2xl p-6 shadow-2xl relative overflow-hidden"
-            style={{
-              padding: '24px',
-              boxShadow: '0 16px 36px -10px rgba(0, 0, 0, 0.5), 0 0 24px rgba(6, 182, 212, 0.08)',
-            }}
+            className="rounded-3xl bg-[#070D19] border border-slate-800 p-6 text-white shadow-2xl relative overflow-hidden"
+            style={{ padding: '24px' }}
           >
-            {/* Subtle background cyan ambient glow */}
-            <div
-              style={{
-                position: 'absolute',
-                top: '-20%',
-                right: '-10%',
-                width: '180px',
-                height: '180px',
-                borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%)',
-                filter: 'blur(32px)',
-                pointerEvents: 'none',
-              }}
-            />
+            {/* Top-right cyan ambient glow */}
+            <div className="pointer-events-none absolute -top-12 -right-12 w-48 h-48 rounded-full bg-cyan-500/15 blur-3xl" />
 
             {/* Section Eyebrow */}
             <div
@@ -126,67 +115,65 @@ export default function PracticalERPSection() {
                 color: '#FFFFFF',
                 letterSpacing: '-0.02em',
                 lineHeight: 1.25,
-                margin: '0 0 14px',
+                margin: '0 0 18px',
               }}
             >
               One configurable platform for connected business operations.
             </h2>
 
-            {/* Connected Vertical Module Timeline */}
-            <div className="border-l border-slate-800 ml-2 pl-4 space-y-3 mb-6">
+            {/* Horizontal Scrollable Pill Row */}
+            <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
               {erpModules.map((m) => {
                 const isSelected = activeModule === m.id;
                 return (
-                  <div key={m.id} className="relative">
-                    {/* Timeline Indicator Dot */}
-                    <span
-                      className={`absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full transition-all duration-200 ${
-                        isSelected
-                          ? 'bg-cyan-400 shadow-[0_0_8px_#22d3ee]'
-                          : 'bg-slate-700'
-                      }`}
-                    />
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveModule(m.id)}
-                      className="w-full text-left flex items-center justify-between gap-2 py-0.5 cursor-pointer"
-                      style={{ background: 'transparent', border: 'none', padding: 0 }}
-                    >
-                      <span
-                        className={`text-sm font-semibold transition-colors duration-200 ${
-                          isSelected ? 'text-white' : 'text-slate-400'
-                        }`}
-                      >
-                        {m.name}
-                      </span>
-
-                      {isSelected && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 whitespace-nowrap">
-                          <ModuleMetricIcon id={m.id} />
-                          <span>{m.metric}</span>
-                        </span>
-                      )}
-                    </button>
-
-                    {isSelected && (
-                      <p className="text-xs text-slate-300 leading-relaxed mt-1.5 mb-0">
-                        {m.highlight}
-                      </p>
-                    )}
-                  </div>
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setActiveModule(m.id)}
+                    className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs transition-all duration-200 cursor-pointer ${
+                      isSelected
+                        ? 'bg-cyan-500 text-slate-950 font-semibold shadow-[0_0_14px_rgba(6,182,212,0.45)]'
+                        : 'bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-slate-200'
+                    }`}
+                  >
+                    {m.name}
+                  </button>
                 );
               })}
             </div>
 
-            {/* Full-Width Dark-Glass CTA Button */}
-            <Link
-              href="/erp"
-              className="w-full py-2.5 px-4 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-sm font-medium flex items-center justify-between no-underline hover:bg-cyan-500/15 transition-colors duration-200"
-            >
-              <span>Explore Practical ERP</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            {/* Elevated Glass Spotlight Card */}
+            <div className="mt-5 rounded-2xl bg-slate-900/60 border border-slate-800 p-5">
+              <div className="flex items-center justify-between gap-2 mb-2.5">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                    <ModuleMetricIcon id={currentModule.id} className="w-4 h-4 shrink-0" />
+                  </div>
+                  <h3 className="text-sm font-semibold text-white m-0">
+                    {currentModule.name}
+                  </h3>
+                </div>
+
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 whitespace-nowrap">
+                  {currentModule.metric}
+                </span>
+              </div>
+
+              <p className="text-xs text-slate-300 leading-relaxed m-0">
+                {currentModule.highlight}
+              </p>
+            </div>
+
+            {/* High-Contrast Gradient CTA Button */}
+            <div className="mt-6">
+              <Link
+                href="/erp"
+                className="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold flex items-center justify-between no-underline shadow-lg shadow-cyan-500/20"
+              >
+                <span>Explore Practical ERP</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </div>
 
