@@ -2,7 +2,35 @@
 
 import { useState, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Sprout, ClipboardCheck, ThermometerSun, Server } from 'lucide-react';
+
+function SolutionCardIcon({ id }: { id: string }) {
+  switch (id) {
+    case 'wewili':
+      return <Sprout className="w-5 h-5 text-slate-700" />;
+    case 'inspection':
+      return <ClipboardCheck className="w-5 h-5 text-slate-700" />;
+    case 'greenhouse':
+      return <ThermometerSun className="w-5 h-5 text-slate-700" />;
+    case 'atm':
+    default:
+      return <Server className="w-5 h-5 text-slate-700" />;
+  }
+}
+
+function getTopAccentClass(id: string): string {
+  switch (id) {
+    case 'wewili':
+      return 'border-t-2 border-t-emerald-500';
+    case 'inspection':
+      return 'border-t-2 border-t-blue-500';
+    case 'greenhouse':
+      return 'border-t-2 border-t-teal-500';
+    case 'atm':
+    default:
+      return 'border-t-2 border-t-indigo-500';
+  }
+}
 
 interface SolutionBrief {
   id: string;
@@ -84,20 +112,15 @@ export default function IndustrySolutionsSection() {
       }}
     >
       <div className="container-max">
-        {/* Outlined Container Box */}
+        {/* Outlined Container Box (Desktop only; borderless on mobile) */}
         <div
-          className="kw-card-container"
-          style={{
-            background: 'var(--bg-card)',
-            borderRadius: '16px',
-            border: '1px solid var(--border)',
-            padding: '36px 36px',
-            transition: 'all 0.25s ease',
-          }}
+          className="kw-card-container border-0 p-0 bg-transparent shadow-none md:bg-[var(--bg-card)] md:rounded-2xl md:border md:border-[var(--border)] md:p-9 transition-all duration-250"
           onMouseEnter={(e) => {
-            e.currentTarget.style.borderColor = 'rgba(0, 174, 239, 0.45)';
-            e.currentTarget.style.boxShadow =
-              '0 8px 30px rgba(0, 0, 0, 0.25), 0 0 15px rgba(0, 174, 239, 0.08)';
+            if (window.innerWidth >= 768) {
+              e.currentTarget.style.borderColor = 'rgba(0, 174, 239, 0.45)';
+              e.currentTarget.style.boxShadow =
+                '0 8px 30px rgba(0, 0, 0, 0.25), 0 0 15px rgba(0, 174, 239, 0.08)';
+            }
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.borderColor = 'var(--border)';
@@ -153,33 +176,17 @@ export default function IndustrySolutionsSection() {
               {solutions.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="w-[85%] shrink-0 snap-start rounded-2xl p-4 border transition-all duration-300 flex flex-col justify-between"
+                  className={`w-[85%] shrink-0 snap-start rounded-2xl p-5 bg-slate-50/90 border border-slate-200/80 shadow-sm transition-all duration-300 flex flex-col justify-between ${getTopAccentClass(item.id)}`}
                   style={{
-                    padding: '16px',
-                    background: 'var(--bg-card-alt)',
-                    borderColor: 'var(--border)',
-                    boxShadow: '0 8px 24px -4px rgba(0, 0, 0, 0.08)',
-                    minHeight: '210px',
+                    padding: '20px',
+                    minHeight: '205px',
                     boxSizing: 'border-box',
                   }}
                 >
                   <div>
-                    {/* Top Header Row with Live Status Badge & Index */}
+                    {/* Top Header Row with Monochrome Icon & Index */}
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <div
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider"
-                        style={{
-                          background: `${item.accent}15`,
-                          color: item.accent,
-                          border: `1px solid ${item.accent}30`,
-                        }}
-                      >
-                        <span
-                          className="w-1.5 h-1.5 rounded-full animate-pulse"
-                          style={{ background: item.accent, boxShadow: `0 0 6px ${item.accent}` }}
-                        />
-                        <span>{item.badge}</span>
-                      </div>
+                      <SolutionCardIcon id={item.id} />
 
                       <span
                         style={{
@@ -229,20 +236,10 @@ export default function IndustrySolutionsSection() {
                   <div style={{ marginTop: '18px' }}>
                     <Link
                       href={`/solutions#${item.id}`}
-                      style={{
-                        fontFamily: "var(--font-sans), 'Inter', sans-serif",
-                        fontWeight: 600,
-                        letterSpacing: '-0.01em',
-                        fontSize: '0.90rem',
-                        color: '#0066FF',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        textDecoration: 'none',
-                      }}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 no-underline"
                     >
-                      <span>Explore solution</span>
-                      <span>&rarr;</span>
+                      <span>View system</span>
+                      <ArrowUpRight className="w-4 h-4" />
                     </Link>
                   </div>
                 </div>
@@ -363,7 +360,20 @@ export default function IndustrySolutionsSection() {
           </div>
 
           {/* Bottom Link inside Container */}
-          <div className="pb-2">
+          {/* Mobile Bottom Outlined CTA Button */}
+          <div className="block md:hidden mt-4">
+            <Link
+              href="/solutions"
+              className="w-full py-3 px-4 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm font-semibold flex items-center justify-between no-underline"
+              style={{ padding: '12px 16px' }}
+            >
+              <span>Explore All Industry Solutions</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {/* Desktop Bottom Link */}
+          <div className="hidden md:block pb-2">
             <Link
               href="/solutions"
               className="kw-link inline-flex items-center gap-1.5 group"
