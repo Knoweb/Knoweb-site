@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 interface SaaSProduct {
   id: string;
@@ -483,19 +484,17 @@ export default function SaaSProductsSection() {
 
                 <div style={{ marginTop: '18px' }}>
                   <span
-                    className="kw-link"
+                    className="kw-link inline-flex items-center gap-1.5 group"
                     style={{
                       fontFamily: "var(--font-sans), 'Inter', sans-serif",
                       color: '#00AEEF',
                       fontWeight: 500,
                       letterSpacing: '-0.01em',
                       fontSize: '0.9rem',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '4px',
                     }}
                   >
-                    View details &gt;
+                    View details
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </span>
                 </div>
               </div>
