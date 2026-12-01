@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Code2, Cpu, Wrench } from 'lucide-react';
+import { Code2 } from 'lucide-react';
 
 interface ServiceItem {
   id: string;
@@ -172,7 +172,7 @@ export default function ServicesSection() {
               Specialized Engineering Services
             </h2>
             <p
-              className="kw-subheading hidden md:block"
+              className="kw-subheading"
               style={{
                 fontFamily: "var(--font-sans), 'Inter', sans-serif",
                 fontSize: '1rem',
@@ -184,27 +184,13 @@ export default function ServicesSection() {
                 maxWidth: '560px',
               }}
             >
-              Select any capability on the left to inspect architecture, deliverables, and implementation blueprints in real time.
-            </p>
-            <p
-              className="kw-subheading block md:hidden"
-              style={{
-                fontFamily: "var(--font-sans), 'Inter', sans-serif",
-                fontSize: '0.95rem',
-                fontWeight: 400,
-                lineHeight: 1.55,
-                letterSpacing: '-0.005em',
-                color: 'var(--text-secondary)',
-                margin: 0,
-              }}
-            >
-              Tap any capability below to inspect architecture, deliverables, and implementation blueprints.
+              Select any capability to inspect architecture, deliverables, and implementation blueprints in real time.
             </p>
           </div>
 
           <Link
             href="/services"
-            className="hidden md:inline-flex"
+            className="inline-flex"
             style={{
               textDecoration: 'none',
               alignItems: 'center',
@@ -237,312 +223,14 @@ export default function ServicesSection() {
           </Link>
         </div>
 
-        {/* ── Mobile View: Tabs + Interactive Accordion List ── */}
-        <div className="block md:hidden mb-6">
-          {/* Underline Category Tabs */}
-          <div className="grid grid-cols-2 border-b border-slate-200 mb-4">
-            <button
-              type="button"
-              onClick={() => {
-                setActiveCategory('core');
-                setMobileExpandedService('web-dev');
-              }}
-              className={`flex items-center justify-center gap-1.5 py-2.5 text-xs sm:text-sm whitespace-nowrap transition-colors duration-200 cursor-pointer ${activeCategory === 'core'
-                ? 'border-b-2 border-blue-600 text-blue-600 font-semibold'
-                : 'text-slate-500 font-medium'
-                }`}
-              style={{ background: 'transparent' }}
-            >
-              <Cpu className="w-4 h-4 shrink-0" />
-              <span>Core Engineering</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveCategory('support');
-                setMobileExpandedService('web-takeover');
-              }}
-              className={`flex items-center justify-center gap-1.5 py-2.5 text-xs sm:text-sm whitespace-nowrap transition-colors duration-200 cursor-pointer ${activeCategory === 'support'
-                ? 'border-b-2 border-blue-600 text-blue-600 font-semibold'
-                : 'text-slate-500 font-medium'
-                }`}
-              style={{ background: 'transparent' }}
-            >
-              <Wrench className="w-4 h-4 shrink-0" />
-              <span>Maintenance &amp; Support</span>
-            </button>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {visibleMobileServices.map((item) => {
-              const isExpanded = mobileExpandedService === item.id;
-
-              return (
-                <div
-                  key={item.id}
-                  style={{
-                    background: 'var(--bg-card)',
-                    borderRadius: '14px',
-                    border: isExpanded ? `1.5px solid ${item.accent}` : '1px solid var(--border)',
-                    overflow: 'hidden',
-                    transition: 'all 0.25s ease',
-                    boxShadow: isExpanded ? `0 8px 24px -4px ${item.accent}25` : 'none',
-                  }}
-                >
-                  {/* Accordion Row Header */}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setMobileExpandedService(isExpanded ? '' : item.id)
-                    }
-                    style={{
-                      width: '100%',
-                      padding: '15px 16px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      background: 'none',
-                      border: 'none',
-                      textAlign: 'left',
-                      cursor: 'pointer',
-                      gap: '12px',
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-                      <span
-                        style={{
-                          fontSize: '0.86rem',
-                          fontWeight: 700,
-                          fontFamily: "var(--font-sans), 'Inter', sans-serif",
-                          fontVariantNumeric: 'tabular-nums',
-                          color: isExpanded ? item.accent : 'var(--text-secondary)',
-                        }}
-                      >
-                        {item.number}
-                      </span>
-                      <span
-                        style={{
-                          fontFamily: "var(--font-heading), 'Plus Jakarta Sans', sans-serif",
-                          fontSize: '0.94rem',
-                          fontWeight: 600,
-                          color: 'var(--text-primary)',
-                          letterSpacing: '-0.015em',
-                          lineHeight: 1.3,
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                        }}
-                      >
-                        {item.title}
-                      </span>
-                    </div>
-
-                    {/* Toggle Chevron */}
-                    <div
-                      style={{
-                        width: '26px',
-                        height: '26px',
-                        borderRadius: '50%',
-                        background: isExpanded ? item.accent : 'var(--bg-card-alt)',
-                        color: isExpanded ? '#FFFFFF' : 'var(--text-secondary)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0,
-                        transition: 'all 0.2s ease',
-                      }}
-                    >
-                      <svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        style={{
-                          transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
-                          transition: 'transform 0.25s ease',
-                        }}
-                      >
-                        <polyline points="6 9 12 15 18 9" />
-                      </svg>
-                    </div>
-                  </button>
-
-                  {/* Collapsible Content */}
-                  {isExpanded && (
-                    <div
-                      style={{
-                        padding: '0 16px 18px',
-                        borderTop: '1px solid var(--border)',
-                        paddingTop: '14px',
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '6px',
-                          padding: '4px 10px',
-                          borderRadius: '999px',
-                          background: 'rgba(0, 102, 255, 0.08)',
-                          color: item.accent,
-                          fontSize: '0.72rem',
-                          fontWeight: 700,
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.06em',
-                          marginBottom: '10px',
-                        }}
-                      >
-                        <span
-                          style={{
-                            width: '5px',
-                            height: '5px',
-                            borderRadius: '50%',
-                            background: item.accent,
-                          }}
-                        />
-                        {item.category}
-                      </div>
-
-                      <p
-                        style={{
-                          fontFamily: "var(--font-sans), 'Inter', sans-serif",
-                          fontSize: '0.88rem',
-                          fontWeight: 400,
-                          lineHeight: 1.55,
-                          color: 'var(--text-secondary)',
-                          margin: '0 0 14px',
-                        }}
-                      >
-                        {item.description}
-                      </p>
-
-                      {/* Bullets List */}
-                      <div
-                        style={{
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '6px',
-                          marginBottom: '18px',
-                        }}
-                      >
-                        {item.bullets.map((b, idx) => (
-                          <div
-                            key={idx}
-                            style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: '8px',
-                              fontSize: '0.84rem',
-                              color: 'var(--text-primary)',
-                            }}
-                          >
-                            <svg
-                              width="12"
-                              height="12"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke={item.accent}
-                              strokeWidth="3"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              style={{ flexShrink: 0 }}
-                            >
-                              <polyline points="20 6 9 17 4 12" />
-                            </svg>
-                            <span>{b}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Action Button */}
-                      <Link
-                        href={`/services#${item.id}`}
-                        style={{
-                          textDecoration: 'none',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: '6px',
-                          padding: '11px 18px',
-                          borderRadius: '8px',
-                          background: item.accent,
-                          color: '#FFFFFF',
-                          fontWeight: 600,
-                          fontSize: '0.86rem',
-                          boxShadow: `0 4px 14px ${item.accent}40`,
-                          width: '100%',
-                          boxSizing: 'border-box',
-                        }}
-                      >
-                        <span>Discuss {item.title}</span>
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <line x1="5" y1="12" x2="19" y2="12" />
-                          <polyline points="12 5 19 12 12 19" />
-                        </svg>
-                      </Link>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-
-            {/* If Support tab is active, show the Notice callout card right below the support services */}
-            {activeCategory === 'support' && (
-              <div
-                style={{
-                  padding: '14px 16px',
-                  background: 'rgba(0, 102, 255, 0.05)',
-                  borderRadius: '12px',
-                  border: '1px solid rgba(0, 102, 255, 0.18)',
-                  fontSize: '0.84rem',
-                  color: 'var(--text-secondary)',
-                  marginTop: '4px',
-                }}
-              >
-                <div style={{ marginBottom: '8px', lineHeight: 1.5 }}>
-                  <strong style={{ color: 'var(--text-primary)' }}>Notice regarding existing systems:</strong> Existing-system work is subject to technical assessment, access and agreed scope.
-                </div>
-                <Link
-                  href="/quickassist"
-                  style={{
-                    textDecoration: 'none',
-                    color: '#0066FF',
-                    fontWeight: 700,
-                    fontSize: '0.84rem',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                  }}
-                >
-                  <span>Start with QuickAssist &gt;</span>
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* ── Desktop View: Modern Interactive Showcase with Animated Glowing Border ── */}
+        {/* ── Interactive Showcase with Animated Glowing Border (Web & Mobile) ── */}
         <div
           style={{
-            gridTemplateColumns: 'minmax(320px, 1.15fr) minmax(360px, 1.25fr)',
             gap: '24px',
             marginBottom: '28px',
             alignItems: 'stretch',
           }}
-          className="showcase-grid-layout hidden md:grid"
+          className="showcase-grid-layout grid grid-cols-1 md:grid-cols-[minmax(320px,1.15fr)_minmax(360px,1.25fr)]"
         >
           {/* Left Column: Interactive Navigation Cards List */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
