@@ -43,11 +43,11 @@ const SITES: LaptopSite[] = [
   },
 ];
 
-// True Angle 3 — Diagonal Isometric Cascade slot positions
+// Front-facing staggered cascade slot positions
 const POSITIONS = [
-  { x: -195, y: -55, scale: 0.85, zIndex: 10, opacity: 0.82 }, // Slot 0: Back-Left
-  { x: 0, y: 10, scale: 1.04, zIndex: 30, opacity: 1 },       // Slot 1: Center Featured Active
-  { x: 205, y: 75, scale: 0.85, zIndex: 20, opacity: 0.82 },  // Slot 2: Front-Right
+  { x: -185, y: 75, scale: 0.82, zIndex: 10, opacity: 0.88 }, // Slot 0: Bottom-Left
+  { x: 0, y: -15, scale: 1.02, zIndex: 30, opacity: 1 },       // Slot 1: Center Featured Active
+  { x: 195, y: -55, scale: 0.82, zIndex: 10, opacity: 0.88 }, // Slot 2: Top-Right
 ];
 
 const SPRING_TRANSITION = {
@@ -225,7 +225,7 @@ function MacBookProMockup({
           height: '104px',
           boxShadow:
             '0 22px 42px -8px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.18)',
-          transform: 'rotateX(68deg)',
+          transform: 'rotateX(48deg)',
           transformOrigin: 'top center',
         }}
       >
@@ -364,7 +364,7 @@ export default function HeroLaptopShowcase() {
           className="relative w-full h-full flex items-center justify-center"
           style={{
             transformStyle: 'preserve-3d',
-            transform: 'rotateX(36deg) rotateY(-24deg) rotateZ(22deg)',
+            transform: 'rotateX(0deg) rotateY(0deg) rotateZ(0deg)',
           }}
         >
           {SITES.map((site, idx) => {
