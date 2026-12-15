@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import HeroLaptopShowcase from '@/components/ui/HeroLaptopShowcase';
+import HeroConstellationBg from '@/components/ui/HeroConstellationBg';
 
 export default function HeroSection() {
   return (
@@ -17,6 +18,9 @@ export default function HeroSection() {
         borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
       }}
     >
+      {/* ── 3D Particle Constellation Network Background ── */}
+      <HeroConstellationBg />
+
       {/* ── Soft Pulsating Radial Ambient Glow 1 (Violet / Purple) ── */}
       <div
         style={{
