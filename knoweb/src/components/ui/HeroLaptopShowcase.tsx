@@ -43,11 +43,11 @@ const SITES: LaptopSite[] = [
   },
 ];
 
-// Angle 3 — Side-Profile Cascade slot configurations
-const SLOTS = [
-  { x: -175, y: -40, scale: 0.84, zIndex: 10, opacity: 0.75 }, // Slot 0: Back-Left
-  { x: 0, y: 15, scale: 1.06, zIndex: 30, opacity: 1 },       // Slot 1: Center Featured Active
-  { x: 175, y: 70, scale: 0.84, zIndex: 10, opacity: 0.75 },  // Slot 2: Front-Right
+// Spread-out Angle 3 — Side-Profile Cascade slot positions
+const POSITIONS = [
+  { x: -245, y: -65, scale: 0.86, zIndex: 10, opacity: 0.88 }, // Slot 0: Back-Left
+  { x: 0, y: 10, scale: 1.05, zIndex: 30, opacity: 1 },       // Slot 1: Center Featured Active
+  { x: 245, y: 85, scale: 0.86, zIndex: 10, opacity: 0.88 },  // Slot 2: Front-Right
 ];
 
 const SPRING_TRANSITION = {
@@ -68,89 +68,84 @@ function MacBookProMockup({
 
   return (
     <div
-      className="relative select-none"
+      className="relative select-none w-[410px] sm:w-[480px]"
       style={{
-        width: '340px',
         transformStyle: 'preserve-3d',
       }}
     >
       {/* Multi-layered ambient drop shadow */}
       <div
-        className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 w-[92%] h-10 rounded-full blur-2xl transition-opacity duration-500"
+        className="pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 w-[92%] h-12 rounded-full blur-2xl transition-opacity duration-500"
         style={{
           background: isActive
-            ? 'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.35) 0%, rgba(0, 0, 0, 0.75) 65%, transparent 100%)'
-            : 'radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6) 0%, transparent 75%)',
-          opacity: isActive ? 0.95 : 0.55,
+            ? 'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.38) 0%, rgba(0, 0, 0, 0.8) 65%, transparent 100%)'
+            : 'radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, transparent 75%)',
+          opacity: isActive ? 0.95 : 0.6,
         }}
       />
 
       {/* ── Display Lid ── */}
       <div
-        className="relative mx-auto rounded-t-[14px] overflow-hidden"
+        className={`relative mx-auto rounded-t-[16px] overflow-hidden w-[360px] sm:w-[420px] h-[230px] sm:h-[268px] border-[1.5px] ${
+          isActive ? 'border-slate-500/50' : 'border-slate-600/35'
+        }`}
         style={{
-          width: '316px',
-          height: '204px',
           background: '#0b0d12',
-          border: '1px solid rgba(255, 255, 255, 0.14)',
           boxShadow:
-            'inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 18px 36px -10px rgba(0, 0, 0, 0.8)',
-          padding: '6px 6px 5px 6px',
+            'inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 22px 44px -12px rgba(0, 0, 0, 0.85)',
+          padding: '7px 7px 6px 7px',
         }}
       >
         {/* Top Camera Notch */}
         <div
-          className="absolute top-[5px] left-1/2 -translate-x-1/2 z-30 flex items-center justify-center rounded-b-[4px]"
+          className="absolute top-[6px] left-1/2 -translate-x-1/2 z-30 flex items-center justify-center rounded-b-[4px]"
           style={{
-            width: '38px',
-            height: '8px',
+            width: '44px',
+            height: '9px',
             background: '#0b0d12',
           }}
         >
           <span
             className="rounded-full"
             style={{
-              width: '3px',
-              height: '3px',
+              width: '3.5px',
+              height: '3.5px',
               background: '#1e293b',
-              boxShadow: 'inset 0 0 1px rgba(56, 189, 248, 0.45)',
+              boxShadow: 'inset 0 0 1px rgba(56, 189, 248, 0.5)',
             }}
           />
         </div>
 
-        {/* Inner Screen */}
+        {/* Inner Screen with subtle rim */}
         <div
-          className="relative w-full h-full rounded-[8px] overflow-hidden bg-[#070a13]"
-          style={{
-            border: '1px solid rgba(255, 255, 255, 0.06)',
-          }}
+          className="relative w-full h-full rounded-[9px] overflow-hidden bg-[#070a13] border border-slate-500/20"
         >
           {/* Dark Frosted macOS Browser Top Bar */}
           <div
-            className="relative z-20 flex items-center justify-between px-2.5"
+            className="relative z-20 flex items-center justify-between px-3"
             style={{
-              height: '18px',
-              background: 'rgba(15, 23, 42, 0.88)',
+              height: '20px',
+              background: 'rgba(15, 23, 42, 0.9)',
               backdropFilter: 'blur(8px)',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+              borderBottom: '1px solid rgba(255, 255, 255, 0.09)',
             }}
           >
             {/* Traffic Light Dots */}
-            <div className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff5f56]" />
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ffbd2e]" />
-              <span className="w-1.5 h-1.5 rounded-full bg-[#27c93f]" />
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#ff5f56]" />
+              <span className="w-2 h-2 rounded-full bg-[#ffbd2e]" />
+              <span className="w-2 h-2 rounded-full bg-[#27c93f]" />
             </div>
 
             {/* Clean URL Pill */}
             <div
-              className="flex items-center justify-center rounded-full px-2"
+              className="flex items-center justify-center rounded-full px-2.5"
               style={{
-                height: '11px',
-                background: 'rgba(255, 255, 255, 0.07)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                fontSize: '7px',
-                color: '#cbd5e1',
+                height: '12px',
+                background: 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                fontSize: '8px',
+                color: '#e2e8f0',
                 letterSpacing: '0.02em',
                 fontFamily: "var(--font-sans), 'Inter', sans-serif",
               }}
@@ -158,46 +153,46 @@ function MacBookProMockup({
               {site.displayUrl}
             </div>
 
-            <div className="w-5" />
+            <div className="w-6" />
           </div>
 
           {/* Screen Viewport: Branded Fallback + Scaled 1280x800 Iframe */}
-          <div className="relative w-full h-[calc(100%-18px)] overflow-hidden bg-[#070a13]">
+          <div className="relative w-full h-[calc(100%-20px)] overflow-hidden bg-[#070a13]">
             {/* Branded Fallback UI Card */}
             <div
-              className={`absolute inset-0 bg-gradient-to-br ${site.gradient} flex flex-col justify-between p-4`}
+              className={`absolute inset-0 bg-gradient-to-br ${site.gradient} flex flex-col justify-between p-5`}
             >
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <span
-                    className="w-2 h-2 rounded-full"
+                    className="w-2.5 h-2.5 rounded-full"
                     style={{
                       background: site.accent,
-                      boxShadow: `0 0 8px ${site.accent}`,
+                      boxShadow: `0 0 10px ${site.accent}`,
                     }}
                   />
-                  <span className="text-[10px] font-semibold text-white tracking-tight">
+                  <span className="text-xs font-semibold text-white tracking-tight">
                     {site.name}
                   </span>
                 </div>
-                <span className="text-[8px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">
+                <span className="text-[9px] px-2 py-0.5 rounded bg-white/10 text-slate-200">
                   Live Cloud
                 </span>
               </div>
 
               <div>
-                <div className="text-xs font-semibold text-white mb-1">
+                <div className="text-sm font-semibold text-white mb-1">
                   {site.name} Platform
                 </div>
-                <div className="text-[9px] text-slate-300 leading-snug">
+                <div className="text-[11px] text-slate-300 leading-snug">
                   {site.tagline}
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-1.5">
-                <div className="h-5 rounded bg-white/10 border border-white/10" />
-                <div className="h-5 rounded bg-white/10 border border-white/10" />
-                <div className="h-5 rounded bg-white/10 border border-white/10" />
+              <div className="grid grid-cols-3 gap-2">
+                <div className="h-6 rounded bg-white/10 border border-white/10" />
+                <div className="h-6 rounded bg-white/10 border border-white/10" />
+                <div className="h-6 rounded bg-white/10 border border-white/10" />
               </div>
             </div>
 
@@ -209,13 +204,7 @@ function MacBookProMockup({
                 loading="lazy"
                 sandbox="allow-scripts allow-same-origin"
                 onError={() => setIframeFailed(true)}
-                className="pointer-events-none absolute top-0 left-0 border-0 bg-white"
-                style={{
-                  width: '1280px',
-                  height: '800px',
-                  transform: 'scale(0.236)',
-                  transformOrigin: 'top left',
-                }}
+                className="pointer-events-none absolute top-0 left-0 border-0 bg-white w-[1280px] h-[800px] origin-top-left scale-[0.268] sm:scale-[0.315]"
               />
             )}
           </div>
@@ -225,24 +214,19 @@ function MacBookProMockup({
             className="pointer-events-none absolute inset-0 z-30"
             style={{
               background:
-                'linear-gradient(125deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 36%, transparent 52%)',
+                'linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 36%, transparent 52%)',
             }}
           />
         </div>
       </div>
 
-      {/* ── Space Black Unibody Base ── */}
+      {/* ── Brighter Space-Gray Aluminum Unibody Base ── */}
       <div
-        className="relative mx-auto rounded-b-[12px] rounded-t-[3px]"
+        className="relative mx-auto w-[410px] sm:w-[480px] rounded-b-[14px] rounded-t-[3px] bg-gradient-to-b from-[#3a4152] via-[#252a36] to-[#161922] border border-slate-500/35 border-t border-t-slate-400/40"
         style={{
-          width: '340px',
-          height: '92px',
-          background:
-            'linear-gradient(180deg, #1b1e26 0%, #14171f 55%, #0d0f15 100%)',
-          border: '1px solid rgba(255, 255, 255, 0.12)',
-          borderTop: '1px solid rgba(255, 255, 255, 0.2)',
+          height: '112px',
           boxShadow:
-            '0 18px 34px -8px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+            '0 22px 42px -8px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.22)',
           transform: 'rotateX(68deg)',
           transformOrigin: 'top center',
         }}
@@ -251,47 +235,46 @@ function MacBookProMockup({
         <div
           className="mx-auto rounded-b-[3px]"
           style={{
-            width: '210px',
-            height: '6px',
-            background: '#080a0f',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            width: '260px',
+            height: '7px',
+            background: '#0a0c12',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
           }}
         />
 
         {/* Keyboard Deck Row: Speaker Grilles + Recessed Chiclet Keyboard */}
-        <div className="flex items-center justify-between px-4 mt-1.5">
+        <div className="flex items-center justify-between px-5 mt-2">
           {/* Left Speaker Grille */}
           <div
             className="rounded-[2px]"
             style={{
-              width: '18px',
-              height: '44px',
+              width: '22px',
+              height: '52px',
               backgroundImage:
-                'radial-gradient(rgba(255,255,255,0.18) 0.6px, transparent 0.6px)',
-              backgroundSize: '3px 3px',
-              opacity: 0.55,
+                'radial-gradient(rgba(255,255,255,0.22) 0.65px, transparent 0.65px)',
+              backgroundSize: '3.5px 3.5px',
+              opacity: 0.6,
             }}
           />
 
           {/* Recessed Backlit Chiclet Keyboard Grid */}
           <div
-            className="rounded-[4px] p-1 grid grid-cols-12 gap-[2px]"
+            className="rounded-[5px] p-1.5 grid grid-cols-12 gap-[2.5px] w-[290px] sm:w-[340px]"
             style={{
-              width: '246px',
-              height: '46px',
-              background: '#090b10',
-              border: '1px solid rgba(255, 255, 255, 0.06)',
-              boxShadow: 'inset 0 1px 3px rgba(0, 0, 0, 0.9)',
+              height: '54px',
+              background: '#0b0e14',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              boxShadow: 'inset 0 1px 4px rgba(0, 0, 0, 0.9)',
             }}
           >
             {Array.from({ length: 48 }).map((_, i) => (
               <div
                 key={i}
-                className="rounded-[1.5px]"
+                className="rounded-[2px]"
                 style={{
-                  background: '#161922',
-                  borderTop: '0.5px solid rgba(255, 255, 255, 0.1)',
-                  boxShadow: '0 0.5px 0 rgba(0, 0, 0, 0.8)',
+                  background: '#1c212e',
+                  borderTop: '0.5px solid rgba(255, 255, 255, 0.14)',
+                  boxShadow: '0 0.5px 0 rgba(0, 0, 0, 0.85)',
                 }}
               />
             ))}
@@ -301,42 +284,41 @@ function MacBookProMockup({
           <div
             className="rounded-[2px]"
             style={{
-              width: '18px',
-              height: '44px',
+              width: '22px',
+              height: '52px',
               backgroundImage:
-                'radial-gradient(rgba(255,255,255,0.18) 0.6px, transparent 0.6px)',
-              backgroundSize: '3px 3px',
-              opacity: 0.55,
+                'radial-gradient(rgba(255,255,255,0.22) 0.65px, transparent 0.65px)',
+              backgroundSize: '3.5px 3.5px',
+              opacity: 0.6,
             }}
           />
         </div>
 
         {/* Force Touch Glass Trackpad */}
         <div
-          className="mx-auto mt-1.5 rounded-[4px]"
+          className="mx-auto mt-2 rounded-[5px] border border-slate-400/20"
           style={{
-            width: '94px',
-            height: '24px',
-            background: 'linear-gradient(180deg, #151821 0%, #11141c 100%)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-            boxShadow: 'inset 0 1px 2px rgba(0, 0, 0, 0.6)',
+            width: '120px',
+            height: '28px',
+            background: 'linear-gradient(180deg, #212633 0%, #191d28 100%)',
+            boxShadow: 'inset 0 1px 2px rgba(0, 0, 0, 0.55)',
           }}
         />
 
         {/* Chamfered Front Lip with Thumb Notch */}
         <div
-          className="absolute bottom-0 left-0 right-0 h-[5px] rounded-b-[12px] flex justify-center"
+          className="absolute bottom-0 left-0 right-0 h-[6px] rounded-b-[14px] flex justify-center"
           style={{
             background:
-              'linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.5) 100%)',
+              'linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(0,0,0,0.45) 100%)',
           }}
         >
           <div
             className="rounded-b-full"
             style={{
-              width: '42px',
-              height: '3px',
-              background: '#07090d',
+              width: '52px',
+              height: '3.5px',
+              background: '#090b10',
             }}
           />
         </div>
@@ -357,33 +339,26 @@ export default function HeroLaptopShowcase() {
     return () => clearInterval(timer);
   }, [isPaused]);
 
-  // Map each site index to its current slot (0 = Back-Left, 1 = Center Active, 2 = Front-Right)
   const getSlotForSite = (siteIdx: number) => {
     const offset = (siteIdx - activeIndex + 1 + SITES.length) % SITES.length;
-    return SLOTS[offset];
+    return POSITIONS[offset];
   };
 
   return (
     <div
-      className="relative w-full flex flex-col items-center justify-center bg-transparent py-4 md:py-0"
+      className="relative w-full h-[460px] sm:h-[540px] lg:h-[620px] flex flex-col items-center justify-center bg-transparent overflow-visible"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Subtle Blue / Indigo Ambient Radial Glow */}
-      <div
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] rounded-full blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(99, 102, 241, 0.14) 45%, transparent 72%)',
-        }}
-      />
+      {/* Ambient Backdrop Glow behind center laptop */}
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] h-[460px] rounded-full bg-blue-600/15 blur-[130px]" />
 
       {/* Responsive 3D Stage */}
       <div
-        className="relative flex items-center justify-center scale-[0.72] sm:scale-[0.82] xl:scale-[0.9]"
+        className="relative flex items-center justify-center scale-[0.65] sm:scale-[0.8] lg:scale-[0.95] xl:scale-[1.12] overflow-visible"
         style={{
-          width: '440px',
-          height: '320px',
+          width: '560px',
+          height: '400px',
           perspective: '1800px',
         }}
       >
@@ -391,7 +366,7 @@ export default function HeroLaptopShowcase() {
           className="relative w-full h-full flex items-center justify-center"
           style={{
             transformStyle: 'preserve-3d',
-            transform: 'rotateX(34deg) rotateY(-38deg) rotateZ(20deg)',
+            transform: 'rotateX(30deg) rotateY(-34deg) rotateZ(18deg)',
           }}
         >
           {SITES.map((site, idx) => {
@@ -423,7 +398,7 @@ export default function HeroLaptopShowcase() {
       </div>
 
       {/* Minimal Indicator Dots */}
-      <div className="relative z-20 flex items-center justify-center gap-2 mt-2">
+      <div className="relative z-20 flex items-center justify-center gap-2 mt-6">
         {SITES.map((site, idx) => {
           const isCurrent = idx === activeIndex;
           return (
