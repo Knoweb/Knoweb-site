@@ -43,11 +43,11 @@ const SITES: LaptopSite[] = [
   },
 ];
 
-// Front-facing staggered cascade slot positions
+// Front-facing staggered cascade slot positions (kept clear of left Hero text)
 const POSITIONS = [
-  { x: -185, y: 75, scale: 0.82, zIndex: 10, opacity: 0.88 }, // Slot 0: Bottom-Left
-  { x: 0, y: -15, scale: 1.02, zIndex: 30, opacity: 1 },       // Slot 1: Center Featured Active
-  { x: 195, y: -55, scale: 0.82, zIndex: 10, opacity: 0.88 }, // Slot 2: Top-Right
+  { x: -145, y: 70, scale: 0.8, zIndex: 10, opacity: 0.88 },  // Slot 0: Bottom-Left
+  { x: 10, y: -15, scale: 1.0, zIndex: 30, opacity: 1 },       // Slot 1: Center Featured Active
+  { x: 165, y: -55, scale: 0.8, zIndex: 10, opacity: 0.88 }, // Slot 2: Top-Right
 ];
 
 const SPRING_TRANSITION = {
@@ -294,8 +294,9 @@ function MacBookProMockup({
 
         {/* Force Touch Glass Trackpad */}
         <div
-          className="mx-auto mt-2 rounded-[5px] border border-slate-400/20"
+          className="rounded-[5px] border border-slate-400/20"
           style={{
+            margin: '8px auto 0 auto',
             width: '120px',
             height: '28px',
             background: 'linear-gradient(180deg, #212633 0%, #191d28 100%)',
