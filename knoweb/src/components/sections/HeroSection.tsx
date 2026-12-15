@@ -114,8 +114,8 @@ export default function HeroSection() {
           width: '100%',
         }}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-6">
-          <div className="lg:col-span-5" style={{ maxWidth: '680px' }}>
+        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-8">
+          <div className="lg:col-span-1" style={{ maxWidth: '680px' }}>
             {/* Main Headline (H1): Original Sleek Inter, Light (300) */}
             <h1
               style={{
@@ -238,7 +238,7 @@ export default function HeroSection() {
           </div>
 
           {/* Right Column: 3D Isometric MacBook Pro Showcase */}
-          <div className="lg:col-span-7 flex items-center justify-center w-full overflow-visible">
+          <div className="lg:col-span-1 flex items-center justify-center w-full overflow-visible">
             <HeroLaptopShowcase />
           </div>
         </div>

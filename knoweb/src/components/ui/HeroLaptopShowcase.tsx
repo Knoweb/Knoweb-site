@@ -43,11 +43,11 @@ const SITES: LaptopSite[] = [
   },
 ];
 
-// Spread-out Angle 3 — Side-Profile Cascade slot positions
+// True Angle 3 — Diagonal Isometric Cascade slot positions
 const POSITIONS = [
-  { x: -245, y: -65, scale: 0.86, zIndex: 10, opacity: 0.88 }, // Slot 0: Back-Left
-  { x: 0, y: 10, scale: 1.05, zIndex: 30, opacity: 1 },       // Slot 1: Center Featured Active
-  { x: 245, y: 85, scale: 0.86, zIndex: 10, opacity: 0.88 },  // Slot 2: Front-Right
+  { x: -195, y: -55, scale: 0.85, zIndex: 10, opacity: 0.82 }, // Slot 0: Back-Left
+  { x: 0, y: 10, scale: 1.04, zIndex: 30, opacity: 1 },       // Slot 1: Center Featured Active
+  { x: 205, y: 75, scale: 0.85, zIndex: 20, opacity: 0.82 },  // Slot 2: Front-Right
 ];
 
 const SPRING_TRANSITION = {
@@ -68,7 +68,7 @@ function MacBookProMockup({
 
   return (
     <div
-      className="relative select-none w-[410px] sm:w-[480px]"
+      className="relative select-none w-[385px] sm:w-[440px]"
       style={{
         transformStyle: 'preserve-3d',
       }}
@@ -86,13 +86,11 @@ function MacBookProMockup({
 
       {/* ── Display Lid ── */}
       <div
-        className={`relative mx-auto rounded-t-[16px] overflow-hidden w-[360px] sm:w-[420px] h-[230px] sm:h-[268px] border-[1.5px] ${
-          isActive ? 'border-slate-500/50' : 'border-slate-600/35'
-        }`}
+        className="relative mx-auto rounded-t-[15px] overflow-hidden w-[340px] sm:w-[390px] h-[215px] sm:h-[248px] border border-slate-500/45"
         style={{
           background: '#0b0d12',
           boxShadow:
-            'inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 22px 44px -12px rgba(0, 0, 0, 0.85)',
+            'inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 22px 44px -12px rgba(0, 0, 0, 0.85)',
           padding: '7px 7px 6px 7px',
         }}
       >
@@ -204,7 +202,7 @@ function MacBookProMockup({
                 loading="lazy"
                 sandbox="allow-scripts allow-same-origin"
                 onError={() => setIframeFailed(true)}
-                className="pointer-events-none absolute top-0 left-0 border-0 bg-white w-[1280px] h-[800px] origin-top-left scale-[0.268] sm:scale-[0.315]"
+                className="pointer-events-none absolute top-0 left-0 border-0 bg-white w-[1280px] h-[800px] origin-top-left scale-[0.255] sm:scale-[0.295]"
               />
             )}
           </div>
@@ -220,13 +218,13 @@ function MacBookProMockup({
         </div>
       </div>
 
-      {/* ── Brighter Space-Gray Aluminum Unibody Base ── */}
+      {/* ── Brushed Dark-Titanium Aluminum Unibody Base ── */}
       <div
-        className="relative mx-auto w-[410px] sm:w-[480px] rounded-b-[14px] rounded-t-[3px] bg-gradient-to-b from-[#3a4152] via-[#252a36] to-[#161922] border border-slate-500/35 border-t border-t-slate-400/40"
+        className="relative mx-auto w-[385px] sm:w-[440px] rounded-b-[14px] rounded-t-[3px] bg-gradient-to-b from-[#2b3140] via-[#1b1f29] to-[#11141c] border border-slate-500/30 border-t border-t-slate-400/35"
         style={{
-          height: '112px',
+          height: '104px',
           boxShadow:
-            '0 22px 42px -8px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.22)',
+            '0 22px 42px -8px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.18)',
           transform: 'rotateX(68deg)',
           transformOrigin: 'top center',
         }}
@@ -351,14 +349,14 @@ export default function HeroLaptopShowcase() {
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Ambient Backdrop Glow behind center laptop */}
-      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] h-[460px] rounded-full bg-blue-600/15 blur-[130px]" />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] h-[460px] rounded-full bg-blue-500/10 blur-[120px]" />
 
       {/* Responsive 3D Stage */}
       <div
-        className="relative flex items-center justify-center scale-[0.65] sm:scale-[0.8] lg:scale-[0.95] xl:scale-[1.12] overflow-visible"
+        className="relative flex items-center justify-center scale-[0.72] sm:scale-[0.82] xl:scale-[0.92] overflow-visible"
         style={{
-          width: '560px',
-          height: '400px',
+          width: '500px',
+          height: '360px',
           perspective: '1800px',
         }}
       >
@@ -366,7 +364,7 @@ export default function HeroLaptopShowcase() {
           className="relative w-full h-full flex items-center justify-center"
           style={{
             transformStyle: 'preserve-3d',
-            transform: 'rotateX(30deg) rotateY(-34deg) rotateZ(18deg)',
+            transform: 'rotateX(36deg) rotateY(-24deg) rotateZ(22deg)',
           }}
         >
           {SITES.map((site, idx) => {
