@@ -68,7 +68,7 @@ function MacBookProMockup({
 
   return (
     <div
-      className="relative select-none w-[385px] sm:w-[440px]"
+      className="relative select-none w-[352px] sm:w-[404px]"
       style={{
         transformStyle: 'preserve-3d',
       }}
@@ -220,7 +220,7 @@ function MacBookProMockup({
 
       {/* ── Brushed Dark-Titanium Aluminum Unibody Base ── */}
       <div
-        className="relative mx-auto w-[385px] sm:w-[440px] rounded-b-[14px] rounded-t-[3px] bg-gradient-to-b from-[#2b3140] via-[#1b1f29] to-[#11141c] border border-slate-500/30 border-t border-t-slate-400/35"
+        className="relative mx-auto w-[352px] sm:w-[404px] rounded-b-[14px] rounded-t-[3px] bg-gradient-to-b from-[#2b3140] via-[#1b1f29] to-[#11141c] border border-slate-500/30 border-t border-t-slate-400/35"
         style={{
           height: '104px',
           boxShadow:
@@ -257,7 +257,7 @@ function MacBookProMockup({
 
           {/* Recessed Backlit Chiclet Keyboard Grid */}
           <div
-            className="rounded-[5px] p-1.5 grid grid-cols-12 gap-[2.5px] w-[290px] sm:w-[340px]"
+            className="rounded-[5px] p-1.5 grid grid-cols-12 gap-[2.5px] w-[258px] sm:w-[296px]"
             style={{
               height: '54px',
               background: '#0b0e14',
