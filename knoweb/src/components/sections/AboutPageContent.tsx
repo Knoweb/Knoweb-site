@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
-import { Calendar, Layers, Cpu, Globe, Compass, Target, Sparkles, Wrench, Handshake, ShieldCheck, RefreshCw } from 'lucide-react';
+import { Calendar, Layers, Cpu, Globe, Compass, Target } from 'lucide-react';
 import { z } from 'zod';
 
 const PrincipleSchema = z.object({
@@ -55,18 +55,133 @@ const principles = z.array(PrincipleSchema).length(6).parse([
 function PrincipleIcon({ type }: { type: 'sparkles' | 'wrench' | 'handshake' | 'shield' | 'refresh' | 'globe' }) {
   switch (type) {
     case 'sparkles':
-      return <Sparkles className="w-5 h-5" />;
+      return (
+        <motion.svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          animate={{ scale: [1, 1.08, 1], rotate: [0, 4, 0] }}
+          transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+          <motion.path
+            d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"
+            animate={{ opacity: [0.4, 1, 0.4] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </motion.svg>
+      );
     case 'wrench':
-      return <Wrench className="w-5 h-5" />;
+      return (
+        <motion.svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          animate={{ rotate: [-6, 6, -6] }}
+          transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+        </motion.svg>
+      );
     case 'handshake':
-      return <Handshake className="w-5 h-5" />;
+      return (
+        <motion.svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          animate={{ y: [0, -1.5, 0] }}
+          transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <circle cx="7" cy="12" r="3" />
+          <circle cx="17" cy="12" r="3" />
+          <motion.path
+            d="M10 12h4"
+            animate={{ opacity: [0.45, 1, 0.45] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          <path d="M12 6v2M12 16v2" />
+        </motion.svg>
+      );
     case 'shield':
-      return <ShieldCheck className="w-5 h-5" />;
+      return (
+        <motion.svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <motion.path
+            d="M9 12l2 2 4-4"
+            initial={{ pathLength: 0.4, opacity: 0.7 }}
+            animate={{ pathLength: [0.4, 1, 1], opacity: [0.7, 1, 0.7] }}
+            transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </motion.svg>
+      );
     case 'refresh':
-      return <RefreshCw className="w-5 h-5" />;
+      return (
+        <motion.svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
+        >
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+          <path d="M16 16h5v5" />
+        </motion.svg>
+      );
     case 'globe':
     default:
-      return <Globe className="w-5 h-5" />;
+      return (
+        <motion.svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          animate={{ scale: [1, 1.06, 1] }}
+          transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3.6 9h16.8M3.6 15h16.8" />
+          <motion.path
+            d="M12 3a13.5 13.5 0 0 0 0 18 13.5 13.5 0 0 0 0-18z"
+            animate={{ opacity: [0.6, 1, 0.6] }}
+            transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </motion.svg>
+      );
   }
 }
 
@@ -531,7 +646,7 @@ export default function AboutPageContent() {
             <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold tracking-[0.15em] uppercase bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-500/20">
               HOW WE OPERATE
             </span>
-            <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight !text-slate-900 dark:!text-white">
               Operating Principles
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
