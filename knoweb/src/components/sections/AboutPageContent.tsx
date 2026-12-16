@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
 import { Calendar, Layers, Cpu, Globe, Compass, Target } from 'lucide-react';
 import { z } from 'zod';
+import ParticleNetworkBackground from '@/components/ui/ParticleNetworkBackground';
 
 const PrincipleSchema = z.object({
   index: z.string(),
@@ -665,26 +666,28 @@ export default function AboutPageContent() {
 
       {/* ── 4. Operating Principles (3x2 Enterprise Editorial Grid) ── */}
       <section
-        className="!bg-white border-b border-slate-200/80"
-        style={{ backgroundColor: '#ffffff', paddingTop: '96px', paddingBottom: '96px' }}
+        className="relative w-full overflow-hidden bg-white dark:bg-[#060b16] border-b border-slate-200/80 dark:border-slate-800/80"
+        style={{ paddingTop: '96px', paddingBottom: '96px' }}
       >
-        <div className="container-max">
+        <ParticleNetworkBackground />
+
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
             className="max-w-2xl text-center"
             style={{ marginLeft: 'auto', marginRight: 'auto', marginBottom: '56px' }}
           >
-            <span className="inline-flex items-center text-xs font-semibold tracking-[0.15em] uppercase text-blue-600">
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold tracking-[0.15em] uppercase bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-500/20">
               HOW WE OPERATE
             </span>
             <h2
-              className="text-3xl sm:text-4xl font-bold tracking-tight !text-slate-900"
-              style={{ marginTop: '16px', color: '#0f172a' }}
+              className="text-3xl sm:text-4xl font-bold tracking-tight !text-slate-900 dark:!text-white"
+              style={{ marginTop: '16px' }}
             >
               Operating Principles
             </h2>
             <p
-              className="text-sm sm:text-base !text-slate-600 leading-relaxed"
-              style={{ marginTop: '14px', color: '#475569' }}
+              className="max-w-2xl mx-auto text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed"
+              style={{ marginTop: '14px' }}
             >
               The principles that guide how Knoweb builds products, delivers services, and manages relationships.
             </p>
@@ -709,12 +712,12 @@ export default function AboutPageContent() {
               <motion.div
                 key={p.title}
                 variants={{
-                  hidden: { opacity: 0, y: prefersReduced ? 0 : 18 },
+                  hidden: { opacity: 0, y: prefersReduced ? 0 : 20 },
                   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
                 }}
                 whileHover={prefersReduced ? undefined : { y: -4 }}
-                className="group min-h-[260px] !bg-white !border !border-slate-200/90 hover:!border-blue-600/40 shadow-[0_4px_20px_rgba(15,23,42,0.05)] hover:shadow-[0_12px_32px_rgba(15,23,42,0.09)] transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
-                style={{ backgroundColor: '#ffffff', padding: '34px 32px', borderRadius: '20px' }}
+                className="group !p-8 !rounded-2xl !bg-white/95 dark:!bg-[#0f172a]/95 backdrop-blur-sm !border !border-slate-200/90 dark:!border-slate-800 hover:!border-blue-500/45 shadow-[0_6px_28px_rgba(15,23,42,0.04)] hover:shadow-[0_14px_36px_rgba(37,99,235,0.08)] dark:shadow-none flex flex-col justify-between min-h-[268px] transition-all duration-300 relative overflow-hidden"
+                style={{ padding: '34px 32px', borderRadius: '20px' }}
               >
                 <div>
                   {/* Top Header Row */}
@@ -722,37 +725,34 @@ export default function AboutPageContent() {
                     className="flex items-center justify-between"
                     style={{ marginBottom: '24px' }}
                   >
-                    <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+                    <div className="w-11 h-11 rounded-full bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
                       <PrincipleIcon type={p.icon} />
                     </div>
-                    <span className="text-xs font-mono font-medium text-slate-400">
+                    <span className="text-xs font-mono font-medium text-slate-400 dark:text-slate-500">
                       {p.index}
                     </span>
                   </div>
 
                   {/* Card Title */}
                   <h3
-                    className="!text-slate-900 text-lg font-bold tracking-tight leading-snug"
-                    style={{ marginBottom: '12px', color: '#0f172a' }}
+                    className="!text-slate-900 dark:!text-white text-lg font-bold tracking-tight leading-snug"
+                    style={{ marginBottom: '12px' }}
                   >
                     {p.title}
                   </h3>
 
                   {/* Card Description */}
-                  <p
-                    className="!text-slate-600 text-sm leading-[1.7] m-0"
-                    style={{ color: '#475569' }}
-                  >
+                  <p className="!text-slate-600 dark:!text-slate-300 text-sm leading-[1.7] m-0">
                     {p.desc}
                   </p>
                 </div>
 
-                {/* Dedicated Footer Accent Wrapper */}
+                {/* Dedicated Footer Divider & Expanding Accent Bar */}
                 <div
-                  className="border-t border-slate-200/70"
+                  className="border-t border-slate-100 dark:border-slate-800/80"
                   style={{ marginTop: '28px', paddingTop: '16px' }}
                 >
-                  <div className="h-[2px] w-8 group-hover:w-full bg-blue-500 transition-all duration-300" />
+                  <div className="h-[2px] w-7 group-hover:w-full rounded-full bg-blue-600 dark:bg-blue-500 transition-all duration-300" />
                 </div>
               </motion.div>
             ))}
