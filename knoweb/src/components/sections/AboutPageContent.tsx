@@ -640,22 +640,35 @@ export default function AboutPageContent() {
       </section>
 
       {/* ── 4. Operating Principles (3x2 Enterprise Editorial Grid) ── */}
-      <section className="py-20 sm:py-24 bg-white dark:bg-[#060b16] border-b border-slate-200/80 dark:border-slate-800/80">
+      <section
+        className="bg-white dark:bg-[#060b16] border-b border-slate-200/80 dark:border-slate-800/80"
+        style={{ paddingTop: '96px', paddingBottom: '96px' }}
+      >
         <div className="container-max">
-          <div className="max-w-2xl mx-auto text-center mb-14">
+          <div
+            className="max-w-2xl mx-auto text-center"
+            style={{ marginBottom: '56px' }}
+          >
             <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold tracking-[0.15em] uppercase bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-500/20">
               HOW WE OPERATE
             </span>
-            <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight !text-slate-900 dark:!text-white">
+            <h2
+              className="text-3xl sm:text-4xl font-bold tracking-tight !text-slate-900 dark:!text-white"
+              style={{ marginTop: '16px' }}
+            >
               Operating Principles
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p
+              className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed"
+              style={{ marginTop: '14px' }}
+            >
               The principles that guide how Knoweb builds products, delivers services, and manages relationships.
             </p>
           </div>
 
           <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+            style={{ gap: '28px' }}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
@@ -676,13 +689,16 @@ export default function AboutPageContent() {
                   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
                 }}
                 whileHover={prefersReduced ? undefined : { y: -4 }}
-                className="group !p-8 !rounded-2xl !bg-slate-50/70 dark:!bg-[#0f172a] !border !border-slate-200/90 dark:!border-slate-800 hover:!bg-white dark:hover:!bg-[#131d33] hover:!border-blue-600/40 dark:hover:!border-blue-500/40 shadow-[0_2px_16px_rgba(15,23,42,0.03)] hover:shadow-[0_12px_32px_rgba(15,23,42,0.08)] dark:shadow-none transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
-                style={{ padding: '32px 34px', borderRadius: '18px' }}
+                className="group min-h-[260px] !bg-slate-50/70 dark:!bg-[#0f172a] !border !border-slate-200/90 dark:!border-slate-800 hover:!bg-white dark:hover:!bg-[#131d33] hover:!border-blue-600/40 dark:hover:!border-blue-500/40 shadow-[0_2px_16px_rgba(15,23,42,0.03)] hover:shadow-[0_12px_32px_rgba(15,23,42,0.08)] dark:shadow-none transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
+                style={{ padding: '34px 32px', borderRadius: '20px' }}
               >
                 <div>
                   {/* Top Header Row */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+                  <div
+                    className="flex items-center justify-between"
+                    style={{ marginBottom: '24px' }}
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
                       <PrincipleIcon type={p.icon} />
                     </div>
                     <span className="text-xs font-mono font-medium text-slate-400 dark:text-slate-500">
@@ -691,18 +707,26 @@ export default function AboutPageContent() {
                   </div>
 
                   {/* Card Title */}
-                  <h3 className="!text-slate-900 dark:!text-white text-lg font-bold tracking-tight leading-snug mb-0">
+                  <h3
+                    className="!text-slate-900 dark:!text-white text-lg font-bold tracking-tight leading-snug"
+                    style={{ marginBottom: '12px' }}
+                  >
                     {p.title}
                   </h3>
 
                   {/* Card Description */}
-                  <p className="!text-slate-600 dark:!text-slate-300 text-sm leading-relaxed mt-2.5 mb-0">
+                  <p className="!text-slate-600 dark:!text-slate-300 text-sm leading-[1.7] m-0">
                     {p.desc}
                   </p>
                 </div>
 
-                {/* Bottom Accent Line */}
-                <div className="mt-6 h-[2px] w-8 group-hover:w-full bg-blue-600/40 group-hover:bg-blue-600 rounded-full transition-all duration-300" />
+                {/* Dedicated Footer Accent Wrapper */}
+                <div
+                  className="border-t border-slate-200/70 dark:border-slate-800/80"
+                  style={{ marginTop: '28px', paddingTop: '16px' }}
+                >
+                  <div className="h-[2px] w-8 group-hover:w-full bg-blue-500 transition-all duration-300" />
+                </div>
               </motion.div>
             ))}
           </motion.div>
