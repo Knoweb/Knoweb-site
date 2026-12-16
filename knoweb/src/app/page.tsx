@@ -9,9 +9,12 @@ import WhyKnowebCard from '@/components/sections/WhyKnowebCard';
 import BottomCTASection from '@/components/sections/BottomCTASection';
 
 export const metadata: Metadata = {
-  title: 'Knoweb Solutions',
+  title: 'Knoweb Solutions | Custom Software & Web Development Agency Sri Lanka',
   description:
-    'Knoweb provides business software, ERP solutions, custom development and digital services. Solutions for new projects and existing systems.',
+    'Custom web development agency and software development company in Sri Lanka. We build responsive SEO-friendly websites, full-stack web apps, e-commerce stores, mobile apps, and IoT solutions.',
+  alternates: {
+    canonical: '/',
+  },
 };
 
 export default function HomePage() {

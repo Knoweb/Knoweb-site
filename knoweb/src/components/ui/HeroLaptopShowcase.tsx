@@ -60,9 +60,11 @@ const SPRING_TRANSITION = {
 function MacBookProMockup({
   site,
   isActive,
+  mountIframes,
 }: {
   site: LaptopSite;
   isActive: boolean;
+  mountIframes: boolean;
 }) {
   const [iframeFailed, setIframeFailed] = useState(false);
 
@@ -194,8 +196,8 @@ function MacBookProMockup({
               </div>
             </div>
 
-            {/* Live Scaled Desktop 1280x800 Iframe */}
-            {!iframeFailed && (
+            {/* Live Scaled Desktop 1280x800 Iframe (deferred after initial paint) */}
+            {mountIframes && !iframeFailed && (
               <iframe
                 src={site.url}
                 title={site.name}
@@ -329,6 +331,12 @@ function MacBookProMockup({
 export default function HeroLaptopShowcase() {
   const [activeIndex, setActiveIndex] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
+  const [mountIframes, setMountIframes] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setMountIframes(true), 1200);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (isPaused) return;
@@ -389,7 +397,7 @@ export default function HeroLaptopShowcase() {
                   transformStyle: 'preserve-3d',
                 }}
               >
-                <MacBookProMockup site={site} isActive={isCenter} />
+                <MacBookProMockup site={site} isActive={isCenter} mountIframes={mountIframes} />
               </motion.div>
             );
           })}

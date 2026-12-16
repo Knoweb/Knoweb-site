@@ -26,13 +26,29 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.knowebsolutions.com'),
   title: {
-    default: 'Knoweb Solutions',
+    default: 'Knoweb Solutions | Custom Software & Web Development Agency Sri Lanka',
     template: '%s | Knoweb Solutions',
   },
   description:
-    'Knoweb is a hybrid technology company offering subscription-based SaaS platforms and custom software solutions for SMEs and growing businesses.',
-  keywords: ['SaaS', 'custom software', 'ERP', 'HR software', 'accounting software', 'Sri Lanka', 'Knoweb', 'Knoweb Solutions'],
+    'Knoweb Solutions is a custom software development company and web development agency in Sri Lanka offering bespoke web applications, ERP, e-commerce, mobile apps, and IoT system integration.',
+  keywords: [
+    'custom web development agency sri lanka',
+    'custom software development company sri lanka',
+    'responsive seo friendly business website design',
+    'bespoke web application development company',
+    'full stack web app development services',
+    'scalable enterprise software solutions provider',
+    'custom e-commerce website development agency',
+    'iot system integration and development company',
+    'cross platform mobile app developers sri lanka',
+    'results driven digital marketing agency sri lanka',
+    'Knoweb Solutions',
+  ],
+  alternates: {
+    canonical: '/',
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -43,6 +59,10 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: 'Knoweb Solutions',
     type: 'website',
+    url: 'https://www.knowebsolutions.com',
+    title: 'Knoweb Solutions | Custom Software & Web Development Agency Sri Lanka',
+    description:
+      'Custom software development, responsive SEO-friendly websites, e-commerce platforms, mobile apps, and industrial IoT integration in Sri Lanka and globally.',
   },
 };
 
@@ -55,6 +75,60 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="apple-touch-icon" href="/apple-icon.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                {
+                  '@type': ['ProfessionalService', 'LocalBusiness'],
+                  name: 'Knoweb Solutions',
+                  url: 'https://www.knowebsolutions.com',
+                  logo: 'https://www.knowebsolutions.com/knoweblogo.png',
+                  image: 'https://www.knowebsolutions.com/knoweblogo.png',
+                  description:
+                    'Digital solutions provider offering custom software development, web application development, mobile apps, e-commerce platforms, and IoT system integration.',
+                  address: {
+                    '@type': 'PostalAddress',
+                    streetAddress: 'No.422, 4th Floor, Sanvik Plaza, Wakwella Road',
+                    addressLocality: 'Galle',
+                    addressRegion: 'Southern Province',
+                    postalCode: '80000',
+                    addressCountry: 'LK',
+                  },
+                  geo: {
+                    '@type': 'GeoCoordinates',
+                    latitude: '6.0328',
+                    longitude: '80.2170',
+                  },
+                  telephone: '+94-XX-XXX-XXXX',
+                  priceRange: '$$',
+                  openingHoursSpecification: {
+                    '@type': 'OpeningHoursSpecification',
+                    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                    opens: '08:30',
+                    closes: '17:30',
+                  },
+                  areaServed: ['Sri Lanka', 'Global'],
+                  knowsAbout: [
+                    'Custom Software Development',
+                    'Web Application Development',
+                    'Mobile App Development',
+                    'IoT System Integration',
+                    'E-commerce Development',
+                  ],
+                },
+                {
+                  '@type': 'Organization',
+                  name: 'Knoweb Solutions',
+                  url: 'https://www.knowebsolutions.com',
+                  logo: 'https://www.knowebsolutions.com/knoweblogo.png',
+                },
+              ],
+            }),
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `

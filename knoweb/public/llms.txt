@@ -1,0 +1,14 @@
+# Knoweb Solutions
+
+> Knoweb Solutions is an engineering and digital innovation agency based in Galle, Sri Lanka, specializing in custom software development, responsive web applications, mobile apps, e-commerce platforms, and industrial IoT system integration.
+
+## Core Services
+- **Custom Software Development:** Tailored enterprise software built with scalable architectures and clean code (React, Node.js, Python, Java).
+- **Web Application & Website Development:** High-performance, SEO-optimized business websites and web apps.
+- **Mobile App Development:** Cross-platform iOS and Android mobile solutions (Flutter, React Native).
+- **IoT Solutions:** Connecting hardware, sensor networks, and cloud dashboards for real-time industrial and smart infrastructure tracking.
+- **E-commerce Solutions:** Secure, high-converting online store setups with payment gateway integrations.
+
+## Contact & Location
+- **Address:** No.422, 4th Floor, Sanvik Plaza, Wakwella Road, Galle, Sri Lanka.
+- **Website:** [https://www.knowebsolutions.com](https://www.knowebsolutions.com)
