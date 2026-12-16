@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
+import { Calendar, Layers, Cpu, Globe } from 'lucide-react';
 
 const principles = [
   {
@@ -32,11 +33,25 @@ const principles = [
 ];
 
 const stats = [
-  { label: 'Founded', start: 2015, target: 2020, suffix: '', sub: 'Colombo, Sri Lanka' },
-  { label: 'Business Models', start: 0, target: 2, suffix: '', sub: 'SaaS & Custom' },
-  { label: 'Platforms', start: 0, target: 5, suffix: '+', sub: 'Deployed in market' },
-  { label: 'Sectors', start: 0, target: 6, suffix: '', sub: 'Industries served' },
+  { label: 'Founded', start: 2015, target: 2020, suffix: '', sub: 'Colombo, Sri Lanka', icon: 'calendar' as const },
+  { label: 'Business Models', start: 0, target: 2, suffix: '', sub: 'SaaS & Custom', icon: 'layers' as const },
+  { label: 'Platforms', start: 0, target: 5, suffix: '+', sub: 'Deployed in market', icon: 'cpu' as const },
+  { label: 'Sectors', start: 0, target: 6, suffix: '', sub: 'Industries served', icon: 'globe' as const },
 ];
+
+function StatIcon({ type }: { type: 'calendar' | 'layers' | 'cpu' | 'globe' }) {
+  switch (type) {
+    case 'calendar':
+      return <Calendar className="w-4 h-4" />;
+    case 'layers':
+      return <Layers className="w-4 h-4" />;
+    case 'cpu':
+      return <Cpu className="w-4 h-4" />;
+    case 'globe':
+    default:
+      return <Globe className="w-4 h-4" />;
+  }
+}
 
 const phases = [
   {
@@ -68,34 +83,21 @@ function AnimatedCounter({
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.4 });
   const prefersReduced = useReducedMotion();
-  const [count, setCount] = useState(start);
+  const motionVal = useMotionValue(start);
+  const rounded = useTransform(motionVal, (latest) => Math.round(latest).toString());
 
   useEffect(() => {
     if (!isInView || prefersReduced) return;
-
-    let frameId: number;
-    const duration = 1100;
-    const startTime = performance.now();
-
-    const tick = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // Ease out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(start + (target - start) * eased);
-      setCount(current);
-      if (progress < 1) {
-        frameId = requestAnimationFrame(tick);
-      }
-    };
-
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
-  }, [isInView, prefersReduced, start, target]);
+    const controls = animate(motionVal, target, {
+      duration: 1.6,
+      ease: [0.22, 1, 0.36, 1],
+    });
+    return () => controls.stop();
+  }, [isInView, prefersReduced, motionVal, target]);
 
   return (
     <span ref={ref}>
-      {prefersReduced ? target : count}
+      {prefersReduced ? target : <motion.span>{rounded}</motion.span>}
       {suffix}
     </span>
   );
@@ -325,41 +327,52 @@ export default function AboutPageContent() {
               </p>
             </motion.div>
 
-            {/* Theme-Aware Elevated Stat Cards */}
-            <div className="grid grid-cols-2 gap-4">
-              {stats.map((m, idx) => (
+            {/* Bento-Style Theme-Aware Stat Cards */}
+            <motion.div
+              className="grid grid-cols-1 sm:grid-cols-2 gap-5"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.25 }}
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: {
+                    staggerChildren: 0.1,
+                  },
+                },
+              }}
+            >
+              {stats.map((m) => (
                 <motion.div
                   key={m.label}
-                  initial={{ opacity: 0, y: prefersReduced ? 0 : 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.45, delay: idx * 0.08, ease: 'easeOut' }}
-                  whileHover={prefersReduced ? undefined : { y: -4 }}
-                  className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700/60 hover:border-blue-500/60 shadow-md dark:shadow-none rounded-xl p-6 transition-colors duration-300 relative overflow-hidden"
-                  style={{
-                    borderTop: '2px solid rgba(59, 130, 246, 0.75)',
+                  variants={{
+                    hidden: { opacity: 0, y: prefersReduced ? 0 : 20 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
                   }}
+                  whileHover={prefersReduced ? undefined : { y: -4 }}
+                  className="p-6 sm:p-7 rounded-2xl flex flex-col justify-between min-h-[148px] bg-white border border-slate-200/90 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_12px_35px_rgba(37,99,235,0.1)] hover:border-blue-500/40 dark:bg-[#0d1424]/90 dark:border-slate-800 dark:hover:border-blue-500/50 dark:shadow-none transition-all duration-300"
                 >
-                  <div
-                    className="text-blue-600 dark:text-blue-400"
-                    style={{
-                      fontFamily: 'Inter, sans-serif',
-                      fontSize: '2.15rem',
-                      fontWeight: 900,
-                      lineHeight: 1,
-                    }}
-                  >
-                    <AnimatedCounter start={m.start} target={m.target} suffix={m.suffix} />
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="w-8 h-1 rounded-full bg-gradient-to-r from-blue-600 to-cyan-400 mt-1.5" />
+                    <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                      <StatIcon type={m.icon} />
+                    </div>
                   </div>
-                  <div className="font-semibold text-slate-700 dark:text-slate-200 text-[0.88rem] mt-2">
-                    {m.label}
-                  </div>
-                  <div className="text-slate-500 dark:text-slate-400 text-[0.76rem] mt-0.5">
-                    {m.sub}
+
+                  <div>
+                    <div className="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-cyan-300 bg-clip-text text-transparent">
+                      <AnimatedCounter start={m.start} target={m.target} suffix={m.suffix} />
+                    </div>
+                    <div className="mt-2 text-base font-semibold text-slate-900 dark:text-white">
+                      {m.label}
+                    </div>
+                    <div className="mt-0.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                      {m.sub}
+                    </div>
                   </div>
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
