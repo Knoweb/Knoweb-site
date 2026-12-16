@@ -350,11 +350,12 @@ export default function AboutPageContent() {
                     visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
                   }}
                   whileHover={prefersReduced ? undefined : { y: -4 }}
-                  className="p-6 sm:p-7 rounded-2xl flex flex-col justify-between min-h-[148px] bg-white border border-slate-200/90 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_12px_35px_rgba(37,99,235,0.1)] hover:border-blue-500/40 dark:bg-[#0d1424]/90 dark:border-slate-800 dark:hover:border-blue-500/50 dark:shadow-none transition-all duration-300"
+                  className="!p-6 sm:!p-7 !rounded-2xl flex flex-col justify-between gap-5 min-h-[156px] !bg-white dark:!bg-[#0d1424] !border !border-slate-200 dark:!border-slate-800 shadow-[0_8px_28px_rgba(15,23,42,0.06)] hover:shadow-[0_12px_35px_rgba(37,99,235,0.12)] hover:!border-blue-500/40 dark:hover:!border-blue-500/50 dark:shadow-none transition-all duration-300"
+                  style={{ padding: '26px 28px', borderRadius: '18px' }}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="w-8 h-1 rounded-full bg-gradient-to-r from-blue-600 to-cyan-400 mt-1.5" />
-                    <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                       <StatIcon type={m.icon} />
                     </div>
                   </div>
@@ -363,10 +364,10 @@ export default function AboutPageContent() {
                     <div className="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-cyan-300 bg-clip-text text-transparent">
                       <AnimatedCounter start={m.start} target={m.target} suffix={m.suffix} />
                     </div>
-                    <div className="mt-2 text-base font-semibold text-slate-900 dark:text-white">
+                    <div className="mt-2 text-base font-semibold !text-slate-900 dark:!text-white">
                       {m.label}
                     </div>
-                    <div className="mt-0.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                    <div className="mt-0.5 text-xs sm:text-sm !text-slate-500 dark:!text-slate-400">
                       {m.sub}
                     </div>
                   </div>
