@@ -673,7 +673,7 @@ export default function AboutPageContent() {
             className="max-w-2xl text-center"
             style={{ marginLeft: 'auto', marginRight: 'auto', marginBottom: '56px' }}
           >
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold tracking-[0.15em] uppercase bg-blue-50 text-blue-600 border border-blue-100">
+            <span className="inline-flex items-center text-xs font-semibold tracking-[0.15em] uppercase text-blue-600">
               HOW WE OPERATE
             </span>
             <h2
@@ -851,10 +851,10 @@ export default function AboutPageContent() {
                       style={{ marginBottom: '8px' }}
                     >
                       <span
-                        className={`px-2.5 py-0.5 rounded-md text-xs font-semibold tracking-wide transition-colors duration-200 ${
+                        className={`text-xs font-semibold tracking-wide transition-colors duration-200 ${
                           isActive
-                            ? 'bg-blue-600 text-white'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                            ? 'text-blue-600 dark:text-blue-400'
+                            : 'text-slate-500 dark:text-slate-400'
                         }`}
                       >
                         {s.stage}
