@@ -646,8 +646,8 @@ export default function AboutPageContent() {
       >
         <div className="container-max">
           <div
-            className="max-w-2xl mx-auto text-center"
-            style={{ marginBottom: '56px' }}
+            className="max-w-2xl text-center"
+            style={{ marginLeft: 'auto', marginRight: 'auto', marginBottom: '56px' }}
           >
             <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold tracking-[0.15em] uppercase bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-500/20">
               HOW WE OPERATE
