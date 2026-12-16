@@ -231,23 +231,33 @@ const visionMissionItems = z.array(VisionMissionSchema).parse([
   },
 ]);
 
-const phases = [
+const PhaseSchema = z.object({
+  stage: z.string(),
+  scope: z.string(),
+  title: z.string(),
+  desc: z.string(),
+});
+
+const phases = z.array(PhaseSchema).length(3).parse([
   {
-    stage: 'Phase 1',
+    stage: 'Phase 01',
+    scope: 'DOMESTIC',
     title: 'Sri Lanka Market Depth',
     desc: 'Platform deployment and market penetration across core verticals.',
   },
   {
-    stage: 'Phase 2',
+    stage: 'Phase 02',
+    scope: 'REGIONAL',
     title: 'Regional Expansion',
     desc: 'South Asia market entry with adapted platform configurations.',
   },
   {
-    stage: 'Phase 3',
+    stage: 'Phase 03',
+    scope: 'INTERNATIONAL',
     title: 'Global Platform',
     desc: 'International SaaS positioning and partner channel development.',
   },
-];
+]);
 
 function AnimatedCounter({
   start,
@@ -290,7 +300,7 @@ export default function AboutPageContent() {
     if (phasePaused || prefersReduced) return;
     const timer = setInterval(() => {
       setActivePhase((prev) => (prev + 1) % phases.length);
-    }, 3200);
+    }, 4500);
     return () => clearInterval(timer);
   }, [phasePaused, prefersReduced]);
 
@@ -734,66 +744,65 @@ export default function AboutPageContent() {
       </section>
 
       {/* ── 5. Sri Lanka to Global — A Structured Growth Path ── */}
-      <section className="section-pad">
+      <section className="py-20 sm:py-24 bg-white dark:bg-[#060b16]">
         <div className="container-max">
           <div
-            className="rounded-2xl p-8 md:p-12 lg:p-14 text-white grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center"
-            style={{
-              background: 'linear-gradient(135deg,#06142E,#0A1F4E)',
-              border: '1px solid rgba(59, 130, 246, 0.2)',
-            }}
+            className="max-w-6xl mx-auto !p-8 sm:!p-12 lg:!p-14 !rounded-3xl bg-slate-50/90 dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 shadow-[0_8px_32px_rgba(15,23,42,0.04)] dark:shadow-none grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+            style={{ padding: '48px 52px', borderRadius: '24px' }}
           >
-            <div>
-              <div className="tag-dark" style={{ marginBottom: '20px' }}>
-                Strategic Intent
-              </div>
+            {/* Left Column — Strategic Narrative */}
+            <motion.div
+              className="lg:col-span-5"
+              initial={{ opacity: 0, y: prefersReduced ? 0 : 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.55, ease: 'easeOut' }}
+            >
+              <span
+                className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold tracking-[0.15em] uppercase bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-500/20"
+                style={{ marginBottom: '20px' }}
+              >
+                STRATEGIC INTENT
+              </span>
               <h2
-                style={{
-                  color: '#fff',
-                  fontFamily: 'Inter, sans-serif',
-                  fontSize: 'clamp(1.5rem, 2.5vw, 2rem)',
-                  fontWeight: 800,
-                  marginBottom: '16px',
-                }}
+                className="text-2xl sm:text-3xl font-bold tracking-tight leading-snug !text-slate-900 dark:!text-white"
+                style={{ marginBottom: '20px' }}
               >
                 Sri Lanka to Global — A Structured Growth Path
               </h2>
               <p
-                style={{
-                  color: 'rgba(255,255,255,0.75)',
-                  lineHeight: 1.7,
-                  fontSize: '0.95rem',
-                  marginBottom: '16px',
-                }}
+                className="text-sm sm:text-[15px] leading-[1.7] !text-slate-600 dark:!text-slate-300"
+                style={{ marginBottom: '16px' }}
               >
                 Knoweb&apos;s immediate market is Sri Lanka — building platform depth, client trust, and operational proof across multiple sectors. The architecture, standards, and positioning are global-ready from day one.
               </p>
-              <p style={{ color: '#CBD5E1', lineHeight: 1.7, fontSize: '0.9rem', margin: 0 }}>
+              <p className="text-sm sm:text-[15px] leading-[1.7] !text-slate-600 dark:!text-slate-300 m-0">
                 Our growth pathway targets regional expansion across South Asia, with multi-currency, multi-language, and multi-regulatory capability built into our platform roadmap — not bolted on after growth.
               </p>
-            </div>
+            </motion.div>
 
-            {/* Interactive Phase Progression with Vertical Connector */}
+            {/* Right Column — Modern Editorial Phase Timeline */}
             <motion.div
-              className="relative flex flex-col gap-4 pl-5"
+              className="lg:col-span-7 relative flex flex-col pl-6"
+              style={{ gap: '18px' }}
               onMouseEnter={() => setPhasePaused(true)}
               onMouseLeave={() => setPhasePaused(false)}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.25 }}
               variants={{
                 hidden: {},
                 visible: {
                   transition: {
-                    staggerChildren: 0.15,
+                    staggerChildren: 0.14,
                   },
                 },
               }}
             >
-              {/* Animated Vertical Progress Connector Line */}
-              <div className="absolute left-[7px] top-4 bottom-4 w-[2px] bg-slate-700/60 rounded-full overflow-hidden">
+              {/* Vertical Connector Track */}
+              <div className="absolute left-[7px] top-4 bottom-4 w-[2px] bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
                 <motion.div
-                  className="w-full bg-gradient-to-b from-blue-500 to-cyan-400"
+                  className="w-full bg-blue-600 dark:bg-blue-500"
                   animate={{
                     height: `${((activePhase + 1) / phases.length) * 100}%`,
                   }}
@@ -807,32 +816,43 @@ export default function AboutPageContent() {
                   <motion.div
                     key={s.stage}
                     variants={{
-                      hidden: { opacity: 0, x: prefersReduced ? 0 : 24 },
+                      hidden: { opacity: 0, x: prefersReduced ? 0 : 20 },
                       visible: { opacity: 1, x: 0, transition: { duration: 0.45, ease: 'easeOut' } },
                     }}
                     onClick={() => setActivePhase(idx)}
                     onMouseEnter={() => setActivePhase(idx)}
-                    className={`relative cursor-pointer rounded-xl p-4 sm:p-5 flex gap-4 items-start transition-all duration-300 ${
+                    className={`relative cursor-pointer transition-all duration-300 ${
                       isActive
-                        ? 'bg-white/10 border border-blue-500/40 border-l-2 border-l-blue-500 shadow-[0_8px_28px_rgba(37,99,235,0.18)]'
-                        : 'bg-white/[0.05] border border-white/10 hover:bg-white/[0.08]'
+                        ? 'bg-white dark:bg-[#131d33] border border-blue-600/60 dark:border-blue-500/60 border-l-[3px] border-l-blue-600 shadow-[0_8px_24px_rgba(37,99,235,0.08)]'
+                        : 'bg-white dark:bg-[#0f172a]/80 border border-slate-200/90 dark:border-slate-800 hover:border-blue-500/40'
                     }`}
+                    style={{ padding: '22px 26px', borderRadius: '16px' }}
                   >
+                    {/* Header Row */}
                     <div
-                      className="text-white text-[11px] font-bold px-2.5 py-1 rounded-md shrink-0 whitespace-nowrap transition-transform duration-200"
-                      style={{
-                        background: isActive
-                          ? 'linear-gradient(135deg,#0057FF,#00C6FF)'
-                          : 'rgba(59, 130, 246, 0.25)',
-                        boxShadow: isActive ? '0 0 12px rgba(0, 198, 255, 0.45)' : 'none',
-                      }}
+                      className="flex items-center justify-between gap-3"
+                      style={{ marginBottom: '8px' }}
                     >
-                      {s.stage}
+                      <span
+                        className={`px-2.5 py-0.5 rounded-md text-xs font-semibold tracking-wide transition-colors duration-200 ${
+                          isActive
+                            ? 'bg-blue-600 text-white'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        {s.stage}
+                      </span>
+                      <span className="text-[11px] font-mono tracking-wider text-slate-400 dark:text-slate-500">
+                        {s.scope}
+                      </span>
                     </div>
-                    <div>
-                      <div className="font-bold text-white text-sm mb-1">{s.title}</div>
-                      <div className="text-slate-300 text-xs leading-relaxed">{s.desc}</div>
-                    </div>
+
+                    <h3 className="text-base sm:text-lg font-bold !text-slate-900 dark:!text-white m-0">
+                      {s.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm leading-relaxed !text-slate-600 dark:!text-slate-300 mt-1 mb-0">
+                      {s.desc}
+                    </p>
                   </motion.div>
                 );
               })}
