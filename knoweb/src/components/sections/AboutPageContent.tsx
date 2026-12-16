@@ -325,7 +325,7 @@ export default function AboutPageContent() {
               </p>
             </motion.div>
 
-            {/* Dark Glassmorphic Stat Cards */}
+            {/* Theme-Aware Elevated Stat Cards */}
             <div className="grid grid-cols-2 gap-4">
               {stats.map((m, idx) => (
                 <motion.div
@@ -335,40 +335,26 @@ export default function AboutPageContent() {
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.45, delay: idx * 0.08, ease: 'easeOut' }}
                   whileHover={prefersReduced ? undefined : { y: -4 }}
-                  className="bg-[#0d1322]/90 border border-slate-700/50 hover:border-blue-500/60 backdrop-blur-md rounded-xl p-6 transition-colors duration-300 relative overflow-hidden"
+                  className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700/60 hover:border-blue-500/60 shadow-md dark:shadow-none rounded-xl p-6 transition-colors duration-300 relative overflow-hidden"
                   style={{
-                    borderTop: '2px solid rgba(59, 130, 246, 0.7)',
-                    boxShadow: '0 10px 30px -10px rgba(0, 0, 0, 0.45)',
+                    borderTop: '2px solid rgba(59, 130, 246, 0.75)',
                   }}
                 >
                   <div
+                    className="text-blue-600 dark:text-blue-400"
                     style={{
                       fontFamily: 'Inter, sans-serif',
                       fontSize: '2.15rem',
                       fontWeight: 900,
-                      color: '#38BDF8',
                       lineHeight: 1,
                     }}
                   >
                     <AnimatedCounter start={m.start} target={m.target} suffix={m.suffix} />
                   </div>
-                  <div
-                    style={{
-                      fontWeight: 600,
-                      color: '#FFFFFF',
-                      fontSize: '0.88rem',
-                      marginTop: '8px',
-                    }}
-                  >
+                  <div className="font-semibold text-slate-700 dark:text-slate-200 text-[0.88rem] mt-2">
                     {m.label}
                   </div>
-                  <div
-                    style={{
-                      color: '#94A3B8',
-                      fontSize: '0.76rem',
-                      marginTop: '3px',
-                    }}
-                  >
+                  <div className="text-slate-500 dark:text-slate-400 text-[0.76rem] mt-0.5">
                     {m.sub}
                   </div>
                 </motion.div>
@@ -545,13 +531,13 @@ export default function AboutPageContent() {
                   visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
                 }}
                 whileHover={prefersReduced ? undefined : { y: -5 }}
-                className="group rounded-2xl bg-[#0d1322]/90 border border-slate-700/60 hover:border-blue-500/50 p-6 transition-colors duration-300"
+                className="group rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 shadow-sm hover:shadow-md dark:shadow-none p-6 transition-all duration-300"
               >
-                <div className="h-[3px] w-8 group-hover:w-16 bg-gradient-to-r from-[#0057FF] to-[#00C6FF] rounded-full mb-4 transition-all duration-300" />
-                <h3 className="font-semibold text-base text-white mb-2.5">
+                <div className="h-[3px] w-8 group-hover:w-16 bg-blue-600 dark:bg-blue-500 rounded-full mb-4 transition-all duration-300" />
+                <h3 className="font-semibold text-base text-slate-900 dark:text-white mb-2.5">
                   {p.title}
                 </h3>
-                <p className="text-slate-300 text-sm leading-relaxed m-0">
+                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed m-0">
                   {p.desc}
                 </p>
               </motion.div>
