@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
-import { Calendar, Layers, Cpu, Globe } from 'lucide-react';
+import { Calendar, Layers, Cpu, Globe, Compass, Target } from 'lucide-react';
+import { z } from 'zod';
 
 const principles = [
   {
@@ -52,6 +53,31 @@ function StatIcon({ type }: { type: 'calendar' | 'layers' | 'cpu' | 'globe' }) {
       return <Globe className="w-4 h-4" />;
   }
 }
+
+const VisionMissionSchema = z.object({
+  index: z.string(),
+  eyebrow: z.string(),
+  headline: z.string(),
+  body: z.string(),
+  icon: z.enum(['compass', 'target']),
+});
+
+const visionMissionItems = z.array(VisionMissionSchema).parse([
+  {
+    index: '01',
+    eyebrow: 'OUR VISION',
+    headline: 'To be the trusted technology platform of choice for growing businesses across South Asia and beyond.',
+    body: "Knoweb's vision is to become a recognized platform company serving businesses across multiple markets — delivering practical, reliable technology that creates measurable business improvement at scale.",
+    icon: 'compass',
+  },
+  {
+    index: '02',
+    eyebrow: 'OUR MISSION',
+    headline: 'To deliver practical business systems that genuinely improve how organizations operate and grow.',
+    body: 'We are committed to building technology that works — not technology that impresses. Every platform, every custom system, and every support interaction must contribute to real, measurable operational improvement for our clients.',
+    icon: 'target',
+  },
+]);
 
 const phases = [
   {
@@ -378,133 +404,84 @@ export default function AboutPageContent() {
         </div>
       </section>
 
-      {/* ── 3. Our Vision & Our Mission Cards ── */}
-      <section
-        style={{
-          backgroundColor: '#071224',
-          backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.06) 0%, transparent 65%)',
-          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-          padding: '80px 0',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
+      {/* ── 3. Our Vision & Our Mission (Enterprise Split-Editorial Grid) ── */}
+      <section className="py-20 sm:py-24 border-y border-slate-200/80 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#080d19]">
         <div className="container-max">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-            {/* Our Vision Card */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Left Sticky Header Column */}
             <motion.div
-              initial={{ opacity: 0, x: prefersReduced ? 0 : -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              className="lg:col-span-4 lg:sticky lg:top-28"
+              initial={{ opacity: 0, y: prefersReduced ? 0 : 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.55, ease: 'easeOut' }}
-              className="group card-dark border border-slate-700/50 hover:border-blue-500/50 hover:shadow-[0_12px_40px_rgba(37,99,235,0.12)] transition-all duration-300"
             >
-              <motion.div
-                className="transition-transform duration-300 group-hover:scale-110"
-                style={{
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '10px',
-                  background: 'linear-gradient(135deg,#0057FF,#00C6FF)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: '20px',
-                  boxShadow: '0 4px 16px rgba(0, 198, 255, 0.3)',
-                }}
-              >
-                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-                  <circle cx="11" cy="11" r="9" stroke="white" strokeWidth="1.5" />
-                  <circle cx="11" cy="11" r="3" stroke="white" strokeWidth="1.5" />
-                  <path d="M11 2v2M11 18v2M2 11h2M18 11h2" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-              </motion.div>
-              <div
-                style={{
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                  color: '#00C6FF',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.08em',
-                  marginBottom: '12px',
-                }}
-              >
-                Our Vision
-              </div>
-              <h3
-                style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontWeight: 800,
-                  fontSize: '1.2rem',
-                  color: '#fff',
-                  marginBottom: '14px',
-                }}
-              >
-                To be the trusted technology platform of choice for growing businesses across South Asia and beyond.
-              </h3>
-              <p style={{ color: '#CBD5E1', lineHeight: 1.7, fontSize: '0.9rem', margin: 0 }}>
-                Knoweb&apos;s vision is to become a recognized platform company serving businesses across multiple markets — delivering practical, reliable technology that creates measurable business improvement at scale.
+              <span className="text-xs font-semibold tracking-[0.16em] uppercase text-blue-600 dark:text-blue-400">
+                PURPOSE &amp; DIRECTION
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-3">
+                Our Vision &amp; Mission
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                Guided by long-term reliability and measurable operational value across every platform we build.
               </p>
             </motion.div>
 
-            {/* Our Mission Card */}
+            {/* Right Column: Editorial Cards */}
             <motion.div
-              initial={{ opacity: 0, x: prefersReduced ? 0 : 24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, ease: 'easeOut' }}
-              className="group card-dark border border-slate-700/50 hover:border-blue-500/50 hover:shadow-[0_12px_40px_rgba(37,99,235,0.12)] transition-all duration-300"
+              className="lg:col-span-8 flex flex-col gap-6"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.25 }}
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: {
+                    staggerChildren: 0.12,
+                  },
+                },
+              }}
             >
-              <motion.div
-                className="transition-transform duration-300 group-hover:scale-110"
-                style={{
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '10px',
-                  background: 'linear-gradient(135deg,#0057FF,#00C6FF)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: '20px',
-                  boxShadow: '0 4px 16px rgba(0, 198, 255, 0.3)',
-                }}
-              >
-                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-                  <path
-                    d="M11 2L13.5 8.5H20L14.5 12.5L16.5 19L11 15L5.5 19L7.5 12.5L2 8.5H8.5L11 2Z"
-                    stroke="white"
-                    strokeWidth="1.5"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </motion.div>
-              <div
-                style={{
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                  color: '#00C6FF',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.08em',
-                  marginBottom: '12px',
-                }}
-              >
-                Our Mission
-              </div>
-              <h3
-                style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontWeight: 800,
-                  fontSize: '1.2rem',
-                  color: '#fff',
-                  marginBottom: '14px',
-                }}
-              >
-                To deliver practical business systems that genuinely improve how organizations operate and grow.
-              </h3>
-              <p style={{ color: '#CBD5E1', lineHeight: 1.7, fontSize: '0.9rem', margin: 0 }}>
-                We are committed to building technology that works — not technology that impresses. Every platform, every custom system, and every support interaction must contribute to real, measurable operational improvement for our clients.
-              </p>
+              {visionMissionItems.map((item) => (
+                <motion.div
+                  key={item.index}
+                  variants={{
+                    hidden: { opacity: 0, y: prefersReduced ? 0 : 20 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } },
+                  }}
+                  className="group bg-white dark:bg-[#0f172a] border border-slate-200/90 dark:border-slate-800 shadow-[0_4px_24px_rgba(15,23,42,0.04)] dark:shadow-none hover:border-blue-600/40 dark:hover:border-blue-500/40 hover:border-l-4 hover:border-l-blue-600 transition-all duration-300"
+                  style={{ padding: '36px 40px', borderRadius: '20px' }}
+                >
+                  {/* Card Header Row */}
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3.5">
+                      <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+                        {item.icon === 'compass' ? (
+                          <Compass className="w-5 h-5" />
+                        ) : (
+                          <Target className="w-5 h-5" />
+                        )}
+                      </div>
+                      <span className="text-xs font-bold tracking-[0.15em] uppercase text-blue-600 dark:text-blue-400">
+                        {item.eyebrow}
+                      </span>
+                    </div>
+                    <span className="text-xs font-mono text-slate-400 dark:text-slate-500">
+                      {item.index}
+                    </span>
+                  </div>
+
+                  {/* Headline */}
+                  <h3 className="text-xl sm:text-[22px] font-bold leading-snug text-slate-900 dark:text-white mt-5 mb-0">
+                    {item.headline}
+                  </h3>
+
+                  {/* Body */}
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 mt-3 mb-0">
+                    {item.body}
+                  </p>
+                </motion.div>
+              ))}
             </motion.div>
           </div>
         </div>
