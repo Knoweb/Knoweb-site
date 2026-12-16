@@ -3,35 +3,72 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
-import { Calendar, Layers, Cpu, Globe, Compass, Target } from 'lucide-react';
+import { Calendar, Layers, Cpu, Globe, Compass, Target, Sparkles, Wrench, Handshake, ShieldCheck, RefreshCw } from 'lucide-react';
 import { z } from 'zod';
 
-const principles = [
+const PrincipleSchema = z.object({
+  index: z.string(),
+  title: z.string(),
+  desc: z.string(),
+  icon: z.enum(['sparkles', 'wrench', 'handshake', 'shield', 'refresh', 'globe']),
+});
+
+const principles = z.array(PrincipleSchema).length(6).parse([
   {
+    index: '01',
     title: 'Clarity Over Complexity',
     desc: 'We design solutions that are easy to understand and operate — not impressive on paper but difficult in practice.',
+    icon: 'sparkles',
   },
   {
+    index: '02',
     title: 'Practical Before Theoretical',
     desc: 'Every recommendation is evaluated by whether it will work in your business — not whether it follows technology trends.',
+    icon: 'wrench',
   },
   {
+    index: '03',
     title: 'Long-Term Relationships',
     desc: 'We invest in relationships that outlast the initial project. Our clients stay because real value is delivered over time.',
+    icon: 'handshake',
   },
   {
+    index: '04',
     title: 'Accountability',
     desc: 'We own our delivery commitments, response obligations, and outcome expectations — and hold ourselves to them.',
+    icon: 'shield',
   },
   {
+    index: '05',
     title: 'Continuous Improvement',
     desc: 'Our platforms and practices evolve. We improve based on real client feedback and emerging business requirements.',
+    icon: 'refresh',
   },
   {
+    index: '06',
     title: 'Global-Ready Thinking',
     desc: 'Knoweb is built to grow internationally. Every system is designed with global standards, multi-currency, and scalable architecture in mind.',
+    icon: 'globe',
   },
-];
+]);
+
+function PrincipleIcon({ type }: { type: 'sparkles' | 'wrench' | 'handshake' | 'shield' | 'refresh' | 'globe' }) {
+  switch (type) {
+    case 'sparkles':
+      return <Sparkles className="w-5 h-5" />;
+    case 'wrench':
+      return <Wrench className="w-5 h-5" />;
+    case 'handshake':
+      return <Handshake className="w-5 h-5" />;
+    case 'shield':
+      return <ShieldCheck className="w-5 h-5" />;
+    case 'refresh':
+      return <RefreshCw className="w-5 h-5" />;
+    case 'globe':
+    default:
+      return <Globe className="w-5 h-5" />;
+  }
+}
 
 const stats = [
   { label: 'Founded', start: 2015, target: 2020, suffix: '', sub: 'Colombo, Sri Lanka', icon: 'calendar' as const },
@@ -487,15 +524,17 @@ export default function AboutPageContent() {
         </div>
       </section>
 
-      {/* ── 4. Operating Principles (6-Card Grid) ── */}
-      <section className="section-pad">
+      {/* ── 4. Operating Principles (3x2 Enterprise Editorial Grid) ── */}
+      <section className="py-20 sm:py-24 bg-white dark:bg-[#060b16] border-b border-slate-200/80 dark:border-slate-800/80">
         <div className="container-max">
-          <div className="section-header centered">
-            <div className="tag" style={{ marginBottom: '16px', display: 'inline-flex' }}>
-              How We Operate
-            </div>
-            <h2 style={{ color: 'var(--text-primary)' }}>Operating Principles</h2>
-            <p style={{ color: 'var(--text-secondary)' }}>
+          <div className="max-w-2xl mx-auto text-center mb-14">
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold tracking-[0.15em] uppercase bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-500/20">
+              HOW WE OPERATE
+            </span>
+            <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Operating Principles
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
               The principles that guide how Knoweb builds products, delivers services, and manages relationships.
             </p>
           </div>
@@ -518,19 +557,37 @@ export default function AboutPageContent() {
               <motion.div
                 key={p.title}
                 variants={{
-                  hidden: { opacity: 0, y: prefersReduced ? 0 : 20 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
+                  hidden: { opacity: 0, y: prefersReduced ? 0 : 18 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
                 }}
-                whileHover={prefersReduced ? undefined : { y: -5 }}
-                className="group rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 shadow-sm hover:shadow-md dark:shadow-none p-6 transition-all duration-300"
+                whileHover={prefersReduced ? undefined : { y: -4 }}
+                className="group !p-8 !rounded-2xl !bg-slate-50/70 dark:!bg-[#0f172a] !border !border-slate-200/90 dark:!border-slate-800 hover:!bg-white dark:hover:!bg-[#131d33] hover:!border-blue-600/40 dark:hover:!border-blue-500/40 shadow-[0_2px_16px_rgba(15,23,42,0.03)] hover:shadow-[0_12px_32px_rgba(15,23,42,0.08)] dark:shadow-none transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
+                style={{ padding: '32px 34px', borderRadius: '18px' }}
               >
-                <div className="h-[3px] w-8 group-hover:w-16 bg-blue-600 dark:bg-blue-500 rounded-full mb-4 transition-all duration-300" />
-                <h3 className="font-semibold text-base text-slate-900 dark:text-white mb-2.5">
-                  {p.title}
-                </h3>
-                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed m-0">
-                  {p.desc}
-                </p>
+                <div>
+                  {/* Top Header Row */}
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+                      <PrincipleIcon type={p.icon} />
+                    </div>
+                    <span className="text-xs font-mono font-medium text-slate-400 dark:text-slate-500">
+                      {p.index}
+                    </span>
+                  </div>
+
+                  {/* Card Title */}
+                  <h3 className="!text-slate-900 dark:!text-white text-lg font-bold tracking-tight leading-snug mb-0">
+                    {p.title}
+                  </h3>
+
+                  {/* Card Description */}
+                  <p className="!text-slate-600 dark:!text-slate-300 text-sm leading-relaxed mt-2.5 mb-0">
+                    {p.desc}
+                  </p>
+                </div>
+
+                {/* Bottom Accent Line */}
+                <div className="mt-6 h-[2px] w-8 group-hover:w-full bg-blue-600/40 group-hover:bg-blue-600 rounded-full transition-all duration-300" />
               </motion.div>
             ))}
           </motion.div>
