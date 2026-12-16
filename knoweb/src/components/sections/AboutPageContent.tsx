@@ -567,8 +567,16 @@ export default function AboutPageContent() {
       </section>
 
       {/* ── 3. Our Vision & Our Mission (Enterprise Split-Editorial Grid) ── */}
-      <section className="py-20 sm:py-24 border-y border-slate-200/80 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#080d19]">
-        <div className="container-max">
+      <section
+        className="relative overflow-hidden py-20 sm:py-24 border-y border-slate-800/80"
+        style={{
+          backgroundColor: '#080d19',
+          backgroundImage: `linear-gradient(135deg, rgba(8, 13, 25, 0.90) 0%, rgba(15, 23, 42, 0.84) 50%, rgba(8, 13, 25, 0.92) 100%), url('/about-team.png')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="container-max relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Sticky Header Column */}
             <motion.div
@@ -578,13 +586,16 @@ export default function AboutPageContent() {
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.55, ease: 'easeOut' }}
             >
-              <span className="text-xs font-semibold tracking-[0.16em] uppercase text-blue-600 dark:text-blue-400">
+              <span className="text-xs font-semibold tracking-[0.16em] uppercase text-blue-400">
                 PURPOSE &amp; DIRECTION
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-3">
+              <h2
+                className="text-2xl sm:text-3xl font-bold tracking-tight !text-white mt-3"
+                style={{ color: '#ffffff' }}
+              >
                 Our Vision &amp; Mission
               </h2>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
                 Guided by long-term reliability and measurable operational value across every platform we build.
               </p>
             </motion.div>
@@ -634,12 +645,15 @@ export default function AboutPageContent() {
                   </div>
 
                   {/* Headline */}
-                  <h3 className="text-xl sm:text-[22px] font-bold leading-snug text-slate-900 dark:text-white mt-5 mb-0">
+                  <h3
+                    className="text-xl sm:text-[22px] font-bold leading-snug !text-white mt-5 mb-0"
+                    style={{ color: '#ffffff' }}
+                  >
                     {item.headline}
                   </h3>
 
                   {/* Body */}
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 mt-3 mb-0">
+                  <p className="text-sm sm:text-[15px] leading-relaxed !text-slate-300 mt-3 mb-0">
                     {item.body}
                   </p>
                 </motion.div>
