@@ -3,6 +3,7 @@ import Link from 'next/link';
 import BottomCTASection from '@/components/sections/BottomCTASection';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/products' },
   title: 'Products — Business Software & SaaS Platforms',
   description:
     'Ready-to-use business software applications including Ginum, PirisaHR, Anawuma, Thanayama, Pharmacy, and Practical ERP.',

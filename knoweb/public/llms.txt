@@ -9,6 +9,14 @@
 - **IoT Solutions:** Connecting hardware, sensor networks, and cloud dashboards for real-time industrial and smart infrastructure tracking.
 - **E-commerce Solutions:** Secure, high-converting online store setups with payment gateway integrations.
 
+## Products
+- [PirisaHR](https://pirisahr.com): HR and payroll software
+- [Ginum](https://ginumapps.com): cloud accounting, inventory and POS
+- [Thanayama](https://thanayama.com): hotel and guesthouse management software
+- [Anawuma](https://www.anawuma.com): QR code ordering for restaurants and hotels
+
 ## Contact & Location
-- **Address:** No.422, 4th Floor, Sanvik Plaza, Wakwella Road, Galle, Sri Lanka.
+- **Address:** No. 11/1/2, 1st Floor, Udugama Road, Makuluwa, Galle, Sri Lanka.
+- **WhatsApp / phone:** +94 71 110 2102
+- **Email:** info@knowebsolutions.com
 - **Website:** [https://www.knowebsolutions.com](https://www.knowebsolutions.com)

@@ -253,6 +253,9 @@ export async function fetchStrapiBlogBySlug(slug: string): Promise<BlogPost | nu
   }
 }
 
+export const LEAD_FAILURE_MESSAGE =
+  'Sorry, your message was not sent. Please WhatsApp us on +94 71 110 2102 or email info@knowebsolutions.com.';
+
 export interface LeadSubmissionPayload {
   name: string;
   email: string;

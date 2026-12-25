@@ -32,8 +32,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${post.title} — Knoweb Insights`,
-    description: post.excerpt,
+    title: post.title.trim(),
+    description: post.excerpt.length > 160 ? `${post.excerpt.slice(0, 157).trim()}...` : post.excerpt,
+    alternates: { canonical: `/blogs/${post.slug}` },
+    openGraph: {
+      type: 'article',
+      siteName: 'Knoweb Solutions',
+      url: `/blogs/${post.slug}`,
+      title: post.title.trim(),
+      images: [post.image || '/hero-dashboard.png'],
+    },
   };
 }
 
@@ -49,6 +57,17 @@ export default async function BlogPostPage({ params }: PageProps) {
   // Related posts (from live Strapi posts)
   const allPosts = await fetchStrapiBlogs();
   const relatedPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title.trim(),
+    datePublished: new Date(post.date).toISOString().slice(0, 10),
+    author: { '@type': 'Person', name: post.author.name },
+    publisher: { '@type': 'Organization', name: 'Knoweb Solutions', url: 'https://www.knowebsolutions.com' },
+    mainEntityOfPage: `https://www.knowebsolutions.com/blogs/${post.slug}`,
+    ...(post.image ? { image: post.image } : {}),
+  };
 
   const isAvatarUrl =
     post.author.avatar &&
@@ -67,6 +86,10 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <main style={{ minHeight: '100vh', background: 'var(--bg-base)' }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c') }}
+      />
       {/* ── Article Hero Header ── */}
       <section
         style={{

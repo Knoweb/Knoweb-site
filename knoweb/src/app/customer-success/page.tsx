@@ -3,6 +3,7 @@ import Link from 'next/link';
 import CTASection from '@/components/sections/CTASection';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/customer-success' },
     title: 'Customer Success — Onboarding, Training & Support',
     description:
         'Learn how Knoweb ensures customer success through structured onboarding, role-based training, SLA-backed support, and long-term partnership.',
