@@ -3,6 +3,7 @@ import Link from 'next/link';
 import CTASection from '@/components/sections/CTASection';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/how-we-work' },
     title: 'How We Work — Our Engagement Process',
     description: 'Learn how Knoweb engages with clients — from discovery and solution fit through implementation, training, and long-term support.',
 };

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/resources' },
     title: 'Resources — Articles, Guides & Industry Insights',
     description:
         'Explore Knoweb resources: educational articles, implementation guides, webinars, and business technology thought leadership.',

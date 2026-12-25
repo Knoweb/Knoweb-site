@@ -3,6 +3,7 @@ import Link from 'next/link';
 import CTASection from '@/components/sections/CTASection';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/custom-enterprise' },
     title: 'Custom & Enterprise Software Solutions',
     description:
         'Knoweb designs and builds custom software systems for complex business requirements, enterprise workflows, and specialized industry platforms.',

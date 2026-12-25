@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { submitLeadToStrapi } from '@/lib/strapi';
+import { LEAD_FAILURE_MESSAGE, submitLeadToStrapi } from '@/lib/strapi';
 import { CrowdCanvas } from '@/components/ui/skiper39';
 import {
     TechEmailIcon,
@@ -186,7 +186,7 @@ export default function ContactPage() {
         setErrorMessage(null);
 
         try {
-            await submitLeadToStrapi({
+            const result = await submitLeadToStrapi({
                 name: formData.name,
                 email: formData.email,
                 company: formData.company || undefined,
@@ -194,6 +194,11 @@ export default function ContactPage() {
                 inquiry: formData.inquiry,
                 message: formData.message,
             });
+
+            if (!result.success) {
+                setErrorMessage(LEAD_FAILURE_MESSAGE);
+                return;
+            }
 
             setSubmitted(true);
         } catch (err: unknown) {
@@ -486,7 +491,7 @@ export default function ContactPage() {
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '32px' }}>
                                 {/* Email Address */}
                                 <a
-                                    href="mailto:contact@knowebsolutions.com"
+                                    href="mailto:info@knowebsolutions.com"
                                     className="contact-minimal-row"
                                 >
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
@@ -496,7 +501,7 @@ export default function ContactPage() {
                                                 Email Address
                                             </div>
                                             <div className="kw-heading" style={{ fontSize: '1rem', fontWeight: 700, marginTop: '2px' }}>
-                                                contact@knowebsolutions.com
+                                                info@knowebsolutions.com
                                             </div>
                                         </div>
                                     </div>

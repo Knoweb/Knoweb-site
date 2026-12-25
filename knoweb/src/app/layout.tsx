@@ -29,10 +29,10 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.knowebsolutions.com'),
   title: {
     default: 'Knoweb Solutions | Custom Software & Web Development Agency Sri Lanka',
-    template: '%s | Knoweb Solutions',
+    template: '%s | Knoweb',
   },
   description:
-    'Knoweb Solutions is a custom software development company and web development agency in Sri Lanka offering bespoke web applications, ERP, e-commerce, mobile apps, and IoT system integration.',
+    'Knoweb Solutions is a custom software and web development company based in Sri Lanka, working with clients worldwide on web applications, ERP, e-commerce, SaaS and system integration.',
   keywords: [
     'custom web development agency sri lanka',
     'custom software development company sri lanka',
@@ -46,9 +46,6 @@ export const metadata: Metadata = {
     'results driven digital marketing agency sri lanka',
     'Knoweb Solutions',
   ],
-  alternates: {
-    canonical: '/',
-  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -60,6 +57,7 @@ export const metadata: Metadata = {
     siteName: 'Knoweb Solutions',
     type: 'website',
     url: 'https://www.knowebsolutions.com',
+    images: ['/hero-dashboard.png'],
     title: 'Knoweb Solutions | Custom Software & Web Development Agency Sri Lanka',
     description:
       'Custom software development, responsive SEO-friendly websites, e-commerce platforms, mobile apps, and industrial IoT integration in Sri Lanka and globally.',
@@ -91,7 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     'Digital solutions provider offering custom software development, web application development, mobile apps, e-commerce platforms, and IoT system integration.',
                   address: {
                     '@type': 'PostalAddress',
-                    streetAddress: 'No.422, 4th Floor, Sanvik Plaza, Wakwella Road',
+                    streetAddress: 'No. 11/1/2, 1st Floor, Udugama Road, Makuluwa',
                     addressLocality: 'Galle',
                     addressRegion: 'Southern Province',
                     postalCode: '80000',
@@ -99,10 +97,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   },
                   geo: {
                     '@type': 'GeoCoordinates',
-                    latitude: '6.0328',
-                    longitude: '80.2170',
+                    latitude: '6.0428',
+                    longitude: '80.2186',
                   },
-                  telephone: '+94-XX-XXX-XXXX',
+                  telephone: '+94711102102',
+                  email: 'info@knowebsolutions.com',
                   priceRange: '$$',
                   openingHoursSpecification: {
                     '@type': 'OpeningHoursSpecification',

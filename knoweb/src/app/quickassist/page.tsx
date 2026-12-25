@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { LEAD_FAILURE_MESSAGE, submitLeadToStrapi } from '@/lib/strapi';
 
 const problemTypes = [
   'Errors or system crashing',
@@ -16,6 +17,7 @@ const problemTypes = [
 export default function QuickAssistPage() {
   const [formData, setFormData] = useState({
     name: '',
+    email: '',
     contact: '',
     company: '',
     problemType: problemTypes[0],
@@ -24,9 +26,28 @@ export default function QuickAssistPage() {
   });
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setErrorMessage(null);
+
+    const result = await submitLeadToStrapi({
+      name: formData.name,
+      email: formData.email,
+      company: formData.company || undefined,
+      inquiry: 'QuickAssist',
+      message: `Problem: ${formData.problemType}\nPhone / WhatsApp: ${formData.contact}\n\n${formData.description}`,
+    });
+
+    setIsSubmitting(false);
+    if (result.success) {
+      setSubmitted(true);
+    } else {
+      setErrorMessage(LEAD_FAILURE_MESSAGE);
+    }
   };
 
   return (
@@ -279,6 +300,21 @@ export default function QuickAssistPage() {
                     />
                   </div>
 
+                  <div>
+                    <label className="qa-label" htmlFor="qa-email">
+                      Email *
+                    </label>
+                    <input
+                      id="qa-email"
+                      type="email"
+                      required
+                      placeholder="e.g. you@company.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="qa-input"
+                    />
+                  </div>
+
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
                     <div>
                       <label className="qa-label">
@@ -339,11 +375,28 @@ export default function QuickAssistPage() {
                     />
                   </div>
 
+                  {errorMessage && (
+                    <div
+                      role="alert"
+                      style={{
+                        padding: '12px 16px',
+                        background: '#FEF2F2',
+                        border: '1px solid #FCA5A5',
+                        borderRadius: '8px',
+                        color: '#991B1B',
+                        fontSize: '0.875rem',
+                      }}
+                    >
+                      {errorMessage}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
                     className="qa-btn-submit"
+                    disabled={isSubmitting}
                   >
-                    Submit for QuickAssist Review &gt;
+                    {isSubmitting ? 'Sending...' : 'Submit for QuickAssist Review >'}
                   </button>
 
                   <p
